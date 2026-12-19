@@ -1,7 +1,9 @@
 #Sprievodne materialy k prispevku na konferenciu UNINFOS2026
 
-Priklady na molekulove modelovanie s ukazkou tvorby a ladenia skriptu v ASE pomocou nastrojov AI
-copilot, deepseek , gemeni a ine
+Priklady na molekulove modelovanie s ukazkou tvorby a ladenia Python skriptov v ASE pomocou nastrojov AI
+(copilot, deepseek , gemeni a ine)
+
+
 
 
 
