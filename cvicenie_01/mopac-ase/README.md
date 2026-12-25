@@ -1,0 +1,2 @@
+MOPAC-ASE test
+
