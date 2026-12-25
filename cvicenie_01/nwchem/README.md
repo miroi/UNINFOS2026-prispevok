@@ -1,0 +1,2 @@
+Test programu NWChem
+
