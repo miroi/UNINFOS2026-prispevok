@@ -1,0 +1,225 @@
+@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/conda/.python kontrola_conda_prostredia.py
+======================================================================
+KONTROLA HARDVÉRU A CONDA PROSTREDIA
+======================================================================
+Dátum: 2026-12-26T08:35:14.387801
+ldd linknuté knižnice: zapnuté
+
+======================================================================
+0. HARDVÉR
+======================================================================
+--- Procesor ---
+  Model:            AMD Phenom(tm) II X6 1090T Processor
+  Fyzické jadrá:    6
+  Logické vlákna:   6
+  Frekvencia:       3211 MHz
+  Architektúra:     x86_64
+  Výrobca:          AuthenticAMD
+
+--- Pamäť (RAM) ---
+  Celková RAM:      7.76 GiB
+  Dostupná RAM:     7.44 GiB
+  Voľná RAM:        7.47 GiB
+  Swap celkom:      2.00 GiB
+  Swap voľný:       2.00 GiB
+
+--- GPU ---
+  lspci: nedostupné (Príkaz nenájdený: lspci)
+  NVIDIA GPU (nvidia-smi):
+    - NVIDIA GeForce GT 730, 2048 MiB, 471.41
+  DRM zariadenia: 1
+    - card0: vendor=?, device=?
+
+======================================================================
+1. CONDA PROSTREDIE
+======================================================================
+Python executable: /home/miroi/miniforge3/envs/myenv/bin/python
+Python verzia:     3.12.15
+Aktívne prostredie: myenv
+Prefix prostredia:  /home/miroi/miniforge3/envs/myenv
+conda verzia:      26.11.1
+conda build:       not installed
+platforma:         linux-64
+virtuálne prostredie: /home/miroi/miniforge3/envs/myenv
+Počet balíkov v prostredí: 256
+
+======================================================================
+2. BALÍK: ASE
+======================================================================
+conda balík:       ase
+  conda verzia:    3.30.0
+  conda build:     pyhd8ed1ab_0
+  conda kanál:     conda-forge
+pip balík:         ase
+  pip verzia:      3.30.0
+Python modul:      ase
+  verzia modulu:   3.30.0
+  súbor modulu:    /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/ase/__init__.py
+Príkaz:            (nemá)
+  cesta:           (nenájdené)
+  verzia:          (nezistená)
+Spôsob inštalácie: conda
+  conda install:   conda install -c conda-forge ase=3.30.0
+  pip install:     pip install ase
+
+  --- Extra príkaz: ase info ---
+    platform                 Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+    python-3.12.15           /home/miroi/miniforge3/envs/myenv/bin/python3.12
+    ase-3.30.0               /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/ase
+    numpy-2.3.5              /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/numpy
+    scipy-1.18.1             /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/scipy
+    matplotlib-3.10.9        /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/matplotlib
+    spglib                   not installed
+    ase_ext                  not installed
+    flask                    not installed
+    psycopg2                 not installed
+    pyamg                    not installed
+
+--- Linknuté knižnice pre ase ---
+  (nepodarilo sa nájsť binárny súbor)
+
+======================================================================
+2. BALÍK: OPENBABEL
+======================================================================
+conda balík:       openbabel
+  conda verzia:    3.2.1
+  conda build:     pypi_0
+  conda kanál:     pypi
+pip balík:         openbabel
+  pip verzia:      3.2.1
+Python modul:      openbabel
+  verzia modulu:   3.2.1
+  súbor modulu:    /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/openbabel/__init__.py
+Príkaz:            obabel
+  cesta:           /home/miroi/miniforge3/envs/myenv/bin/obabel
+  verzia:          (nezistená)
+Spôsob inštalácie: conda
+  conda install:   conda install -c conda-forge openbabel=3.2.1
+  pip install:     pip install openbabel
+
+--- Linknuté knižnice pre openbabel ---
+  ldd zlyhalo: not a dynamic executable
+
+======================================================================
+2. BALÍK: MACE
+======================================================================
+conda balík:       mace-torch
+  conda verzia:    0.3.17
+  conda build:     pypi_0
+  conda kanál:     pypi
+pip balík:         mace-torch
+  pip verzia:      0.3.17
+Python modul:      mace
+  verzia modulu:   0.3.17
+  súbor modulu:    /home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/mace/__init__.py
+Príkaz:            (nemá)
+  cesta:           (nenájdené)
+  verzia:          (nezistená)
+Spôsob inštalácie: conda
+  conda install:   conda install -c conda-forge mace-torch=0.3.17
+  pip install:     pip install mace-torch
+
+--- Linknuté knižnice pre mace ---
+  (nepodarilo sa nájsť binárny súbor)
+
+======================================================================
+2. BALÍK: MOPAC
+======================================================================
+conda balík:       mopac
+  conda verzia:    23.2.6
+  conda build:     he2a6e96_0
+  conda kanál:     conda-forge
+pip balík:         (nemá)
+  pip verzia:      (nenájdené)
+Python modul:      (nemá)
+  verzia modulu:   (nenájdené)
+Príkaz:            mopac
+  cesta:           /home/miroi/miniforge3/envs/myenv/bin/mopac
+  verzia:          MOPAC version 23.2.6
+Spôsob inštalácie: conda
+  conda install:   conda install -c conda-forge mopac=23.2.6
+
+  --- Extra príkaz: mopac --version ---
+    MOPAC version 23.2.6
+
+--- Linknuté knižnice pre mopac ---
+  Binárny súbor: /home/miroi/miniforge3/envs/myenv/bin/mopac
+  Počet linknutých knižníc: 13
+    linux-vdso.so.1 (0x00007ae2607fd000)
+    libmopac.so.2 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libmopac.so.2 (0x00007ae25be00000)
+    libgfortran.so.5 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libgfortran.so.5 (0x00007ae25ba00000)
+    libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007ae25b600000)
+    libblas.so.3 => /home/miroi/miniforge3/envs/myenv/bin/../lib/./libblas.so.3 (0x00007ae258f90000)
+    libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007ae2606c3000)
+    libgomp.so.1 => /home/miroi/miniforge3/envs/myenv/bin/../lib/./libgomp.so.1 (0x00007ae25b8f0000)
+    libgcc_s.so.1 => /home/miroi/miniforge3/envs/myenv/bin/../lib/./libgcc_s.so.1 (0x00007ae260693000)
+    libquadmath.so.0 => /home/miroi/miniforge3/envs/myenv/bin/../lib/./libquadmath.so.0 (0x00007ae26064a000)
+    /lib64/ld-linux-x86-64.so.2 (0x00007ae2607ff000)
+    libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ae260645000)
+    librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007ae260640000)
+    libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007ae260639000)
+
+======================================================================
+2. BALÍK: NWCHEM
+======================================================================
+conda balík:       nwchem
+  conda verzia:    7.3.1
+  conda build:     py312_mpi_ts_h23c3b41b_1002
+  conda kanál:     conda-forge
+pip balík:         (nemá)
+  pip verzia:      (nenájdené)
+Python modul:      (nemá)
+  verzia modulu:   (nenájdené)
+Príkaz:            nwchem
+  cesta:           /home/miroi/miniforge3/envs/myenv/bin/nwchem
+  verzia:          (nezistená)
+Spôsob inštalácie: conda
+  conda install:   conda install -c conda-forge nwchem=7.3.1
+
+--- Linknuté knižnice pre nwchem ---
+  Binárny súbor: /home/miroi/miniforge3/envs/myenv/bin/nwchem
+  Počet linknutých knižníc: 49
+    linux-vdso.so.1 (0x000073f338051000)
+    libscalapack.so => /home/miroi/miniforge3/envs/myenv/bin/../lib/libscalapack.so (0x000073f324200000)
+    libopenblas.so.0 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libopenblas.so.0 (0x000073f321b90000)
+    libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x000073f33803d000)
+    libmpi_usempif08.so.40 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libmpi_usempif08.so.40 (0x000073f3249bb000)
+    libmpi_usempi_ignore_tkr.so.40 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libmpi_usempi_ignore_tkr.so.40 (0x000073f338029000)
+    libmpi_mpifh.so.40 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libmpi_mpifh.so.40 (0x000073f324946000)
+    libmpi.so.40 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libmpi.so.40 (0x000073f321800000)
+    librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x000073f324941000)
+    libgfortran.so.5 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libgfortran.so.5 (0x000073f321400000)
+    libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000073f3212da000)
+    libpython3.12.so.1.0 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libpython3.12.so.1.0 (0x000073f320c00000)
+    libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x000073f32493a000)
+    libutil.so.1 => /usr/lib/x86_64-linux-gnu/libutil.so.1 (0x000073f324935000)
+    libxcf03.so.15 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libxcf03.so.15 (0x000073f32492b000)
+    libxc.so.15 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libxc.so.15 (0x000073f31ba00000)
+    libplumed.so => /home/miroi/miniforge3/envs/myenv/bin/../lib/libplumed.so (0x000073f324921000)
+    libstdc++.so.6 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libstdc++.so.6 (0x000073f31b600000)
+    libfftw3.so.3 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libfftw3.so.3 (0x000073f31b200000)
+    libgomp.so.1 => /home/miroi/miniforge3/envs/myenv/bin/../lib/libgomp.so.1 (0x000073f31b8f0000)
+    ... a ďalších 29
+
+======================================================================
+3. SÚHRN
+======================================================================
+Balík        conda        pip          modul        príkaz       inštalácia
+----------------------------------------------------------------------
+ase          3.30.0       3.30.0       3.30.0       -            conda
+openbabel    3.2.1        3.2.1        3.2.1        áno          conda
+mace         0.3.17       0.3.17       0.3.17       -            conda
+mopac        23.2.6       -            -            áno          conda
+nwchem       7.3.1        -            -            áno          conda
+
+======================================================================
+4. OVERENIE IMPORTU
+======================================================================
+  ase          import OK
+  openbabel    import OK
+  mace         import OK
+  mopac        (nemá Python modul)
+  nwchem       (nemá Python modul)
+
+Hotovo.
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/conda/.

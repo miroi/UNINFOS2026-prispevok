@@ -9,10 +9,16 @@ kontrola_conda_prostredia.py
 Skript slúži na diagnostiku a dokumentáciu conda prostredia používaného
 na výučbu počítačového molekulového modelovania. Je určený na overenie,
 že všetky potrebné vedecké programy sú nainštalované, funkčné a správne
-prepojené s knižnicami.
+prepojené s knižnicami, a zároveň na dokumentáciu hardvéru, na ktorom
+sa výpočty vykonávajú.
 
 Čo skript kontroluje
 ~~~~~~~~~~~~~~~~~~~~
+
+0. **Hardvér**
+   - procesor: model, počet jadier, vlákna, frekvencia (cez /proc/cpuinfo, lscpu)
+   - pamäť: celková a dostupná RAM (cez /proc/meminfo)
+   - GPU: či je prítomná a aká (cez lspci, nvidia-smi, /sys/class/drm)
 
 1. **Conda prostredie**
    - poloha Python interpretu (sys.executable)
@@ -28,19 +34,19 @@ prepojené s knižnicami.
    - Python modul a jeho verzia (cez `importlib.import_module`)
    - príkaz, jeho cesta (cez `shutil.which`) a verzia (cez `--version`)
    - spôsob inštalácie (conda vs. pip)
-   - **presný conda príkaz na inštaláciu** (napr. `conda install -c conda-forge ase=3.30.0`)
-   - **presný pip príkaz na inštaláciu** (napr. `pip install openbabel==3.2.1`)
+   - presný conda príkaz na inštaláciu (napr. `conda install -c conda-forge ase=3.30.0`)
+   - presný pip príkaz na inštaláciu (napr. `pip install openbabel==3.2.1`)
 
 3. **Extra príkazy**
-   - pre **ASE**: `ase info` (vypíše informácie o inštalácii ASE)
-   - pre **MOPAC**: `mopac --version` (vypíše verziu MOPAC)
+   - pre ASE: `ase info`
+   - pre MOPAC: `mopac --version`
 
 4. **Linknuté knižnice (ldd)** – predvolene zapnuté
    - pre každý balík sa pokúsi nájsť binárny súbor (príkaz alebo .so súbor modulu)
    - vykoná `ldd <binary>` a vypíše zoznam linknutých knižníc
    - možno vypnúť cez `--no-libs`
 
-5. **Súhrnná tabuľka** všetkých balíkov (conda verzia, pip verzia, modul, príkaz, spôsob inštalácie)
+5. **Súhrnná tabuľka** všetkých balíkov
 
 6. **Overenie importu** Python modulov (ase, openbabel, mace)
 
@@ -65,12 +71,15 @@ Poznámky
   príkaz vypíše len ak balík existuje aj v conda-forge; inak sa uvedie
   iba `pip install`.
 - Pri balíkoch bez Python modulu (MOPAC, NWChem) sa import preskočí.
+- GPU detekcia je best-effort: používa `lspci`, `nvidia-smi` a `/sys/class/drm`.
+  Ak žiadny z týchto nástrojov nie je dostupný, skript to uvedie.
 """
 
 import argparse
 import importlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -143,6 +152,176 @@ def print_header(title):
     print("\n" + "=" * 70)
     print(title)
     print("=" * 70)
+
+
+def get_hardware_info():
+    """Zistí informácie o hardvéri: CPU, RAM, GPU."""
+    print_header("0. HARDVÉR")
+
+    # --- CPU ---
+    print("--- Procesor ---")
+    cpu_model = None
+    cpu_cores = None
+    cpu_threads = None
+    cpu_mhz = None
+
+    # /proc/cpuinfo
+    cpuinfo_path = Path("/proc/cpuinfo")
+    if cpuinfo_path.exists():
+        try:
+            text = cpuinfo_path.read_text(errors="ignore")
+            # Model name
+            m = re.search(r"model name\s*:\s*(.+)", text)
+            if m:
+                cpu_model = m.group(1).strip()
+            # Počet logických CPU (processor)
+            cpu_threads = len(re.findall(r"^processor\s*:", text, re.MULTILINE))
+            # Počet fyzických jadier (cpu cores) – prvý výskyt
+            m = re.search(r"cpu cores\s*:\s*(\d+)", text)
+            if m:
+                cpu_cores = int(m.group(1))
+            # Frekvencia (cpu MHz) – prvý výskyt
+            m = re.search(r"cpu MHz\s*:\s*([\d.]+)", text)
+            if m:
+                cpu_mhz = float(m.group(1))
+        except Exception as e:
+            print(f"  (chyba čítania /proc/cpuinfo: {e})")
+
+    # lscpu ako doplnok
+    rc, out, err = run(["lscpu"])
+    lscpu_info = {}
+    if rc == 0:
+        for line in out.splitlines():
+            if ":" in line:
+                key, val = line.split(":", 1)
+                lscpu_info[key.strip()] = val.strip()
+
+    if cpu_model:
+        print(f"  Model:            {cpu_model}")
+    elif "Model name" in lscpu_info:
+        print(f"  Model:            {lscpu_info['Model name']}")
+    else:
+        print("  Model:            (nezistené)")
+
+    if cpu_cores:
+        print(f"  Fyzické jadrá:    {cpu_cores}")
+    elif "Core(s) per socket" in lscpu_info and "Socket(s)" in lscpu_info:
+        try:
+            cores = int(lscpu_info["Core(s) per socket"])
+            sockets = int(lscpu_info["Socket(s)"])
+            print(f"  Fyzické jadrá:    {cores * sockets}")
+        except ValueError:
+            pass
+
+    if cpu_threads:
+        print(f"  Logické vlákna:   {cpu_threads}")
+    elif "CPU(s)" in lscpu_info:
+        print(f"  Logické vlákna:   {lscpu_info['CPU(s)']}")
+
+    if cpu_mhz:
+        print(f"  Frekvencia:       {cpu_mhz:.0f} MHz")
+    elif "CPU MHz" in lscpu_info:
+        print(f"  Frekvencia:       {lscpu_info['CPU MHz']} MHz")
+    elif "CPU max MHz" in lscpu_info:
+        print(f"  Frekvencia max:   {lscpu_info['CPU max MHz']} MHz")
+
+    if "Architecture" in lscpu_info:
+        print(f"  Architektúra:     {lscpu_info['Architecture']}")
+    if "Vendor ID" in lscpu_info:
+        print(f"  Výrobca:          {lscpu_info['Vendor ID']}")
+
+    # --- RAM ---
+    print("\n--- Pamäť (RAM) ---")
+    meminfo_path = Path("/proc/meminfo")
+    if meminfo_path.exists():
+        try:
+            text = meminfo_path.read_text(errors="ignore")
+            mem = {}
+            for line in text.splitlines():
+                if ":" in line:
+                    key, val = line.split(":", 1)
+                    mem[key.strip()] = val.strip()
+
+            def to_gib(kb_str):
+                # "16384 kB" -> 16384 -> GiB
+                try:
+                    kb = int(kb_str.split()[0])
+                    return kb / (1024 * 1024)
+                except (ValueError, IndexError):
+                    return None
+
+            total = to_gib(mem.get("MemTotal", ""))
+            available = to_gib(mem.get("MemAvailable", ""))
+            free = to_gib(mem.get("MemFree", ""))
+            swap_total = to_gib(mem.get("SwapTotal", ""))
+            swap_free = to_gib(mem.get("SwapFree", ""))
+
+            if total:
+                print(f"  Celková RAM:      {total:.2f} GiB")
+            if available:
+                print(f"  Dostupná RAM:     {available:.2f} GiB")
+            if free:
+                print(f"  Voľná RAM:        {free:.2f} GiB")
+            if swap_total:
+                print(f"  Swap celkom:      {swap_total:.2f} GiB")
+            if swap_free:
+                print(f"  Swap voľný:       {swap_free:.2f} GiB")
+        except Exception as e:
+            print(f"  (chyba čítania /proc/meminfo: {e})")
+    else:
+        print("  ( /proc/meminfo nie je dostupné )")
+
+    # --- GPU ---
+    print("\n--- GPU ---")
+    gpu_found = False
+
+    # 1) lspci
+    rc, out, err = run(["lspci"])
+    if rc == 0:
+        gpu_lines = [
+            l for l in out.splitlines()
+            if re.search(r"(VGA compatible controller|3D controller|Display controller)", l)
+        ]
+        if gpu_lines:
+            gpu_found = True
+            print(f"  Nájdené GPU (lspci): {len(gpu_lines)}")
+            for line in gpu_lines:
+                # Odstránime prefix "00:02.0 VGA compatible controller: "
+                desc = line.split(":", 2)[-1].strip() if ":" in line else line.strip()
+                print(f"    - {desc}")
+        else:
+            print("  lspci: žiadne GPU nenájdené")
+    else:
+        print(f"  lspci: nedostupné ({err})")
+
+    # 2) nvidia-smi
+    rc, out, err = run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"])
+    if rc == 0 and out:
+        gpu_found = True
+        print("  NVIDIA GPU (nvidia-smi):")
+        for line in out.splitlines():
+            print(f"    - {line.strip()}")
+    else:
+        # nvidia-smi nemusí byť dostupné alebo nie je NVIDIA GPU
+        pass
+
+    # 3) /sys/class/drm
+    drm_path = Path("/sys/class/drm")
+    if drm_path.exists():
+        cards = sorted(drm_path.glob("card[0-9]*"))
+        if cards:
+            gpu_found = True
+            print(f"  DRM zariadenia: {len(cards)}")
+            for card in cards:
+                # Skúsime prečítať vendor/device
+                vendor = card / "device" / "vendor"
+                device = card / "device" / "device"
+                v = vendor.read_text().strip() if vendor.exists() else "?"
+                d = device.read_text().strip() if device.exists() else "?"
+                print(f"    - {card.name}: vendor={v}, device={d}")
+
+    if not gpu_found:
+        print("  GPU: žiadne nenájdené (alebo nedostupné nástroje)")
 
 
 def get_conda_info():
@@ -345,7 +524,7 @@ def get_linked_libs(pkg_key, info, verbose=True):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Kontrola conda prostredia a balíkov ASE, OpenBabel, MACE, MOPAC, NWChem"
+        description="Kontrola hardvéru a conda prostredia (ASE, OpenBabel, MACE, MOPAC, NWChem)"
     )
     parser.add_argument(
         "--no-libs",
@@ -354,15 +533,15 @@ def main():
     )
     args = parser.parse_args()
 
-    # Predvolene je ldd zapnuté; vypne sa len ak je zadané --no-libs
     verbose_libs = not args.no_libs
 
     print("=" * 70)
-    print("KONTROLA CONDA PROSTREDIA")
+    print("KONTROLA HARDVÉRU A CONDA PROSTREDIA")
     print("=" * 70)
     print(f"Dátum: {datetime.now().isoformat()}")
     print(f"ldd linknuté knižnice: {'zapnuté' if verbose_libs else 'vypnuté'}")
 
+    get_hardware_info()
     get_conda_info()
 
     results = {}
