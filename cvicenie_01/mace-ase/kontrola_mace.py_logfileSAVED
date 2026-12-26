@@ -1,0 +1,88 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/mace-ase/.python kontrola_mace.py
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+=== Verzie softvéru ===
+ASE:   3.30.0
+MACE:  0.3.17
+torch: 2.15.0
+
+=== Poloha MACE modelu na disku ===
+torch.hub adresár:  /home/miroi/.cache/torch/hub
+MACE cache adresár: /home/miroi/.cache/mace
+Nájdené modelové súbory:
+  - /home/miroi/.cache/mace/20231210mace128L0_energy_epoch249model  (32.6 MB)
+
+=== Výpočtové zariadenie ===
+CUDA dostupná:     nie
+Aktuálne zariadenie: cpu
+  (MACE kalkulátor bude bežať na CPU)
+
+Using Materials Project MACE for MACECalculator with /home/miroi/.cache/mace/20231210mace128L0_energy_epoch249model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+=== Rozšírené informácie o MACE kalkulátore ===
+Typ kalkulátora:   MACECalculator
+Zariadenie:        cpu
+Presnosť (dtype):  float64
+CuEquivariance:    vypnuté
+D3 disperzia:      vypnutá
+Torch nite:        6
+Čas inicializácie: 0.189 s
+Cesta k modelu:    /home/miroi/.cache/mace/20231210mace128L0_energy_epoch249model  (z cache, odhad)
+
+--- Architektúra modelu ---
+Počet parametrov:  3,847,696
+r_max              6.0
+num_interactions   2
+atomic_numbers     89 prvkov
+Eval mód:          True  (bolo training=True, prepnuté do eval)
+
+Finálna energia: -14.051505 eV
+
+=== Interné súradnice (MACE vs. experiment) ===
+Väzba O-H:   0.9743 Å  (exp: 0.9578 Å | rozdiel: +0.0165 Å)
+Uhol H-O-H:  105.65°   (exp: 104.48°  | rozdiel: +1.17°)
+
+=== Zarovnané kartézske súradnice (Å) ===
+RMSD všetkých atómov: 0.01564 Å
+
+O0: MACE=(+0.0000, +0.0000, +0.0015) | exp=(+0.0000, +0.0000, +0.0000)
+H1: MACE=(-0.0000, +0.7763, -0.5872) | exp=(+0.0000, +0.7572, -0.5865)
+H2: MACE=(-0.0000, -0.7763, -0.5872) | exp=(+0.0000, -0.7572, -0.5865)
+
+=== Deskriptory ===
+Tvar deskriptorov (invariants_only=True): (3, 256)
+Tvar deskriptorov (invariants_only=False): (3, 256)
+Čas deskriptorov: 0.477 s
+
+=== Hessian ===
+Tvar Hessianu (surový): (9, 3, 3)
+Tvar Hessianu (2D): (9, 9)
+Symetria (2D): symetrický
+Čas Hessianu: 1.909 s
+
+=== Konzistencia kalkulátorov ===
+mace_mp energia:        -14.051505 eV
+MACECalculator energia: -14.051505 eV
+Rozdiel:                +0.000000e+00 eV
+Čas konzistencie: 0.433 s
+
+=== Metadáta modelu ===
+Názov súboru modelu: 20231210mace128L0_energy_epoch249model
+Dátum tréningu:      20231210
+Architektúra:        mace128L0
+Epocha:              249
+
+=== Celkový strávený čas ===
+Celkový čas skriptu: 5.587 s
+  - inicializácia MACE: 0.189 s
+  - optimalizácia:      2.312 s
+  - zarovnanie/RMSD:    0.001 s
+  - deskriptory:        0.477 s
+  - Hessian:            1.909 s
+  - konzistencia:       0.433 s
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/mace-ase/.
