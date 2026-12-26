@@ -1,0 +1,61 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/nwchem-ase/.python kontrola_nwchem.py --debug
+Metoda: B3LYP/6-31G* | MPI ranky: 6 | debug: True
+
+======================================================================
+ASE OPTIMALIZACIA (BFGS + NWChem DFT)
+======================================================================
+Spustam ASE BFGS optimalizaciu na 6 MPI rankoch...
+Skonvergované v 3 BFGS krokoch (6.66 s)
+  r(H-H) = 0.7428 A (exp: 0.7414 A, diff: +0.0014 A, +0.19%)
+
+======================================================================
+ASE VIBRACIE (finite differences)
+======================================================================
+Spustam ASE Vibrations...
+Hotové (18.67 s)
+  omega(H-H) = 4453.1 cm^-1 (exp: 4401.2 cm^-1, diff: +51.9 cm^-1, +1.18%)
+
+======================================================================
+VLASTNA NWChem OPTIMALIZACIA + FREKVENCIA (jeden vstup)
+======================================================================
+NWChem vstupny subor: nwchem_native/h2_opt_freq.nw
+Klucove slova: task dft optimize + task dft freq
+Spustam NWChem binarku (mpirun -np 6 nwchem)...
+  [DEBUG] Čítam nwchem_native/h2_opt_freq.nwo (114821 znakov)
+  [DEBUG] r(H-H) z 'Final' sekcie: 0.74279
+  [DEBUG] freq = 4453.12 (z 2 kandidátov)
+NWChem hotovy (8.19 s)
+  r(H-H) = 0.7428 A (exp: 0.7414 A, diff: +0.0014 A, +0.19%)
+  omega(H-H) = 4453.1 cm^-1 (exp: 4401.2 cm^-1, diff: +51.9 cm^-1, +1.18%)
+
+======================================================================
+POROVNANIE ASE vs. NWChem
+======================================================================
+Property           | ASE (BFGS)   | NWChem (native) | d (ASE-NWChem)
+--------------------------------------------------------------------------
+r(H-H) [A]         | 0.7428       | 0.7428         | +0.0000
+omega(H-H) [cm^-1] | 4453.1       | 4453.1         | +0.0
+
+======================================================================
+SUHRNNA TABULKA VS. EXPERIMENT
+======================================================================
+Property           | ASE        | NWChem     | Experiment | d ASE    | d NWChem
+-------------------------------------------------------------------------------
+r(H-H) [A]         | 0.7428     | 0.7428     | 0.7414     | +0.0014  | +0.0014
+omega(H-H) [cm^-1] | 4453.1     | 4453.1     | 4401.2     | +51.9    | +51.9
+===============================================================================
+
+======================================================================
+CELKOVY STRAVENY CAS
+======================================================================
+Celkovy cas skriptu:     33.537 s
+  - ASE BFGS:            6.658 s (3 krokov)
+  - ASE Vibrations:      18.665 s
+  - NWChem native opt+freq: 8.193 s
+Pocet MPI rankov:        6
+Vystupne subory:         /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/nwchem-ase/nwchem_native
+
+ASE trajectory files (.traj):
+  h2_optimization.traj (2639 bytes)
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/nwchem-ase/.
+
