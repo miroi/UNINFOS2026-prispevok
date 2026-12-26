@@ -5,7 +5,15 @@ Priklady na molekulove modelovanie s ukazkou tvorby a ladenia Python skriptov v 
 
 Cvicenia spolu s pridelenymi ulohami ...
 
+Cvicenie 01 
 
+Cvicenie 02
+
+03
+
+04
+
+05
 
 
 
