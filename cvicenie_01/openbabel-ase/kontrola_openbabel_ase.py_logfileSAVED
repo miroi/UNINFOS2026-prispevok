@@ -1,0 +1,206 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/openbabel-ase/.python kontrola_openbabel_ase.py --check-version --debug
+=== Verzie softvéru ===
+ASE:       3.30.0
+OpenBabel: 3.2.1
+Python:    3.12.15
+obabel -V: Open Babel 3.2.1 -- Jul 11 2026 -- 20:00:26
+OpenBabel 3.2.1 >= 3.2.0 – OK
+
+=== Dostupné silové polia v OpenBabel ===
+  uff        dostupné
+  mmff94     dostupné
+  mmff94s    dostupné
+  gaff       dostupné
+  ghemical   dostupné
+
+Výstupný adresár: /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/openbabel-ase/openbabel_ase_output
+
+======================================================================
+SILOVÉ POLE: UFF
+======================================================================
+  [DEBUG] 5a: ASE optimalizácia – začiatok
+  [DEBUG] 5a: počiatočná energia = 0.023070 eV
+  [DEBUG] 5a: BFGS hotový, krokov = 5
+  --- ASE optimalizácia (BFGS) ---
+    log súbor:          openbabel_ase_output/uff_ase_opt.log
+    traj súbor:         openbabel_ase_output/uff_ase_opt.traj
+    Počiatočná energia: 0.023070 eV
+    Finálna energia:    0.000001 eV
+    Väzba O-H:          0.9901 Å  (exp: 0.9578 Å | Δ: +0.0323 Å)
+    Uhol H-O-H:         104.52°   (exp: 104.48° | Δ: +0.04°)
+    RMSD vs. exp:       0.02297 Å
+  [DEBUG] 5b: OpenBabel optimalizácia – začiatok
+  [DEBUG] 5b: OBMol má 3 atómov
+  [DEBUG] 5b: Setup OK, energia pred optimalizáciou = 2.225927 kJ/mol
+  [DEBUG] 5b: ConjugateGradients OK, energia po = 0.000000 kJ/mol
+  [DEBUG] 5b: GetCoordinates(obmol) OK
+  --- OpenBabel optimalizácia (ConjugateGradients) ---
+    Väzba O-H:          0.9902 Å  (exp: 0.9578 Å | Δ: +0.0324 Å)
+    Uhol H-O-H:         104.51°   (exp: 104.48° | Δ: +0.03°)
+    RMSD vs. exp:       0.02302 Å
+  --- Porovnanie ASE vs. OpenBabel ---
+    Δ r(O-H):           -0.0001 Å
+    Δ uhol:             +0.01°
+    RMSD (ASE vs. OB):  0.00009 Å
+  Čas:                  0.044 s
+
+======================================================================
+SILOVÉ POLE: MMFF94
+======================================================================
+  [DEBUG] 5a: ASE optimalizácia – začiatok
+  [DEBUG] 5a: počiatočná energia = 0.000002 eV
+  [DEBUG] 5a: BFGS hotový, krokov = 0
+  --- ASE optimalizácia (BFGS) ---
+    log súbor:          openbabel_ase_output/mmff94_ase_opt.log
+    traj súbor:         openbabel_ase_output/mmff94_ase_opt.traj
+    Počiatočná energia: 0.000002 eV
+    Finálna energia:    0.000002 eV
+    Väzba O-H:          0.9686 Å  (exp: 0.9578 Å | Δ: +0.0108 Å)
+    Uhol H-O-H:         104.00°   (exp: 104.48° | Δ: -0.48°)
+    RMSD vs. exp:       0.00674 Å
+  [DEBUG] 5b: OpenBabel optimalizácia – začiatok
+  [DEBUG] 5b: OBMol má 3 atómov
+  [DEBUG] 5b: Setup OK, energia pred optimalizáciou = 0.000212 kJ/mol
+  [DEBUG] 5b: ConjugateGradients OK, energia po = 0.000000 kJ/mol
+  [DEBUG] 5b: GetCoordinates(obmol) OK
+  --- OpenBabel optimalizácia (ConjugateGradients) ---
+    Väzba O-H:          0.9690 Å  (exp: 0.9578 Å | Δ: +0.0112 Å)
+    Uhol H-O-H:         103.98°   (exp: 104.48° | Δ: -0.50°)
+    RMSD vs. exp:       0.00701 Å
+  --- Porovnanie ASE vs. OpenBabel ---
+    Δ r(O-H):           -0.0004 Å
+    Δ uhol:             +0.02°
+    RMSD (ASE vs. OB):  0.00027 Å
+  Čas:                  0.019 s
+
+======================================================================
+SILOVÉ POLE: MMFF94S
+======================================================================
+  [DEBUG] 5a: ASE optimalizácia – začiatok
+  [DEBUG] 5a: počiatočná energia = 0.000002 eV
+  [DEBUG] 5a: BFGS hotový, krokov = 0
+  --- ASE optimalizácia (BFGS) ---
+    log súbor:          openbabel_ase_output/mmff94s_ase_opt.log
+    traj súbor:         openbabel_ase_output/mmff94s_ase_opt.traj
+    Počiatočná energia: 0.000002 eV
+    Finálna energia:    0.000002 eV
+    Väzba O-H:          0.9686 Å  (exp: 0.9578 Å | Δ: +0.0108 Å)
+    Uhol H-O-H:         104.00°   (exp: 104.48° | Δ: -0.48°)
+    RMSD vs. exp:       0.00674 Å
+  [DEBUG] 5b: OpenBabel optimalizácia – začiatok
+  [DEBUG] 5b: OBMol má 3 atómov
+  [DEBUG] 5b: Setup OK, energia pred optimalizáciou = 0.000212 kJ/mol
+  [DEBUG] 5b: ConjugateGradients OK, energia po = 0.000000 kJ/mol
+  [DEBUG] 5b: GetCoordinates(obmol) OK
+  --- OpenBabel optimalizácia (ConjugateGradients) ---
+    Väzba O-H:          0.9690 Å  (exp: 0.9578 Å | Δ: +0.0112 Å)
+    Uhol H-O-H:         103.98°   (exp: 104.48° | Δ: -0.50°)
+    RMSD vs. exp:       0.00701 Å
+  --- Porovnanie ASE vs. OpenBabel ---
+    Δ r(O-H):           -0.0004 Å
+    Δ uhol:             +0.02°
+    RMSD (ASE vs. OB):  0.00027 Å
+  Čas:                  0.022 s
+
+======================================================================
+SILOVÉ POLE: GAFF
+======================================================================
+  [DEBUG] 5a: ASE optimalizácia – začiatok
+  [DEBUG] 5a: počiatočná energia = 0.749691 eV
+  [DEBUG] 5a: BFGS hotový, krokov = 3
+  --- ASE optimalizácia (BFGS) ---
+    log súbor:          openbabel_ase_output/gaff_ase_opt.log
+    traj súbor:         openbabel_ase_output/gaff_ase_opt.traj
+    Počiatočná energia: 0.749691 eV
+    Finálna energia:    0.000144 eV
+    Väzba O-H:          1.1000 Å  (exp: 0.9578 Å | Δ: +0.1422 Å)
+    Uhol H-O-H:         96.67°   (exp: 104.48° | Δ: -7.81°)
+    RMSD vs. exp:       0.08620 Å
+  [DEBUG] 5b: OpenBabel optimalizácia – začiatok
+  [DEBUG] 5b: OBMol má 3 atómov
+  [DEBUG] 5b: Setup OK, energia pred optimalizáciou = 72.334147 kJ/mol
+  [DEBUG] 5b: ConjugateGradients OK, energia po = 0.010361 kJ/mol
+  [DEBUG] 5b: GetCoordinates(obmol) OK
+  --- OpenBabel optimalizácia (ConjugateGradients) ---
+    Väzba O-H:          1.1000 Å  (exp: 0.9578 Å | Δ: +0.1422 Å)
+    Uhol H-O-H:         99.85°   (exp: 104.48° | Δ: -4.63°)
+    RMSD vs. exp:       0.08972 Å
+  --- Porovnanie ASE vs. OpenBabel ---
+    Δ r(O-H):           -0.0000 Å
+    Δ uhol:             -3.18°
+    RMSD (ASE vs. OB):  0.01959 Å
+  Čas:                  0.036 s
+
+======================================================================
+SILOVÉ POLE: GHEMICAL
+======================================================================
+  [DEBUG] 5a: ASE optimalizácia – začiatok
+  [DEBUG] 5a: počiatočná energia = 0.056390 eV
+  [DEBUG] 5a: BFGS hotový, krokov = 5
+  --- ASE optimalizácia (BFGS) ---
+    log súbor:          openbabel_ase_output/ghemical_ase_opt.log
+    traj súbor:         openbabel_ase_output/ghemical_ase_opt.traj
+    Počiatočná energia: 0.056390 eV
+    Finálna energia:    0.000000 eV
+    Väzba O-H:          0.9501 Å  (exp: 0.9578 Å | Δ: -0.0077 Å)
+    Uhol H-O-H:         109.49°   (exp: 104.48° | Δ: +5.01°)
+    RMSD vs. exp:       0.02354 Å
+  [DEBUG] 5b: OpenBabel optimalizácia – začiatok
+  [DEBUG] 5b: OBMol má 3 atómov
+  [DEBUG] 5b: Setup OK, energia pred optimalizáciou = 5.440819 kJ/mol
+  [DEBUG] 5b: ConjugateGradients OK, energia po = 0.000000 kJ/mol
+  [DEBUG] 5b: GetCoordinates(obmol) OK
+  --- OpenBabel optimalizácia (ConjugateGradients) ---
+    Väzba O-H:          0.9500 Å  (exp: 0.9578 Å | Δ: -0.0078 Å)
+    Uhol H-O-H:         109.50°   (exp: 104.48° | Δ: +5.02°)
+    RMSD vs. exp:       0.02356 Å
+  --- Porovnanie ASE vs. OpenBabel ---
+    Δ r(O-H):           +0.0001 Å
+    Δ uhol:             -0.01°
+    RMSD (ASE vs. OB):  0.00004 Å
+  Čas:                  0.028 s
+
+======================================================================
+SÚHRNNÁ TABUĽKA
+======================================================================
+
+--- ASE optimalizácia ---
+Pole       O-H      Δ O-H    Uhol     Δ uhol   RMSD     Čas
+----------------------------------------------------------------------
+uff        0.9901   +0.0323  104.52   +0.04    0.02297  0.044
+mmff94     0.9686   +0.0108  104.00   -0.48    0.00674  0.019
+mmff94s    0.9686   +0.0108  104.00   -0.48    0.00674  0.022
+gaff       1.1000   +0.1422  96.67    -7.81    0.08620  0.036
+ghemical   0.9501   -0.0077  109.49   +5.01    0.02354  0.028
+
+--- OpenBabel optimalizácia ---
+Pole       O-H      Δ O-H    Uhol     Δ uhol   RMSD
+----------------------------------------------------------------------
+uff        0.9902   +0.0324  104.51   +0.03    0.02302
+mmff94     0.9690   +0.0112  103.98   -0.50    0.00701
+mmff94s    0.9690   +0.0112  103.98   -0.50    0.00701
+gaff       1.1000   +0.1422  99.85    -4.63    0.08972
+ghemical   0.9500   -0.0078  109.50   +5.02    0.02356
+
+--- Porovnanie ASE vs. OpenBabel ---
+Pole       Δ r(O-H)   Δ uhol     RMSD
+----------------------------------------------------------------------
+uff        -0.0001    +0.01      0.00009
+mmff94     -0.0004    +0.02      0.00027
+mmff94s    -0.0004    +0.02      0.00027
+gaff       -0.0000    -3.18      0.01959
+ghemical   +0.0001    -0.01      0.00004
+
+--- Poznámka k mmff94 vs. mmff94s ---
+  Pre H2O sú výsledky mmff94 a mmff94s identické (rovnaká parameterizácia
+  pre vodu). Pre iné molekuly (napr. s funkčnými skupinami) sa môžu líšiť –
+  mmff94s je 'static' varianta optimalizovaná na minimalizáciu energie.
+
+======================================================================
+CELKOVÝ STRÁVENÝ ČAS
+======================================================================
+Celkový čas skriptu: 0.297 s
+Počet testovaných silových polí: 5
+Priemerný čas na silové pole: 0.030 s
+Výstupné súbory (log, traj): /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/openbabel-ase/openbabel_ase_output
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/openbabel-ase/.
