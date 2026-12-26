@@ -1,0 +1,28 @@
+start h2_pol
+title "H2 polarizability B3LYP/aug-cc-pVTZ"
+
+print low
+
+geometry units angstroms
+  H 0.0 0.0 0.3714
+  H 0.0 0.0 -0.3714
+end
+
+basis spherical
+  * library aug-cc-pvtz
+end
+
+dft
+  xc b3lyp
+  convergence energy 1e-10
+  convergence density 1e-10
+  convergence gradient 1e-10
+end
+
+task dft energy
+
+property
+  response 1 0.0
+end
+
+task dft property
