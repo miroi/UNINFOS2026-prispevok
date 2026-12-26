@@ -25,4 +25,5 @@ property
   response 1 0.0
 end
 
+task dft optimize
 task dft property

@@ -1,0 +1,841 @@
+ argument  1 = h2_ccsd.nw
+                                         
+                                         
+
+
+             Northwest Computational Chemistry Package (NWChem) 7.3.0
+             --------------------------------------------------------
+
+
+                    Environmental Molecular Sciences Laboratory
+                       Pacific Northwest National Laboratory
+                                Richland, WA 99352
+
+                              Copyright (c) 1994-2025
+                       Pacific Northwest National Laboratory
+                            Battelle Memorial Institute
+
+             NWChem is an open-source computational chemistry package
+                        distributed under the terms of the
+                      Educational Community License (ECL) 2.0
+             A copy of the license is included with this distribution
+                              in the LICENSE.TXT file
+
+                                  ACKNOWLEDGMENT
+                                  --------------
+
+            This software and its documentation were developed at the
+            EMSL at Pacific Northwest National Laboratory, a multiprogram
+            national laboratory, operated for the U.S. Department of Energy
+            by Battelle under Contract Number DE-AC05-76RL01830. Support
+            for this work was provided by the Department of Energy Office
+            of Biological and Environmental Research, Office of Basic
+            Energy Sciences, and the Office of Advanced Scientific Computing.
+
+
+           Job information
+           ---------------
+
+    hostname        = MiroPhenomII-X6
+    program         = nwchem
+    date            = Sun Dec 27 00:19:29 2026
+
+    compiled        = Wed_Dec_10_07:03:41_2025
+    source          = /home/conda/feedstock_root/build_artifacts/bld/rattler-build_nwchem_1765343021/work
+    nwchem branch   = 7.3.0
+    nwchem revision = 3272822
+    ga revision     = 5.9.2
+    use scalapack   = T
+    input           = h2_ccsd.nw
+    prefix          = h2_ccsd.
+    data base       = ./h2_ccsd.db
+    status          = startup
+    nproc           =        6
+    time left       =     -1s
+
+
+
+           Memory information
+           ------------------
+
+    heap     =     26214400 doubles =      200.0 Mbytes
+    stack    =     26214397 doubles =      200.0 Mbytes
+    global   =     52428800 doubles =      400.0 Mbytes (distinct from heap & stack)
+    total    =    104857597 doubles =      800.0 Mbytes
+    verify   = yes
+    hardfail = no 
+
+
+           Directory information
+           ---------------------
+
+  0 permanent = .
+  0 scratch   = .
+
+
+
+
+                                NWChem Input Module
+                                -------------------
+
+
+                      H2 polarizability TCE CCSD/aug-cc-pVTZ
+                      --------------------------------------
+
+ Scaling coordinates for geometry "geometry" by  1.889725989
+ (inverse scale =  0.529177249)
+
+ Turning off AUTOSYM since
+ SYMMETRY directive was detected!
+
+
+          ------
+          auto-z
+          ------
+  no constraints, skipping    0.0000000000000000     
+  no constraints, skipping    0.0000000000000000     
+
+
+                             Geometry "geometry" -> ""
+                             -------------------------
+
+ Output coordinates in angstroms (scale by  1.889725989 to convert to a.u.)
+
+  No.       Tag          Charge          X              Y              Z
+ ---- ---------------- ---------- -------------- -------------- --------------
+    1 H                    1.0000     0.00000000     0.00000000     0.37140000
+    2 H                    1.0000     0.00000000     0.00000000    -0.37140000
+
+      Atomic Mass 
+      ----------- 
+
+      H                  1.007825
+
+
+ Effective nuclear repulsion energy (a.u.)       0.7124087897
+
+            Nuclear Dipole moment (a.u.) 
+            ----------------------------
+        X                 Y               Z
+ ---------------- ---------------- ----------------
+     0.0000000000     0.0000000000     0.0000000000
+
+
+
+                                Z-matrix (autoz)
+                                -------- 
+
+ Units are Angstrom for bonds and degrees for angles
+
+      Type          Name      I     J     K     L     M      Value
+      ----------- --------  ----- ----- ----- ----- ----- ----------
+    1 Stretch                  1     2                       0.74280
+
+
+            XYZ format geometry
+            -------------------
+     2
+ geometry
+ H                     0.00000000     0.00000000     0.37140000
+ H                     0.00000000     0.00000000    -0.37140000
+
+  library name resolved from: environment
+  library file name is: </home/miroi/miniforge3/envs/myenv/share/nwchem/libraries/>
+  
+
+
+ Summary of "ao basis" -> "" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ *                        aug-cc-pvtz                 on all atoms 
+
+
+                      Basis "ao basis" -> "ao basis" (spherical)
+                      -----
+  H (Hydrogen)
+  ------------
+            Exponent  Coefficients 
+       -------------- ---------------------------------------------------------
+  1 S  3.38700000E+01  0.006068
+  1 S  5.09500000E+00  0.045308
+  1 S  1.15900000E+00  0.202822
+
+  2 S  3.25800000E-01  1.000000
+
+  3 S  1.02700000E-01  1.000000
+
+  4 S  2.52600000E-02  1.000000
+
+  5 P  1.40700000E+00  1.000000
+
+  6 P  3.88000000E-01  1.000000
+
+  7 P  1.02000000E-01  1.000000
+
+  8 D  1.05700000E+00  1.000000
+
+  9 D  2.47000000E-01  1.000000
+
+
+
+ Summary of "ao basis" -> "ao basis" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ H                        aug-cc-pvtz                9       23   4s3p2d
+
+
+                                 NWChem SCF Module
+                                 -----------------
+
+
+                      H2 polarizability TCE CCSD/aug-cc-pVTZ
+
+
+
+  ao basis        = "ao basis"
+  functions       =    46
+  atoms           =     2
+  closed shells   =     1
+  open shells     =     0
+  charge          =   0.00
+  wavefunction    = RHF 
+  input vectors   = atomic
+  output vectors  = ./h2_ccsd.movecs
+  use symmetry    = F
+  symmetry adapt  = F
+
+
+ Summary of "ao basis" -> "ao basis" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ H                        aug-cc-pvtz                9       23   4s3p2d
+
+
+
+ Forming initial guess at       0.2s
+
+
+      Superposition of Atomic Density Guess
+      -------------------------------------
+
+ Sum of atomic energies:          -0.99964326
+
+      Non-variational initial energy
+      ------------------------------
+
+ Total energy =      -0.850976
+ 1-e energy   =      -2.217342
+ 2-e energy   =       0.653957
+ HOMO         =      -0.584863
+ LUMO         =       0.046969
+
+
+ Starting SCF solution at       0.3s
+
+
+
+ ----------------------------------------------
+         Quadratically convergent ROHF
+
+ Convergence threshold     :          1.000E-04
+ Maximum no. of iterations :           30
+ Final Fock-matrix accuracy:          1.000E-07
+ ----------------------------------------------
+
+
+              iter       energy          gnorm     gmax       time
+             ----- ------------------- --------- --------- --------
+                 1       -1.1316766134  1.01D-01  6.41D-02      0.3
+                 2       -1.1329955923  9.82D-03  5.01D-03      0.4
+                 3       -1.1330066907  2.75D-05  1.88D-05      0.5
+
+
+       Final RHF  results 
+       ------------------ 
+
+         Total SCF energy =     -1.133006690748
+      One-electron energy =     -2.503229887317
+      Two-electron energy =      0.657814406854
+ Nuclear repulsion energy =      0.712408789714
+
+        Time for solution =      0.2s
+
+
+             Final eigenvalues
+             -----------------
+
+              1      
+    1   -0.5938
+    2    0.0525
+    3    0.0531
+    4    0.1901
+    5    0.2088
+    6    0.2088
+    7    0.2847
+    8    0.2974
+    9    0.2974
+   10    0.4176
+   11    0.4201
+
+                       ROHF Final Molecular Orbital Analysis
+                       -------------------------------------
+
+ Vector    1  Occ=2.000000D+00  E=-5.938005D-01
+              MO Center=  1.0D-16, -3.7D-18, -1.1D-13, r^2= 7.2D-01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     2      0.284281  1 H  s                 25      0.284281  2 H  s          
+     1      0.187295  1 H  s                 24      0.187295  2 H  s          
+
+ Vector    2  Occ=0.000000D+00  E= 5.253790D-02
+              MO Center=  5.3D-18, -3.1D-17,  5.3D-11, r^2= 1.5D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     3      5.059745  1 H  s                  4      5.079169  1 H  s          
+    26     -5.059745  2 H  s                 27     -5.079169  2 H  s          
+    13     -1.296831  1 H  pz                36     -1.296831  2 H  pz         
+     2      0.646505  1 H  s                 25     -0.646505  2 H  s          
+    10     -0.238761  1 H  pz                33     -0.238761  2 H  pz         
+
+ Vector    3  Occ=0.000000D+00  E= 5.312728D-02
+              MO Center= -2.7D-15,  1.6D-15, -5.3D-11, r^2= 1.2D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     4      0.701596  1 H  s                 27      0.701596  2 H  s          
+     3     -0.390420  1 H  s                 26     -0.390420  2 H  s          
+
+ Vector    4  Occ=0.000000D+00  E= 1.901472D-01
+              MO Center=  9.7D-16,  5.8D-16,  7.6D-13, r^2= 8.1D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     3     20.734838  1 H  s                 26    -20.734838  2 H  s          
+    13     -5.609546  1 H  pz                36     -5.609546  2 H  pz         
+     4      3.882873  1 H  s                 27     -3.882873  2 H  s          
+     2      1.944235  1 H  s                 25     -1.944235  2 H  s          
+    10     -0.849568  1 H  pz                33     -0.849568  2 H  pz         
+
+ Vector    5  Occ=0.000000D+00  E= 2.088325D-01
+              MO Center= -2.7D-15, -5.1D-15,  2.8D-13, r^2= 3.7D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    12      0.506381  1 H  py                35      0.506381  2 H  py         
+    11      0.192722  1 H  px                34      0.192722  2 H  px         
+
+ Vector    6  Occ=0.000000D+00  E= 2.088325D-01
+              MO Center=  3.6D-15, -2.8D-15,  2.8D-13, r^2= 3.7D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    11      0.506381  1 H  px                34      0.506381  2 H  px         
+    12     -0.192722  1 H  py                35     -0.192722  2 H  py         
+
+ Vector    7  Occ=0.000000D+00  E= 2.847102D-01
+              MO Center= -4.0D-16, -5.5D-16, -1.8D-13, r^2= 6.8D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    13      2.342606  1 H  pz                36     -2.342606  2 H  pz         
+     3      0.673110  1 H  s                 26      0.673110  2 H  s          
+     4     -0.380902  1 H  s                 27     -0.380902  2 H  s          
+    21     -0.336550  1 H  d  0              44     -0.336550  2 H  d  0       
+     2      0.318674  1 H  s                 25      0.318674  2 H  s          
+
+ Vector    8  Occ=0.000000D+00  E= 2.974292D-01
+              MO Center= -1.2D-15, -1.0D-15, -2.6D-13, r^2= 6.1D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    11      3.151463  1 H  px                34     -3.151463  2 H  px         
+    22      0.445282  1 H  d  1              45      0.445282  2 H  d  1       
+     8      0.387015  1 H  px                31     -0.387015  2 H  px         
+    12     -0.170084  1 H  py                35      0.170084  2 H  py         
+
+ Vector    9  Occ=0.000000D+00  E= 2.974292D-01
+              MO Center=  5.8D-16, -8.1D-16, -2.5D-13, r^2= 6.1D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    12      3.151463  1 H  py                35     -3.151463  2 H  py         
+    20     -0.445282  1 H  d -1              43     -0.445282  2 H  d -1       
+     9      0.387015  1 H  py                32     -0.387015  2 H  py         
+    11      0.170084  1 H  px                34     -0.170084  2 H  px         
+
+ Vector   10  Occ=0.000000D+00  E= 4.175794D-01
+              MO Center=  1.8D-15,  5.6D-15,  1.4D-11, r^2= 4.9D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    13      1.350727  1 H  pz                36     -1.350727  2 H  pz         
+     2      1.338890  1 H  s                 25      1.338890  2 H  s          
+     3     -1.163841  1 H  s                 26     -1.163841  2 H  s          
+    21     -0.397145  1 H  d  0              44     -0.397145  2 H  d  0       
+    10      0.321072  1 H  pz                33     -0.321072  2 H  pz         
+
+ Vector   11  Occ=0.000000D+00  E= 4.201003D-01
+              MO Center=  3.8D-16,  2.3D-16, -1.4D-11, r^2= 6.7D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     3     62.635417  1 H  s                 26    -62.635417  2 H  s          
+    13    -14.932450  1 H  pz                36    -14.932450  2 H  pz         
+     4      2.597452  1 H  s                 27     -2.597452  2 H  s          
+     2      2.280474  1 H  s                 25     -2.280474  2 H  s          
+    10     -0.947131  1 H  pz                33     -0.947131  2 H  pz         
+
+ Vector   12  Occ=0.000000D+00  E= 7.377594D-01
+              MO Center= -3.2D-16, -6.3D-17, -5.3D-14, r^2= 3.4D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     3     25.404338  1 H  s                 26    -25.404338  2 H  s          
+     2     -9.861586  1 H  s                 25      9.861586  2 H  s          
+    13     -5.179104  1 H  pz                36     -5.179104  2 H  pz         
+    10      3.178253  1 H  pz                33      3.178253  2 H  pz         
+    21     -1.043390  1 H  d  0              44      1.043390  2 H  d  0       
+
+
+ center of mass
+ --------------
+ x =   0.00000000 y =   0.00000000 z =   0.00000000
+
+ moments of inertia (a.u.)
+ ------------------
+           0.992879612784           0.000000000000           0.000000000000
+           0.000000000000           0.992879612784           0.000000000000
+           0.000000000000           0.000000000000           0.000000000000
+
+  Mulliken analysis of the total density
+  --------------------------------------
+
+    Atom       Charge   Shell Charges
+ -----------   ------   -------------------------------------------------------
+    1 H    1     1.00   0.25  0.52  0.22 -0.00  0.00  0.01  0.00  0.00 -0.00
+    2 H    1     1.00   0.25  0.52  0.22 -0.00  0.00  0.01  0.00  0.00 -0.00
+
+       Multipole analysis of the density wrt the origin
+       ------------------------------------------------
+
+     L   x y z        total         open         nuclear
+     -   - - -        -----         ----         -------
+     0   0 0 0     -0.000000      0.000000      2.000000
+
+     1   1 0 0     -0.000000      0.000000      0.000000
+     1   0 1 0      0.000000      0.000000      0.000000
+     1   0 0 1      0.000000      0.000000      0.000000
+
+     2   2 0 0     -1.561756      0.000000      0.000000
+     2   1 1 0     -0.000000      0.000000      0.000000
+     2   1 0 1      0.000000      0.000000      0.000000
+     2   0 2 0     -1.561756      0.000000      0.000000
+     2   0 1 1      0.000000      0.000000      0.000000
+     2   0 0 2     -1.060283      0.000000      0.985171
+
+                   NWChem Extensible Many-Electron Theory Module
+                   ---------------------------------------------
+
+              ======================================================
+                   This portion of the program was automatically
+                  generated by a Tensor Contraction Engine (TCE).
+                  The development of this portion of the program
+                 and TCE was supported by US Department of Energy,
+                Office of Science, Office of Basic Energy Science.
+                      TCE is a product of Battelle and PNNL.
+              Please cite: S.Hirata, J.Phys.Chem.A 107, 9887 (2003).
+              ======================================================
+
+                      H2 polarizability TCE CCSD/aug-cc-pVTZ
+
+
+            General Information
+            -------------------
+      Number of processors :     6
+         Wavefunction type : Restricted Hartree-Fock
+          No. of electrons :     2
+           Alpha electrons :     1
+            Beta electrons :     1
+           No. of orbitals :    92
+            Alpha orbitals :    46
+             Beta orbitals :    46
+        Alpha frozen cores :     0
+         Beta frozen cores :     0
+     Alpha frozen virtuals :     0
+      Beta frozen virtuals :     0
+         Spin multiplicity : singlet 
+    Number of AO functions :    46
+       Number of AO shells :    18
+        Use of symmetry is : off
+      Symmetry adaption is : off
+         Schwarz screening : 0.10D-09
+
+          Correlation Information
+          -----------------------
+          Calculation type : Coupled-cluster singles & doubles                           
+   Perturbative correction : none                                                        
+            Max iterations :      100
+        Residual threshold : 0.10D-06
+     T(0) DIIS level shift : 0.00D+00
+     L(0) DIIS level shift : 0.00D+00
+     T(1) DIIS level shift : 0.00D+00
+     L(1) DIIS level shift : 0.00D+00
+     T(R) DIIS level shift : 0.00D+00
+     T(I) DIIS level shift : 0.00D+00
+   CC-T/L Amplitude update :  5-th order DIIS
+    CC-LR Amplitude update :  5-th order DIIS
+                I/O scheme : Global Array Library
+        L-threshold :  0.10D-06
+        EOM-threshold :  0.10D-06
+ no EOMCCSD initial starts read in
+ TCE RESTART OPTIONS
+ READ_INT:   F
+ WRITE_INT:  F
+ READ_TA:    F
+ WRITE_TA:   F
+ READ_XA:    F
+ WRITE_XA:   F
+ READ_IN3:   F
+ WRITE_IN3:  F
+ SLICE:      F
+ D4D5:       F
+ quantumc:   F
+ qrotation:  F
+ pwtce:      F
+ qducc:      F
+ nacto:                         0
+ nrotv:                         0
+ nrot:                          0
+
+            Memory Information
+            ------------------
+          Available GA space size is     314570684 doubles
+          Available MA space size is      52427348 doubles
+
+ Maximum block size supplied by input
+ Maximum block size        16 doubles
+
+ tile_dim =     15
+
+ Block   Spin    Irrep     Size     Offset   Alpha
+ -------------------------------------------------
+   1    alpha     a      1 doubles       0       1
+   2    beta      a      1 doubles       1       1
+   3    alpha     a     15 doubles       2       3
+   4    alpha     a     15 doubles      17       4
+   5    alpha     a     15 doubles      32       5
+   6    beta      a     15 doubles      47       3
+   7    beta      a     15 doubles      62       4
+   8    beta      a     15 doubles      77       5
+
+ Global array virtual files algorithm will be used
+
+ Parallel file system coherency ......... OK
+
+ SCF dipole moments / hartree & Debye
+ ------------------------------------
+   X         0.0000000      0.0000000
+   Y        -0.0000000     -0.0000000
+   Z        -0.0000000     -0.0000000
+ Total       0.0000000      0.0000000
+ ------------------------------------
+
+ Cpu & wall time / sec            0.0            0.0
+
+ X   axis ( a   symmetry)
+ dipole file size   =             2116
+ dipole file name   = ./h2_ccsd.d1x
+
+ Y   axis ( a   symmetry)
+ dipole file size   =             2116
+ dipole file name   = ./h2_ccsd.d1y
+
+ Z   axis ( a   symmetry)
+ dipole file size   =             2116
+ dipole file name   = ./h2_ccsd.d1z
+
+ Fock matrix recomputed
+ 1-e file size   =             2116
+ 1-e file name   = ./h2_ccsd.f1
+ Cpu & wall time / sec            0.0            0.0
+ 4-electron integrals stored in orbital form
+
+ v2    file size   =          1126621
+ 4-index algorithm nr.   1 is used
+ imaxsize =       30
+ imaxsize ichop =        0
+ v2int file size   =          1231259
+ Cpu & wall time / sec           13.6           13.6
+ T1-number-of-tasks                    3
+
+ t1 file size   =               45
+ t1 file name   = ./h2_ccsd.t1
+ t1 file handle =       -997
+ T2-number-of-boxes                   15
+
+ t2 file size   =             3375
+ t2 file name   = ./h2_ccsd.t2
+ t2 file handle =       -986
+CCSD iterations
+ ---------------------------------------------------------
+ Iter          Residuum       Correlation     Cpu    Wall 
+ ---------------------------------------------------------
+NEW TASK SCHEDULING
+CCSD_T1_NTS --- OK
+CCSD_T2_NTS --- OK
+    1   0.0714851383045  -0.0319948325281     0.2     0.2
+    2   0.0231965437525  -0.0372878367094     0.1     0.1
+    3   0.0082991322551  -0.0388286137183     0.1     0.1
+    4   0.0031577365019  -0.0393394808734     0.1     0.1
+    5   0.0012534455520  -0.0395198791217     0.1     0.1
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6   0.0000501977368  -0.0396301441882     0.1     0.1
+    7   0.0000125768451  -0.0396288833528     0.1     0.1
+    8   0.0000043707439  -0.0396288561178     0.1     0.1
+    9   0.0000016556941  -0.0396288516198     0.1     0.1
+   10   0.0000006652968  -0.0396288583287     0.1     0.1
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11   0.0000001262712  -0.0396288646268     0.1     0.1
+   12   0.0000000380397  -0.0396288684533     0.1     0.1
+ -----------------------------------------------------------------
+ Iterations converged
+ CCSD correlation energy / hartree =        -0.039628868453292
+ CCSD total energy / hartree       =        -1.172635559201507
+
+ Singles contributions
+
+ Doubles contributions
+
+ CCSD Lambda iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.1340784410537     0.4     0.4
+    2          0.0046747791860     0.3     0.3
+    3          0.0004861853283     0.3     0.3
+    4          0.0000644240557     0.4     0.4
+    5          0.0000096172397     0.4     0.4
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0000000739499     0.3     0.3
+ ---------------------------------------------
+ Iterations converged
+1-PDM CCSD : h-h block
+
+ 1PDM h-h block largest contributions
+
+
+1-PDM CCSD : p-p block
+
+ 1PDM p-p block largest contributions
+
+
+1-PDM CCSD : h-p block
+
+ 1PDM h-p block largest contributions
+
+
+1-PDM CCSD : p-h block
+
+ 1PDM p-h block largest contributions
+
+
+1-PDM CCSD : all done
+
+
+Lambda-CCSD leading excitations:
+
+ Singles contributions
+
+ Doubles contributions
+
+ CCSD dipole moments / hartree & Debye
+ ------------------------------------
+   X        -0.0000000     -0.0000000
+   Y        -0.0000000     -0.0000000
+   Z        -0.0000000     -0.0000000
+ Total       0.0000000      0.0000000
+ ------------------------------------
+
+ X   axis ( a   symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSD-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.4198624975453     0.2     0.2
+    2          0.3771948990453     0.2     0.2
+    3          0.1792948568234     0.2     0.2
+    4          0.0817498585596     0.2     0.2
+    5          0.0364090830748     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0011839390062     0.2     0.2
+    7          0.0002732520320     0.2     0.2
+    8          0.0000860172935     0.2     0.2
+    9          0.0000304859442     0.2     0.2
+   10          0.0000115143666     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0000009035000     0.2     0.2
+   12          0.0000002462041     0.2     0.2
+   13          0.0000001086214     0.3     0.3
+   14          0.0000000487613     0.6     0.6
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( a   symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSD-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.4198624975453     0.2     0.2
+    2          0.3771948990453     0.2     0.2
+    3          0.1792948568234     0.3     0.3
+    4          0.0817498585596     0.2     0.2
+    5          0.0364090830748     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0011839390062     0.2     0.2
+    7          0.0002732520320     0.2     0.2
+    8          0.0000860172935     0.2     0.2
+    9          0.0000304859442     0.2     0.2
+   10          0.0000115143666     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0000009035000     0.2     0.2
+   12          0.0000002462041     0.2     0.2
+   13          0.0000001086214     0.2     0.2
+   14          0.0000000487613     0.2     0.2
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a   symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSD-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.4632058576703     0.2     0.2
+    2          0.5464160475564     0.2     0.2
+    3          0.2354874742130     0.2     0.2
+    4          0.1104612966198     0.2     0.2
+    5          0.0504868774638     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0027423413517     0.2     0.2
+    7          0.0007678617473     0.3     0.3
+    8          0.0002750940902     0.2     0.2
+    9          0.0001070653788     0.2     0.2
+   10          0.0000428691126     0.3     0.3
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0000050664729     0.2     0.2
+   12          0.0000015628850     0.2     0.2
+   13          0.0000006848512     0.2     0.2
+   14          0.0000003074741     0.2     0.2
+   15          0.0000001389907     0.2     0.2
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000000147955     0.2     0.2
+ ---------------------------------------------
+ Iterations converged
+
+ CCSD-LR dipole moments / hartree & Debye
+ --------------------------------
+ X       0.0000000      0.0000000
+ Y      -0.0000000     -0.0000000
+ Z      -0.0000000     -0.0000000
+ --------------------------------
+
+ CCSD Linear Response polarizability / au 
+ Frequency  =       0.0000000 / au
+ Wavelength =        Infinity / nm
+ -------------------------------------------------------|-----------------------------------------------
+                     atomic units (bohr^3)              |                   angstroms^3           
+                  X              Y              Z       |             X              Y              Z
+ -------------------------------------------------------|-----------------------------------------------
+ X            4.6148859      0.0000000     -0.0000000   |      0.6838557      0.0000000     -0.0000000
+ Y            0.0000000      4.6148859     -0.0000000   |      0.0000000      0.6838557     -0.0000000
+ Z           -0.0000000     -0.0000000      6.4253627   |     -0.0000000     -0.0000000      0.9521407
+ -------------------------------------------------------|-----------------------------------------------
+ Eigs =       4.6148859      4.6148859      6.4253627   |      0.6838557      0.6838557      0.9521407
+ Isotropic   =               5.2183782                  |                     0.7732840
+ Anisotropic =               1.8104769                  |                     0.2682850
+ -------------------------------------------------------|-----------------------------------------------
+ Cpu & wall time / sec            4.7            4.7
+
+ Task  times  cpu:       32.4s     wall:       32.4s
+
+
+                                NWChem Input Module
+                                -------------------
+
+
+ Summary of allocated global arrays
+-----------------------------------
+  No active global arrays
+
+
+MA_summarize_allocated_blocks: starting scan ...
+MA_summarize_allocated_blocks: scan completed: 0 heap blocks, 0 stack blocks
+MA usage statistics:
+
+	allocation statistics:
+					      heap	     stack
+					      ----	     -----
+	current number of blocks	         0	         0
+	maximum number of blocks	        16	        55
+	current total bytes		         0	         0
+	maximum total bytes		     80104	  22510152
+	maximum total K-bytes		        81	     22511
+	maximum total M-bytes		         1	        23
+
+
+                                     CITATION
+                                     --------
+                Please cite the following reference when publishing
+                           results obtained with NWChem:
+
+          E. Apra, E. J. Bylaska, W. A. de Jong, N. Govind, K. Kowalski,
+       T. P. Straatsma, M. Valiev, H. J. J. van Dam, Y. Alexeev, J. Anchell,
+       V. Anisimov, F. W. Aquino, R. Atta-Fynn, J. Autschbach, N. P. Bauman,
+     J. C. Becca, D. E. Bernholdt, K. Bhaskaran-Nair, S. Bogatko, P. Borowski,
+         J. Boschen, J. Brabec, A. Bruner, E. Cauet, Y. Chen, G. N. Chuev,
+      C. J. Cramer, J. Daily, M. J. O. Deegan, T. H. Dunning Jr., M. Dupuis,
+   K. G. Dyall, G. I. Fann, S. A. Fischer, A. Fonari, H. Fruchtl, L. Gagliardi,
+      J. Garza, N. Gawande, S. Ghosh, K. Glaesemann, A. W. Gotz, J. Hammond,
+       V. Helms, E. D. Hermes, K. Hirao, S. Hirata, M. Jacquelin, L. Jensen,
+   B. G. Johnson, H. Jonsson, R. A. Kendall, M. Klemm, R. Kobayashi, V. Konkov,
+      S. Krishnamoorthy, M. Krishnan, Z. Lin, R. D. Lins, R. J. Littlefield,
+      A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich, J. Martin del Campo,
+   D. Mejia-Rodriguez, J. E. Moore, J. M. Mullin, T. Nakajima, D. R. Nascimento,
+    J. A. Nichols, P. J. Nichols, J. Nieplocha, A. Otero-de-la-Roza, B. Palmer,
+    A. Panyala, T. Pirojsirikul, B. Peng, R. Peverati, J. Pittner, L. Pollack,
+   R. M. Richard, P. Sadayappan, G. C. Schatz, W. A. Shelton, D. W. Silverstein,
+   D. M. A. Smith, T. A. Soares, D. Song, M. Swart, H. L. Taylor, G. S. Thomas,
+            V. Tipparaju, D. G. Truhlar, K. Tsemekhman, T. Van Voorhis,
+      A. Vazquez-Mayagoitia, P. Verma, O. Villa, A. Vishnu, K. D. Vogiatzis,
+        D. Wang, J. H. Weare, M. J. Williamson, T. L. Windus, K. Wolinski,
+        A. T. Wong, Q. Wu, C. Yang, Q. Yu, M. Zacharias, Z. Zhang, Y. Zhao,
+                                and R. J. Harrison
+                        "NWChem: Past, present, and future
+                         J. Chem. Phys. 152, 184102 (2020)
+                               doi:10.1063/5.0004997
+
+                                      AUTHORS
+                                      -------
+        E. Apra, E. J. Bylaska, N. Govind, K. Kowalski, D. Mejia-Rodriguez,
+        N. P. Bauman, A. Panyala, R. J. Harrison, M. Valiev, W. A. de Jong,
+       T. P. Straatsma, H. J. J. van Dam, D. Wang, T. L. Windus, J. Hammond,
+     J. Autschbach, R. de P. Soares, A. Kunitsa, K. Bhaskaran-Nair, J. Brabec,
+      K. Lopata, S. A. Fischer, S. Krishnamoorthy, M. Jacquelin, R. Goswami,
+       A. Woods, W. Ma, M. Klemm, O. Villa, Y. Chen, V. Anisimov, F. Aquino,
+     S. Hirata, M. T. Hackler, E. Hermes, L. Jensen, J. E. Moore, J. C. Becca,
+      V. Konjkov, T. Risthaus, M. Malagoli, A. Marenich, A. Otero-de-la-Roza,
+        J. Mullin, P. Nichols, R. Peverati, J. Pittner, Y. Zhao, P.-D. Fan,
+        A. Fonari, M. J. Williamson, J. R. Rehr, M. Dupuis, D. Silverstein,
+    D. M. A. Smith, J. Nieplocha, V. Tipparaju, M. Krishnan, B. E. Van Kuiken,
+        A. Vazquez-Mayagoitia, M. Swart, Q. Wu, T. Van Voorhis, A. A. Auer,
+     M. Nooijen, L. D. Crosby, E. Brown, G. Cisneros, G. I. Fann, H. Fruchtl,
+   J. Garza, K. Hirao, R. A. Kendall, J. A. Nichols, K. Tsemekhman, K. Wolinski,
+     J. Anchell, D. E. Bernholdt, P. Borowski, T. Clark, D. Clerc, H. Dachsel,
+   M. J. O. Deegan, K. Dyall, D. Elwood, E. Glendening, M. Gutowski, A. C. Hess,
+         J. Jaffe, B. G. Johnson, J. Ju, R. Kobayashi, R. Kutteh, Z. Lin,
+   R. Littlefield, X. Long, B. Meng, T. Nakajima, S. Niu, L. Pollack, M. Rosing,
+   K. Glaesemann, G. Sandrone, M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe,
+                               A. T. Wong, Z. Zhang.
+
+ Total times  cpu:       32.6s     wall:       32.6s

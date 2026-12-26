@@ -11,7 +11,8 @@ Pre CCSD stačí nastaviť:
   set tce:afreq 0.0
   set tce:respaxis T T T
 
-Poznámka: TCE vyžaduje blok "tce" s metódou (ccsd) a "task tce energy".
+Poznámka: TCE nepodporuje neabelovské bodové grupy (napr. D∞h pre H2).
+Preto je v geometrii nastavené "symmetry c1" (vypnutie symetrie).
 """
 
 import os
@@ -43,6 +44,7 @@ work_dir.mkdir(exist_ok=True)
 nw_input = work_dir / "h2_ccsd.nw"
 
 # TCE vstup: blok "tce" s ccsd, io ga, 2eorb (úspora pamäte)
+# symmetry c1 -> vypnutie symetrie (TCE nepodporuje neabelovské grupy)
 # set tce:lineresp T -> lineárna odozva (polarizovateľnosť)
 # set tce:afreq 0.0 -> statická polarizovateľnosť
 # set tce:respaxis T T T -> všetky osi
@@ -50,6 +52,7 @@ input_content = """start h2_ccsd
 title "H2 polarizability TCE CCSD/aug-cc-pVTZ"
 
 geometry units angstroms
+  symmetry c1
   H 0.0 0.0 0.3714
   H 0.0 0.0 -0.3714
 end
@@ -77,7 +80,7 @@ with open(nw_input, "w") as f:
     f.write(input_content)
 
 print(f"Vstupný súbor NWChem: {nw_input}")
-print("Obsahuje: tce ccsd + set tce:lineresp T + task tce energy\n")
+print("Obsahuje: symmetry c1 + tce ccsd + set tce:lineresp T + task tce energy\n")
 
 # ============================================================
 # 3. Spustenie NWChem
@@ -120,19 +123,6 @@ def parse_tce_polarizability(path):
         text = f.read()
 
     # Hľadáme blok "Linear Response polarizability / au"
-    # Formát:
-    #   Linear Response polarizability / au
-    #   Frequency  =       0.0000000 / au
-    #   Wavelength = -999999.0000000 / nm
-    #                 X              Y              Z
-    #    -----------------------------------------------
-    #    X       4.8786413      0.0000000     -0.0000000
-    #    Y       0.0000000      4.8786413      0.0000000
-    #    Z      -0.0000000     -0.0000000      6.7931178
-    #    -----------------------------------------------
-    #    Eigenvalues =       4.8786413      4.8786413      6.7931178
-    #    Isotropic   =       5.5168001
-    #    Anisotropic =       1.9144765
     m = re.search(
         r"Linear Response polarizability / au.*?\n"
         r".*?Frequency.*?\n"

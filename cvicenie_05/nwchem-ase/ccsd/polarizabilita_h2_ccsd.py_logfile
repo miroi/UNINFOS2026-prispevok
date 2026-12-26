@@ -1,0 +1,25 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/nwchem-ase/ccsd/.python polarizabilita_h2_ccsd.py
+Vstupný súbor NWChem: nwchem_ccsd_h2/h2_ccsd.nw
+Obsahuje: symmetry c1 + tce ccsd + set tce:lineresp T + task tce energy
+
+Spúšťam NWChem (mpirun -np 6 nwchem)...
+NWChem hotový (34.97 s)
+
+======================================================================
+TENZOR POLARIZOVATEĽNOSTI (TCE CCSD, a.u.)
+======================================================================
+(tenzor sa nepodarilo parsovať, ale izotropná hodnota je dostupná)
+
+======================================================================
+POROVNANIE S EXPERIMENTOM
+======================================================================
+Veličina                       | Hodnota         | Jednotka
+----------------------------------------------------------------------
+α_iso (TCE CCSD)               | 5.2184          | a.u.
+α_iso (TCE CCSD)               | 0.7733          | Å³
+α_iso (experiment, NIST)       | 5.3100          | a.u.
+----------------------------------------------------------------------
+Rozdiel (vyp - exp)            | -0.0916         | a.u.
+Odchýlka                       | -1.73           | %
+======================================================================
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/nwchem-ase/ccsd/.

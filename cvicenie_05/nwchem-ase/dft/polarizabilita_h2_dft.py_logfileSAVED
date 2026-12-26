@@ -1,0 +1,31 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/nwchem-ase/dft/.python polarizabilita_h2_dft.py
+Vstupný súbor NWChem: nwchem_pol_h2/h2_pol.nw
+Obsahuje: task dft energy + property / response 1 0.0 (bez respaxis)
+
+Spúšťam NWChem (mpirun -np 6 nwchem)...
+NWChem hotový (6.11 s)
+
+======================================================================
+TENZOR POLARIZOVATEĽNOSTI (a.u.)
+======================================================================
+[[ 4.9149812  0.         0.       ]
+ [ 0.         4.9149812 -0.       ]
+ [-0.         0.         6.8069161]]
+
+α_xx = 4.9150 a.u.
+α_yy = 4.9150 a.u.
+α_zz = 6.8069 a.u.  (pozdĺž osi väzby)
+
+======================================================================
+POROVNANIE S EXPERIMENTOM
+======================================================================
+Veličina                       | Hodnota         | Jednotka
+----------------------------------------------------------------------
+α_iso (vypočítané)             | 5.5456          | a.u.
+α_iso (vypočítané)             | 0.8218          | Å³
+α_iso (experiment, NIST)       | 5.3100          | a.u.
+----------------------------------------------------------------------
+Rozdiel (vyp - exp)            | +0.2356         | a.u.
+Odchýlka                       | +4.44           | %
+======================================================================
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/nwchem-ase/dft/.

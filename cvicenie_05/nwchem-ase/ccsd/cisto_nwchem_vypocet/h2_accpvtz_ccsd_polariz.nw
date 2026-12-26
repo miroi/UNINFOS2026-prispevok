@@ -1,0 +1,26 @@
+start h2_ccsd
+title "H2 polarizability TCE CCSD/aug-cc-pVTZ"
+
+geometry units angstroms
+  symmetry c1
+  H 0.0 0.0 0.3714
+  H 0.0 0.0 -0.3714
+end
+
+basis spherical
+  * library aug-cc-pvtz
+end
+
+tce
+  freeze atomic
+  ccsd
+  io ga
+  2eorb
+  tilesize 16
+end
+
+set tce:lineresp T
+set tce:afreq 0.0
+set tce:respaxis T T T
+
+task tce energy
