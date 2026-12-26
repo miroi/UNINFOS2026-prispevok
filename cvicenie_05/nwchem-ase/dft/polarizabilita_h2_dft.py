@@ -5,8 +5,9 @@ polarizabilita_h2_dft.py
 
 Výpočet statickej polarizovateľnosti molekuly H2 pomocou NWChem DFT (B3LYP/aug-cc-pVTZ).
 
-Používa ručne napísaný vstupný súbor NWChem s explicitným blokom property
-a respaxis T T T, aby sa zabezpečil výpočet všetkých zložiek tenzora.
+Používa ručne napísaný vstupný súbor NWChem s blokom property.
+Poznámka: kľúčové slovo "respaxis" patrí iba do TCE modulu, nie do modulu property.
+Pre DFT polarizovateľnosť stačí "response 1 0.0" – vypočítajú sa všetky zložky tenzora.
 
 Parser hľadá blok "DFT Linear Response polarizability" a z neho
 tenzor (3x3) a izotropnú hodnotu (Isotropic = ...).
@@ -63,8 +64,6 @@ task dft energy
 
 property
   response 1 0.0
-  respaxis T T T
-  convergence 1e-8
 end
 
 task dft property
@@ -74,7 +73,7 @@ with open(nw_input, "w") as f:
     f.write(input_content)
 
 print(f"Vstupný súbor NWChem: {nw_input}")
-print("Obsahuje: task dft energy + property / response 1 0.0 / respaxis T T T\n")
+print("Obsahuje: task dft energy + property / response 1 0.0 (bez respaxis)\n")
 
 # ============================================================
 # 3. Spustenie NWChem
