@@ -1,0 +1,137 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/mopac-ase/.python kontrola_mopac.py
+Metoda: PM7 | fmax: 0.01 eV/A | vlakna: 6
+
+======================================================================
+ASE OPTIMALIZACIA (BFGS + MOPAC PM7)
+======================================================================
+Spustam ASE BFGS optimalizaciu na 6 vlaknach (fmax=0.01)...
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+
+
+          MOPAC Job: "ethanol_mopac_ase.mop" ended normally on Dec 26, 2026, at 09:33.
+
+Skonvergované v 17 BFGS krokoch (0.60 s) | RMSD: 0.03770 A
+
+======================================================================
+VLASTNA MOPAC OPTIMALIZACIA (priame volanie MOPAC, PM7)
+======================================================================
+MOPAC vstupny subor: mopac_native/ethanol.mop
+Klucove slova: PM7 GRADIENTS THREADS=6
+Spustam MOPAC binarku...
+MOPAC hotovy (0.06 s) | RMSD: 0.03486 A
+
+======================================================================
+POROVNANIE ASE vs. MOPAC
+======================================================================
+Parameter          | ASE (BFGS)   | MOPAC (native) | d (ASE-MOPAC)
+--------------------------------------------------------------------------
+r(C-C) [A]         | 1.5236       | 1.5238         | -0.0002
+r(C-O) [A]         | 1.4220       | 1.4222         | -0.0002
+r(O-H) [A]         | 0.9741       | 0.9740         | +0.0001
+uhol(C-C-O) [deg]  | 104.9267     | 104.7957       | +0.1309
+uhol(C-O-H) [deg]  | 110.4401     | 110.6050       | -0.1650
+
+RMSD (ASE vs. MOPAC): 0.01235 A
+
+======================================================================
+SUHRNNA TABULKA VS. EXPERIMENT
+======================================================================
+Parameter          | ASE        | MOPAC      | Experiment | d ASE    | d MOPAC
+-------------------------------------------------------------------------------
+r(C-C) [A]         | 1.5236     | 1.5238     | 1.5120     | +0.0116  | +0.0118
+r(C-O) [A]         | 1.4220     | 1.4222     | 1.4250     | -0.0030  | -0.0028
+r(O-H) [A]         | 0.9741     | 0.9740     | 0.9450     | +0.0291  | +0.0290
+uhol(C-C-O) [deg]  | 104.9267   | 104.7957   | 107.8000   | -2.8733  | -3.0043
+uhol(C-O-H) [deg]  | 110.4401   | 110.6050   | 108.5000   | +1.9401  | +2.1050
+===============================================================================
+
+======================================================================
+SUHRNNA STATISTIKA ODCHYLIEK
+======================================================================
+ASE vs. experiment:
+  vazby:  max |d| = 0.0291, mean |d| = 0.0146, RMSE = 0.0182
+  uhly:   max |d| = 2.8733, mean |d| = 2.4067, RMSE = 2.4515
+
+MOPAC vs. experiment:
+  vazby:  max |d| = 0.0290, mean |d| = 0.0145, RMSE = 0.0181
+  uhly:   max |d| = 3.0043, mean |d| = 2.5546, RMSE = 2.5939
+
+ASE vs. MOPAC:
+  vazby:  max |d| = 0.0002, mean |d| = 0.0002, RMSE = 0.0002
+  uhly:   max |d| = 0.1650, mean |d| = 0.1480, RMSE = 0.1489
+
+======================================================================
+CELKOVY STRAVENY CAS
+======================================================================
+Celkovy cas skriptu:     0.675 s
+  - ASE BFGS:            0.597 s
+  - MOPAC native:        0.059 s
+Pocet vlakien:           6
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_01/mopac-ase/.
