@@ -6,7 +6,7 @@ Standard reaction enthalpy of the Diels–Alder $[4+2]$ cycloaddition of 1,3-but
 The repository provides benchmark comparisons against the experimental NIST gas-phase reaction enthalpy of **$-166.7\text{ kJ/mol}$** at $298.15\text{ K}$, detailing electronic energy changes, zero-point energy (ZPE) adjustments, and method-specific errors for MACE-OFF23, MOPAC PM7, and GFN2-xTB.
 
 ### Challenge
-Calculate (MOPAC, xTB, MACE) the gas-phase Diels–Alder enthalpy for the reaction 
+Calculate (MOPAC, MACE) the gas-phase Diels–Alder enthalpy for the reaction 
  1,3-butadiene + acrylonitrile $\rightarrow$ 4-cyanocyclohexene .
 
 For the example reaction (cycloaddition of 1,3-butadiene and ethene to form cyclohexene) calculate the PySCF reaction enthalpy.
