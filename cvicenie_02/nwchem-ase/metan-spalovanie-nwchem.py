@@ -8,6 +8,9 @@ from ase.thermochemistry import IdealGasThermo
 from ase.units import kJ, mol, invcm
 from ase.calculators.nwchem import NWChem
 
+# 0. Meranie celkového času
+t_start = time.perf_counter()
+
 # 1. Konfigurácia DFT funkcionálu, bázy a MPI paralelizácie
 xc_func = "b3lyp"           # Vyskúšajte "b3lyp", "pbe0" alebo "pbe"
 basis_set = "6-311++G**"    # Triple-zeta polarizovaná + difúzne funkcie pre presnú termochémiu
@@ -95,8 +98,10 @@ specs = {
 print("\n=== ASE optimalizácia geometrie a harmonické vibrácie (delta = 0,01 A) ===")
 results = {}
 for name, (geom, sym, is_triplet) in specs.items():
+    t0 = time.perf_counter()
     atoms, e_opt, steps = relax_molecule(name, is_triplet=is_triplet, fmax=0.001)
     freqs_cm1, zpe, h_298 = analyze_vibrations(name, atoms, e_opt, geom, sym, is_triplet=is_triplet)
+    dt = time.perf_counter() - t0
     results[name] = {
         "atoms": atoms,
         "e_opt": e_opt,
@@ -105,7 +110,7 @@ for name, (geom, sym, is_triplet) in specs.items():
         "freqs": freqs_cm1,
     }
     state_label = "triplet" if is_triplet else "singlet"
-    print(f"\n[{name:<3} ({state_label})] kroky={steps:<2} | E_opt={e_opt:12.6f} eV | ZPE={zpe:.4f} eV")
+    print(f"\n[{name:<3} ({state_label})] kroky={steps:<2} | E_opt={e_opt:12.6f} eV | ZPE={zpe:.4f} eV | čas={dt:.2f} s")
     print("  Interné frekvencie (cm^-1):", ", ".join(f"{f:.1f}" for f in freqs_cm1))
 
 # 5. Kľúčové dĺžky väzieb po relaxácii
@@ -145,4 +150,5 @@ for pattern in ("nwchem_opt_*", "nwchem_vib_*"):
             f.unlink()
 
 # 8. Celkový čas výpočtu
-print(f"\n=== Celkový čas výpočtu: {time.perf_counter() - t_start:.2f} s ===")
+t_total = time.perf_counter() - t_start
+print(f"\n=== Celkový čas výpočtu: {t_total:.2f} s ===")
