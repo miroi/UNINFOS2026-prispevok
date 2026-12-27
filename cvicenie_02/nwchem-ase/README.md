@@ -20,7 +20,7 @@ python metan-spalovanie-nwchem.py > metan-spalovanie-nwchem.log 2>&1
 
 ## Použitá metóda a výsledok
 
-DFT (teória funkcionálu hustoty) umožňuje opísať elektronickú štruktúru jednotlivých molekúl. V tomto príklade sa počíta metán, kyslík, oxid uhličitý a voda v plynnej fáze. Pre molekulu \(\mathrm{O_2}\) je nevyhnutné použiť jej základný **tripletový stav**; nesprávna multiplicita by viedla k nekonzistentnému porovnaniu energií.
+DFT (teória funkcionálu hustoty) umožňuje opísať elektronickú štruktúru jednotlivých molekúl. V tomto príklade sa počíta metán, kyslík, oxid uhličitý a voda v plynnej fáze. Pre molekulu $\mathrm{O_2}$ je nevyhnutné použiť jej základný **tripletový stav**; nesprávna multiplicita by viedla k nekonzistentnému porovnaniu energií.
 
 V zaznamenanom behu s metódou B3LYP/6-311++G** bola uvedená reakčná entalpia:
 
