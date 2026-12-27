@@ -43,8 +43,8 @@ Rozšírte skript tak, aby ste porovnali viacero semiempirických Hamiltoniánov
 
 Použite rovnakú stechiometriu:
 
-$
+$$
 \mathrm{CH_4(g) + 2O_2(g) \longrightarrow CO_2(g) + 2H_2O(g)}
-$
+$$
 
 a referenčnú hodnotu **−802,3 kJ·mol⁻¹** pri 298,15 K, keď voda zostáva v plynnej fáze. Výsledky porovnajte a vysvetlite, prečo rôzne parametrizácie môžu poskytovať odlišné hodnoty.
