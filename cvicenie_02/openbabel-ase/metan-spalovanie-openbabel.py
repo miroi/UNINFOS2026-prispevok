@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
@@ -16,6 +15,12 @@ Použité nástroje:
     - Open Babel: energia a sily silového poľa
     - ASE: optimalizácia geometrie, vibrácie a termochémia
     - CSV: uloženie výsledkov
+
+OPRAVA:
+Open Babel nemá jednotný systém jednotiek gradientu:
+    - MMFF94/MMFF94s: kcal/mol/Å
+    - GAFF/UFF/Ghemical: kJ/mol/Å
+Prevod na eV/Å je preto podmienený podľa silového poľa.
 
 UPOZORNENIE:
 Klasické silové polia nie sú reaktívne modely.
@@ -239,11 +244,11 @@ class OpenBabelFFCalculator(Calculator):
     """
     ASE kalkulátor využívajúci silové pole Open Babel.
 
-    Energia Open Babel je v kcal/mol.
-    Sily sa prevádzajú na eV/Å.
+    Jednotky gradientu závisia od silového poľa:
+        - MMFF94/MMFF94s: kcal/mol/Å
+        - GAFF/UFF/Ghemical: kJ/mol/Å
 
-    Znamienko GetGradient je použité podľa numerického
-    overenia gradientu a síl.
+    Prevod na eV/Å je preto podmienený.
     """
 
     implemented_properties = ["energy", "forces"]
@@ -262,6 +267,13 @@ class OpenBabelFFCalculator(Calculator):
             raise RuntimeError(
                 f"Silové pole {forcefield_name} nie je dostupné."
             )
+
+        # Podmienený prevod jednotiek podľa silového poľa
+        if forcefield_name in ("MMFF94", "MMFF94s"):
+            self.unit_factor = KCAL_MOL_TO_EV
+        else:
+            # GAFF, UFF, Ghemical: gradient v kJ/mol/Å
+            self.unit_factor = 1.0 / EV_TO_KJ_MOL
 
     def calculate(
         self,
@@ -312,11 +324,11 @@ class OpenBabelFFCalculator(Calculator):
                 f"{self.molecule_name}."
             )
 
-        # Energia v kcal/mol.
-        energy_kcal = float(self.forcefield.Energy())
+        # Energia v jednotkách silového poľa (kcal/mol alebo kJ/mol).
+        energy_raw = float(self.forcefield.Energy())
 
         # Prevod energie na eV.
-        energy_ev = energy_kcal * KCAL_MOL_TO_EV
+        energy_ev = energy_raw * self.unit_factor
 
         forces = []
 
@@ -325,9 +337,9 @@ class OpenBabelFFCalculator(Calculator):
 
             gradient = self.forcefield.GetGradient(atom)
 
-            fx = gradient.GetX() * KCAL_MOL_TO_EV
-            fy = gradient.GetY() * KCAL_MOL_TO_EV
-            fz = gradient.GetZ() * KCAL_MOL_TO_EV
+            fx = gradient.GetX() * self.unit_factor
+            fy = gradient.GetY() * self.unit_factor
+            fz = gradient.GetZ() * self.unit_factor
 
             forces.append([fx, fy, fz])
 
@@ -489,18 +501,9 @@ def vibrational_analysis(atoms, label):
     )
 
     try:
-        # ----------------------------------------------------
-        # KĽÚČOVÁ OPRAVA:
-        # Najskôr vykonať výpočet posunutých geometrií.
-        # ----------------------------------------------------
-
         vibrations.run()
-
-        # Až teraz načítať vibračné energie.
         energies = vibrations.get_energies()
-
     finally:
-        # Odstránenie dočasných vibračných súborov.
         vibrations.clean()
 
     energies = np.asarray(energies, dtype=complex)
@@ -1123,4 +1126,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
