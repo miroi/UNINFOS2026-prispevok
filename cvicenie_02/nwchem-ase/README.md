@@ -1,32 +1,58 @@
-# Methane Combustion Enthalpy Calculation with NWChem
+# Výpočet spaľovacej entalpie metánu pomocou NWChem a ASE
 
-The `NWChem` `B3LYP/6-311++G**` run completed cleanly with near-exact equilibrium bond lengths (within $0.004\text{ \AA}$ of experiment across all four molecules) and $\Delta_c H^\circ(298\text{ K}) = -750.51\text{ kJ/mol}$.
+Príklad využíva **NWChem** na kvantovochemické výpočty a **ASE (Atomic Simulation Environment)** na prípravu a spracovanie molekulových štruktúr. Použitá výpočtová úroveň je DFT s funkcionálom **B3LYP** a bázovou sadou **6-311++G****.
 
-## Physical Breakdown of the NWChem `B3LYP/6-311++G**` Results
+## Spustenie
 
-- **Benchmark-Grade Geometries:**
-  - **$\text{O=O}$ in triplet $\text{O}_2$:** $1.2062\text{ \AA}$ vs. $1.208\text{ \AA}$ expt ($-0.0018\text{ \AA}$).
-  - **$\text{C=O}$ in $\text{CO}_2$:** $1.1608\text{ \AA}$ vs. $1.160\text{ \AA}$ expt ($+0.0008\text{ \AA}$).
-  - **$\text{C–H}$ in $\text{CH}_4$ / $\text{O–H}$ in $\text{H}_2\text{O}$:** $1.0908\text{ \AA}$ and $0.9621\text{ \AA}$ (both within $0.004\text{ \AA}$ of experiment).
+Uistite sa, že máte nainštalovaný NWChem a že ho možno spustiť z príkazového riadka. Potrebujete tiež Python, ASE a prípadné ďalšie závislosti skriptu.
 
-- **Why `B3LYP/6-311++G**` Gives $-750.51\text{ kJ/mol}$ vs. $-802.30\text{ kJ/mol}$ Expt:**
-  - Even with hybrid exchange ($20\%$ Hartree–Fock in B3LYP), combustion reactions break a spin-triplet $\text{O=O}$ double bond ($2\text{ mol}$ of $\text{O}_2$) and form four polar $\text{C=O}/\text{O–H}$ bonds—changing both spin multiplicity and electron-pair correlation across every bond.
-  - In standard B3LYP/triple-zeta DFT, differential correlation error between open-shell triplet $\text{O}_2$ and closed-shell $\text{CO}_2/\text{H}_2\text{O}$ (alongside basis-set incompleteness toward the CBS limit, requiring tight $d/f$ polarization functions on C and O) leaves a well-documented $\sim 45\text{–}50\text{ kJ/mol}$ systematic offset on hydrocarbon combustion enthalpies—matching published `B3LYP/6-311++G(d,p)` literature values ($-750\text{ to }-753\text{ kJ/mol}$).
-# Methane Combustion Enthalpy Calculation with NWChem
+V adresári `nwchem-ase` spustite:
 
-The `NWChem` `B3LYP/6-311++G**` run completed cleanly with near-exact equilibrium bond lengths (within $0.004\text{ \AA}$ of experiment across all four molecules) and $\Delta_c H^\circ(298\text{ K}) = -750.51\text{ kJ/mol}$.
+```bash
+python metan-spalovanie-nwchem.py
+```
 
-## Physical Breakdown of the NWChem `B3LYP/6-311++G**` Results
+Priebeh výpočtu môžete uložiť:
 
-- **Benchmark-Grade Geometries:**
-  - **$\text{O=O}$ in triplet $\text{O}_2$:** $1.2062\text{ \AA}$ vs. $1.208\text{ \AA}$ expt ($-0.0018\text{ \AA}$).
-  - **$\text{C=O}$ in $\text{CO}_2$:** $1.1608\text{ \AA}$ vs. $1.160\text{ \AA}$ expt ($+0.0008\text{ \AA}$).
-  - **$\text{C–H}$ in $\text{CH}_4$ / $\text{O–H}$ in $\text{H}_2\text{O}$:** $1.0908\text{ \AA}$ and $0.9621\text{ \AA}$ (both within $0.004\text{ \AA}$ of experiment).
+```bash
+python metan-spalovanie-nwchem.py > metan-spalovanie-nwchem.log 2>&1
+```
 
-- **Why `B3LYP/6-311++G**` Gives $-750.51\text{ kJ/mol}$ vs. $-802.30\text{ kJ/mol}$ Expt:**
-  - Even with hybrid exchange ($20\%$ Hartree–Fock in B3LYP), combustion reactions break a spin-triplet $\text{O=O}$ double bond ($2\text{ mol}$ of $\text{O}_2$) and form four polar $\text{C=O}/\text{O–H}$ bonds—changing both spin multiplicity and electron-pair correlation across every bond.
-  - In standard B3LYP/triple-zeta DFT, differential correlation error between open-shell triplet $\text{O}_2$ and closed-shell $\text{CO}_2/\text{H}_2\text{O}$ (alongside basis-set incompleteness toward the CBS limit, requiring tight $d/f$ polarization functions on C and O) leaves a well-documented $\sim 45\text{–}50\text{ kJ/mol}$ systematic offset on hydrocarbon combustion enthalpies—matching published `B3LYP/6-311++G(d,p)` literature values ($-750\text{ to }-753\text{ kJ/mol}$).
+## Použitá metóda a výsledok
 
-Zadanie
+DFT (teória funkcionálu hustoty) umožňuje opísať elektronickú štruktúru jednotlivých molekúl. V tomto príklade sa počíta metán, kyslík, oxid uhličitý a voda v plynnej fáze. Pre molekulu \(\mathrm{O_2}\) je nevyhnutné použiť jej základný **tripletový stav**; nesprávna multiplicita by viedla k nekonzistentnému porovnaniu energií.
 
-pre vypocet spalnej entalpie skuste ine kombinacie funckionalov a bazy, plus pridajte aj disperznu korekciu. Vyuzite online AI.
+V zaznamenanom behu s metódou B3LYP/6-311++G** bola uvedená reakčná entalpia:
+
+**ΔᶜH°(298 K) = −750,51 kJ·mol⁻¹.**
+
+Experimentálna hodnota pri vzniku vodnej pary je približne **−802,30 kJ·mol⁻¹**. Uvedený výpočet teda poskytol menej exotermický výsledok. Ide o konkrétny výsledok daného nastavenia, nie o všeobecnú hodnotu, ktorú musí každá implementácia B3LYP reprodukovať.
+
+## Kontrola geometrie a fyzikálna interpretácia
+
+V zaznamenanom výpočte boli uvedené približné rovnovážne dĺžky väzieb:
+
+| Väzba | Vypočítaná dĺžka (Å) | Orientačná experimentálna hodnota (Å) |
+|---|---:|---:|
+| O=O v tripletovom O₂ | 1,2062 | 1,208 |
+| C=O v CO₂ | 1,1608 | 1,160 |
+| C–H v CH₄ | 1,0908 | približne 1,09 |
+| O–H v H₂O | 0,9621 | približne 0,96 |
+
+Dobrá zhoda geometrie sama osebe nezaručuje rovnako dobrú reakčnú entalpiu. Reakčná entalpia je rozdiel energií produktov a reaktantov; systematické chyby sa preto nemusia navzájom vyrušiť. Dôležitý je opis otvoreného tripletového kyslíka, elektronickej korelácie, použitá bázová sada a termochemické korekcie.
+
+Pri interpretácii skontrolujte, či výsledok zahŕňa nulovú vibračnú energiu (ZPE), tepelné korekcie na 298,15 K a správne štandardné stavy. Porovnávajte iba hodnoty vypočítané s rovnakou konvenciou pre vodu v plynnej fáze.
+
+## Rozširujúca úloha
+
+Vyskúšajte iné kombinácie funkcionálov a bázových sád. Môžete porovnať napríklad viacero hybridných alebo meta-GGA funkcionálov a vhodné bázové sady; podľa možností programu pridajte aj disperznú korekciu.
+
+Pre každú kombináciu zaznamenajte:
+
+1. použitý funkcionál a bázu,
+2. spinovú multiplicitu každej molekuly,
+3. konvergenciu optimalizácie a vibračného výpočtu,
+4. príspevky ZPE a tepelné korekcie,
+5. výslednú reakčnú entalpiu a odchýlku od −802,3 kJ·mol⁻¹.
+
+Pri použití AI si overte navrhnuté vstupné kľúčové slová v dokumentácii NWChem a zachovajte reprodukovateľný záznam výpočtových nastavení.
