@@ -1,0 +1,513 @@
+======================================================================
+SPAĽOVANIE METÁNU – OPEN BABEL + ASE
+======================================================================
+
+Reakcia: CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
+Teplota: 298.15 K
+Tlak: 101325 Pa
+Fmax: 0.01 eV/Å
+
+======================================================================
+KONTROLA DOSTUPNOSTI SILOVÝCH POLÍ
+======================================================================
+[OK] MMFF94
+[OK] MMFF94s
+[OK] GAFF
+[OK] UFF
+[OK] Ghemical
+
+
+
+######################################################################
+SILOVÉ POLE: MMFF94
+######################################################################
+
+----------------------------------------------------------------------
+MOLEKULA: CH4 | SILOVÉ POLE: MMFF94
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00114404 eV
+  d(0-1)=1.092 Å
+  d(0-2)=1.092 Å
+  d(0-3)=1.092 Å
+  d(0-4)=1.092 Å
+  uhol 1-0-2=109.47°
+  uhol 1-0-3=109.47°
+  uhol 1-0-4=109.47°
+  uhol 2-0-3=109.47°
+  uhol 2-0-4=109.47°
+  uhol 3-0-4=109.47°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1304.43
+   1304.43
+   1304.43
+   1470.79
+   1470.79
+   2839.65
+   2981.61
+   2981.61
+   2981.61
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 121.630 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: O2 | SILOVÉ POLE: MMFF94
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.282 Å
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1344.98
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 16.746 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: CO2 | SILOVÉ POLE: MMFF94
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 8.70967228 eV
+  d(0-1)=1.197 Å
+  d(0-2)=1.197 Å
+  uhol 1-0-2=180.00°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   615.38
+   615.38
+   1193.17
+   2283.93
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 878.033 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: H2O | SILOVÉ POLE: MMFF94
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000052 eV
+  d(0-1)=0.969 Å
+  d(0-2)=0.969 Å
+  uhol 1-0-2=103.96°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1581.25
+   3721.49
+   3781.36
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 64.260 kJ/mol
+
+======================================================================
+ZHRNUTIE: MMFF94
+======================================================================
+CH4 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+O2  : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+CO2 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+H2O : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+
+REAKČNÁ ENTALPIA: 851.432 kJ/mol
+
+
+
+######################################################################
+SILOVÉ POLE: MMFF94s
+######################################################################
+
+----------------------------------------------------------------------
+MOLEKULA: CH4 | SILOVÉ POLE: MMFF94s
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00114404 eV
+  d(0-1)=1.092 Å
+  d(0-2)=1.092 Å
+  d(0-3)=1.092 Å
+  d(0-4)=1.092 Å
+  uhol 1-0-2=109.47°
+  uhol 1-0-3=109.47°
+  uhol 1-0-4=109.47°
+  uhol 2-0-3=109.47°
+  uhol 2-0-4=109.47°
+  uhol 3-0-4=109.47°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1304.43
+   1304.43
+   1304.43
+   1470.79
+   1470.79
+   2839.65
+   2981.61
+   2981.61
+   2981.61
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 121.630 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: O2 | SILOVÉ POLE: MMFF94s
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.282 Å
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1344.98
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 16.746 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: CO2 | SILOVÉ POLE: MMFF94s
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 8.70967228 eV
+  d(0-1)=1.197 Å
+  d(0-2)=1.197 Å
+  uhol 1-0-2=180.00°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   615.38
+   615.38
+   1193.17
+   2283.93
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 878.033 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: H2O | SILOVÉ POLE: MMFF94s
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000052 eV
+  d(0-1)=0.969 Å
+  d(0-2)=0.969 Å
+  uhol 1-0-2=103.96°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1581.25
+   3721.49
+   3781.36
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 64.260 kJ/mol
+
+======================================================================
+ZHRNUTIE: MMFF94s
+======================================================================
+CH4 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+O2  : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+CO2 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+H2O : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+
+REAKČNÁ ENTALPIA: 851.432 kJ/mol
+
+
+
+######################################################################
+SILOVÉ POLE: GAFF
+######################################################################
+
+----------------------------------------------------------------------
+MOLEKULA: CH4 | SILOVÉ POLE: GAFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00393130 eV
+  d(0-1)=1.092 Å
+  d(0-2)=1.092 Å
+  d(0-3)=1.092 Å
+  d(0-4)=1.092 Å
+  uhol 1-0-2=109.47°
+  uhol 1-0-3=109.47°
+  uhol 1-0-4=109.47°
+  uhol 2-0-3=109.47°
+  uhol 2-0-4=109.47°
+  uhol 3-0-4=109.47°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1346.33
+   1346.33
+   1346.33
+   1529.23
+   1529.23
+   2810.14
+   2970.45
+   2970.45
+   2970.45
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 122.953 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: O2 | SILOVÉ POLE: GAFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.430 Å
+[VAROVANIE] Geometria nevyhovuje:
+  - Väzba 0-1: 1.430 Å (referencia 1.210 Å)
+Vibračné frekvencie (cm⁻¹):
+   1064.78
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+[VAROVANIE] Termochémia sa nevypočíta, pretože neprešli všetky kontroly.
+
+----------------------------------------------------------------------
+MOLEKULA: CO2 | SILOVÉ POLE: GAFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 29.66646860 eV
+  d(0-1)=1.166 Å
+  d(0-2)=1.166 Å
+  uhol 1-0-2=180.00°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   742.20
+   742.20
+   1070.58
+   2049.28
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 2899.178 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: H2O | SILOVÉ POLE: GAFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00014390 eV
+  d(0-1)=1.100 Å
+  d(0-2)=1.100 Å
+  uhol 1-0-2=96.67°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   24.49
+   3515.35
+   3539.64
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 54.610 kJ/mol
+
+[GAFF] Reakčná entalpia nebola vypočítaná: molekula O2 neprešla všetkými kontrolami.
+
+======================================================================
+ZHRNUTIE: GAFF
+======================================================================
+CH4 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+O2  : OPTIMALIZÁCIA OK, KONTROLY NEVYHOVELI
+CO2 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+H2O : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+
+REAKČNÁ ENTALPIA: NEVYPOČÍTANÁ (niektorá molekula neprešla kontrolami)
+
+
+
+######################################################################
+SILOVÉ POLE: UFF
+######################################################################
+
+----------------------------------------------------------------------
+MOLEKULA: CH4 | SILOVÉ POLE: UFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.109 Å
+  d(0-2)=1.109 Å
+  d(0-3)=1.109 Å
+  d(0-4)=1.109 Å
+  uhol 1-0-2=109.47°
+  uhol 1-0-3=109.47°
+  uhol 1-0-4=109.47°
+  uhol 2-0-3=109.47°
+  uhol 2-0-4=109.47°
+  uhol 3-0-4=109.47°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1310.39
+   1310.39
+   1310.39
+   1467.70
+   1467.70
+   2784.06
+   2942.56
+   2942.56
+   2942.56
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 120.555 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: O2 | SILOVÉ POLE: UFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.316 Å
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1507.91
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 17.708 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: CO2 | SILOVÉ POLE: UFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 22.26163709 eV
+  d(0-1)=1.196 Å
+  d(0-2)=1.196 Å
+  uhol 1-0-2=180.00°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   984.28
+   984.28
+   1121.69
+   2147.11
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 2188.191 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: H2O | SILOVÉ POLE: UFF
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000100 eV
+  d(0-1)=0.990 Å
+  d(0-2)=0.990 Å
+  uhol 1-0-2=104.52°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1757.45
+   3707.11
+   3760.80
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 65.100 kJ/mol
+
+======================================================================
+ZHRNUTIE: UFF
+======================================================================
+CH4 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+O2  : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+CO2 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+H2O : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+
+REAKČNÁ ENTALPIA: 2162.420 kJ/mol
+
+
+
+######################################################################
+SILOVÉ POLE: Ghemical
+######################################################################
+
+----------------------------------------------------------------------
+MOLEKULA: CH4 | SILOVÉ POLE: Ghemical
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000518 eV
+  d(0-1)=1.100 Å
+  d(0-2)=1.100 Å
+  d(0-3)=1.100 Å
+  d(0-4)=1.100 Å
+  uhol 1-0-2=109.47°
+  uhol 1-0-3=109.47°
+  uhol 1-0-4=109.47°
+  uhol 2-0-3=109.47°
+  uhol 2-0-4=109.47°
+  uhol 3-0-4=109.47°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1909.56
+   1909.56
+   1909.56
+   2138.37
+   2138.37
+   3938.03
+   4163.00
+   4163.00
+   4163.00
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 168.026 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: O2 | SILOVÉ POLE: Ghemical
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000000 eV
+  d(0-1)=1.480 Å
+[VAROVANIE] Geometria nevyhovuje:
+  - Väzba 0-1: 1.480 Å (referencia 1.210 Å)
+Vibračné frekvencie (cm⁻¹):
+   1859.62
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+[VAROVANIE] Termochémia sa nevypočíta, pretože neprešli všetky kontroly.
+
+----------------------------------------------------------------------
+MOLEKULA: CO2 | SILOVÉ POLE: Ghemical
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 56.23748896 eV
+  d(0-1)=1.100 Å
+  d(0-2)=1.100 Å
+  uhol 1-0-2=180.00°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   858.80
+   1083.09
+   1083.09
+   1643.90
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 5463.008 kJ/mol
+
+----------------------------------------------------------------------
+MOLEKULA: H2O | SILOVÉ POLE: Ghemical
+----------------------------------------------------------------------
+Optimalizácia: konvergovaná
+Energia: 0.00000040 eV
+  d(0-1)=0.950 Å
+  d(0-2)=0.950 Å
+  uhol 1-0-2=109.49°
+[OK] Geometria vyhovuje nastaveným toleranciám.
+Vibračné frekvencie (cm⁻¹):
+   1918.36
+   4958.94
+   5056.61
+Imaginárne interné módy: 0
+[OK] Bez zistených imaginárnych interných módov.
+Entalpia H(298.15 K): 81.299 kJ/mol
+
+[Ghemical] Reakčná entalpia nebola vypočítaná: molekula O2 neprešla všetkými kontrolami.
+
+======================================================================
+ZHRNUTIE: Ghemical
+======================================================================
+CH4 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+O2  : OPTIMALIZÁCIA OK, KONTROLY NEVYHOVELI
+CO2 : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+H2O : OPTIMALIZÁCIA, GEOMETRIA A VIBRÁCIE OK
+
+REAKČNÁ ENTALPIA: NEVYPOČÍTANÁ (niektorá molekula neprešla kontrolami)
+
+
+
+======================================================================
+SÚHRN REAKČNÝCH ENTALPIÍ
+======================================================================
+MMFF94    :  851.432 kJ/mol
+MMFF94s   :  851.432 kJ/mol
+UFF       :  2162.420 kJ/mol
+
+Referenčná experimentálna hodnota:
+ΔH° ≈ -802.3 kJ/mol pre reakciu CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
+
+Poznámka: Referenčná hodnota je štandardná reakčná entalpia pri 298.15 K pre vodu v plynnom skupenstve. Výsledky klasických silových polí nie sú priamo porovnateľné s experimentálnou hodnotou, pretože tieto modely neopisujú chemickú reakciu a zmenu väzbovej topológie.
+
+Ďalšie obmedzenie: O2 má v základnom stave tripletovú elektronovú konfiguráciu. Bežné klasické silové polia explicitne neopisujú elektrónový spin.
+
+Výsledky boli uložené do: vysledky_spalovania_metanu.csv
+
+Výpočet dokončený.
