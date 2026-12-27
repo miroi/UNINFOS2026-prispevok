@@ -13,9 +13,9 @@ Skript `metan-spalovanie-mace.py` pracuje so štyrmi molekulami:
 
 Optimalizuje ich geometriu, vypočíta vibračné vlastnosti a termochemické príspevky a následne zostaví reakčnú entalpiu pre rovnicu:
 
-$
+$$
 \mathrm{CH_4(g) + 2O_2(g) \longrightarrow CO_2(g) + 2H_2O(g)}
-$
+$$
 
 ## Inštalácia a spustenie
 
@@ -71,9 +71,9 @@ Vibračné frekvencie a nulové vibračné energie (ZPE) sú ďalším zdrojom k
 
 Upravte skript na výpočet spaľovania etánu. Použite vyčíslenú reakciu:
 
-$
+$$
 \mathrm{C_2H_6(g) + \tfrac{7}{2}O_2(g)
 \longrightarrow 2CO_2(g) + 3H_2O(g)}
-$
+$$
 
 Výsledok porovnajte s referenčnou hodnotou približne −1428,7 kJ·mol⁻¹ pri vzniku vodnej pary. Uveďte použité nastavenia modelu a vysvetlite hlavné zdroje odchýlky.
