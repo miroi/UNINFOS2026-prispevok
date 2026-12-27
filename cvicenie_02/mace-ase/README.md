@@ -1,27 +1,79 @@
+# Spaľovanie metánu pomocou MACE a ASE
 
-# Methane Combustion with MACE
+Tento príklad ukazuje použitie modelu **MACE-MP-0** na výpočet energií a štruktúr molekúl zapojených do plynného spaľovania metánu. Model sa používa cez knižnicu **ASE (Atomic Simulation Environment)**.
 
-pridaj
+## Čo skript počíta
 
-pip install torch-dftd
+Skript `metan-spalovanie-mace.py` pracuje so štyrmi molekulami:
 
-# Methane Combustion with MACE
+- metán – \(\mathrm{CH_4}\),
+- kyslík – \(\mathrm{O_2}\),
+- oxid uhličitý – \(\mathrm{CO_2}\),
+- voda v plynnej fáze – \(\mathrm{H_2O}\).
 
-Because standard **MACE-OFF23** is parameterized strictly for closed-shell singlet organic molecules and has no spin-state awareness for ground-state triplet $\text{O}_2$, this script uses the universal foundation model `mace_mp` (which covers the periodic table, supports D3 dispersion, and is trained on spin-polarized Materials Project PBE/PBE+U calculations where ground-state $\text{O}_2$ is naturally a triplet) while passing `spin=1` for $\text{O}_2$ into `IdealGasThermo`.
+Optimalizuje ich geometriu, vypočíta vibračné vlastnosti a termochemické príspevky a následne zostaví reakčnú entalpiu pre rovnicu:
 
-## Important Pedagogical Note for `exercise_02`
+\[
+\mathrm{CH_4(g) + 2O_2(g) \longrightarrow CO_2(g) + 2H_2O(g)}
+\]
 
-- **Why `mace_mp` is used here instead of `mace_off`:** `MACE-OFF23` was trained exclusively on closed-shell singlet organic molecules (`SPICE` / `QM7-X`), so it has no representation of open-shell triplet $\text{O}_2$ ($^3\Sigma_g^-$). By contrast, `MACE-MP-0` is trained on spin-polarized VASP PBE/PBE+U calculations from the Materials Project, where gas-phase $\text{O}_2$ was converged in its triplet ground state.
-- **Known PBE $\text{O}_2$ overbinding:** Because `MACE-MP-0` inherits the underlying GGA PBE potential energy surface—which famously overbinds the $\text{O}_2$ double bond by $\sim 0.4\text{ eV}$ per $\text{O}_2$ molecule (the same error that requires Wang–Maxisch–Ceder $\text{O}_2$ corrections in Materials Project phase diagrams)—the predicted $\Delta_c H^\circ(298\text{ K})$ reflects that PBE $\text{O}_2$ bias rather than matching experiment as closely as `MACE-OFF23` did for closed-shell ethene hydrogenation.
+## Inštalácia a spustenie
 
-## Physical Breakdown of the `MACE-MP-0` Results
+Odporúča sa použiť samostatné virtuálne prostredie Pythonu. Potrebné balíky nainštalujte podľa požiadaviek skriptu a dokumentácie MACE/ASE. Základná inštalácia môže vyzerať takto:
 
-The `MACE-MP-0 (medium) + D3` run produces $\Delta_c H^\circ(298\text{ K}) = -743.24\text{ kJ/mol}$—landing within $59\text{ kJ/mol}$ ($7.4\%$) of the experimental gas-phase value ($-802.30\text{ kJ/mol}$) and faithfully reproducing the underlying GGA PBE potential energy surface:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install ase mace-torch torch-dftd
+```
 
-1. **Exact Inheritance of PBE $\text{O}_2$ Overbinding:**
-   - In VASP PBE DFT (the exact training level of `MACE-MP-0`), the $\text{O=O}$ bond length of triplet $\text{O}_2$ is $1.234\text{ \AA}$ (MACE result: $1.2366\text{ \AA}$), and PBE overbinds the $\text{O}_2$ molecule by $\sim 0.30\text{–}0.35\text{ eV}$ ($\sim 30\text{ kJ/mol}$) per $\text{O}_2$.
-   - Because $2\text{ mol}$ of $\text{O}_2$ appear on the reactant side, that $2 \times 30\text{ kJ/mol} \approx 60\text{ kJ/mol}$ over-stabilization of the reactants shifts $\Delta_c H^\circ(298\text{ K})$ upward from $-802.30\text{ kJ/mol}$ to $-743.24\text{ kJ/mol}$—matching raw PBE DFT ($\approx -745\text{ kJ/mol}$) to within $2\text{ kJ/mol}$.
+Na Windows aktivujte prostredie príkazom `.venv\\Scripts\\activate`. Inštalácia PyTorch a MACE sa môže líšiť podľa operačného systému, verzie Pythonu a dostupnosti GPU; v prípade problémov postupujte podľa aktuálnej dokumentácie projektu MACE.
 
-2. **Accurate Zero-Point & Thermal Corrections:**
-   - The harmonic $\Delta\text{ZPE} = +8.83\text{ kJ/mol}$ matches both `GFN2-xTB` ($+8.74\text{ kJ/mol}$) and full DFT ($\approx +9\text{ kJ/mol}$), with clean degenerate bending modes in $\text{CO}_2$ ($710.2, 710.2\text{ cm}^{-1}$) and triply degenerate modes in $\text{CH}_4$ ($1194.2\text{ cm}^{-1}$ and $3147.3\text{ cm}^{-1}$).
+Skript spustite z tohto adresára:
 
+```bash
+python metan-spalovanie-mace.py
+```
+
+Výstup môžete uložiť do súboru:
+
+```bash
+python metan-spalovanie-mace.py > metan-spalovanie-mace.log 2>&1
+```
+
+## Prečo MACE-MP-0 a nie MACE-OFF?
+
+V tomto príklade je dôležitý kyslík v základnom **tripletovom stave**. Model MACE-OFF23 je určený predovšetkým pre uzavreté organické molekuly a nie je vhodnou voľbou na opis otvoreného tripletového stavu molekuly \(\mathrm{O_2}\). Použitý model MACE-MP-0 vychádza z výpočtov DFT, ktoré zahŕňajú spinovo polarizované konfigurácie; preto je pre tento demonstračný príklad vhodnejším východiskom.
+
+Pozor: nastavenie spinovej degenerácie v termochemickom výpočte samo osebe nezaručuje, že použitý model správne opisuje elektronický spin. Treba skontrolovať aj spôsob, akým bol model použitý na výpočet energie kyslíka.
+
+## Interpretácia výsledkov
+
+V zaznamenanom výpočte MACE-MP-0 (medium) s disperznou korekciou D3 bola uvedená hodnota:
+
+**ΔᶜH°(298 K) = −743,24 kJ·mol⁻¹.**
+
+Experimentálna referenčná hodnota pre vznik vodnej pary je približne **−802,30 kJ·mol⁻¹**. Rozdiel je približne 59 kJ·mol⁻¹ (7,4 % vzhľadom na absolútnu referenčnú hodnotu).
+
+Výsledok je potrebné interpretovať ako odhad na úrovni použitého modelu, nie ako univerzálnu presnosť MACE. Významnú časť odchýlky môže spôsobovať opis väzby v molekule \(\mathrm{O_2}\) na úrovni PBE, z ktorej model MACE-MP-0 vychádza. Chyba energie kyslíka sa v reakcii násobí jeho stechiometrickým koeficientom 2.
+
+Vibračné frekvencie a nulové vibračné energie (ZPE) sú ďalším zdrojom korekcií. Pri porovnávaní treba používať rovnaký postup pre všetky štyri molekuly a jasne rozlišovať elektronickú energiu, ZPE a tepelné korekcie.
+
+## Čo si všimnúť pri cvičení
+
+1. Overte, či sa všetky štyri molekuly úspešne optimalizovali.
+2. Skontrolujte geometriu a vibračné frekvencie, najmä degenerované módy \(\mathrm{CO_2}\) a \(\mathrm{CH_4}\).
+3. Zistite, ktoré korekcie sú zahrnuté vo výslednej entalpii.
+4. Porovnajte výsledok s referenčnou hodnotou a diskutujte vplyv modelu na energiu tripletového kyslíka.
+
+## Rozširujúca úloha
+
+Upravte skript na výpočet spaľovania etánu. Použite vyčíslenú reakciu:
+
+\[
+\mathrm{C_2H_6(g) + \tfrac{7}{2}O_2(g)
+\longrightarrow 2CO_2(g) + 3H_2O(g)}
+\]
+
+Výsledok porovnajte s referenčnou hodnotou približne −1428,7 kJ·mol⁻¹ pri vzniku vodnej pary. Uveďte použité nastavenia modelu a vysvetlite hlavné zdroje odchýlky.
