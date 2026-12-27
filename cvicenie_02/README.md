@@ -6,9 +6,9 @@ Cieľom cvičenia je porovnať rôzne výpočtové prístupy na modelovanie plyn
 
 Úplné spaľovanie metánu za vzniku vodnej pary opisuje vyčíslená rovnica:
 
-$
+$$
 \mathrm{CH_4(g) + 2\,O_2(g) \longrightarrow CO_2(g) + 2\,H_2O(g)}
-$
+$$
 
 Pri štandardných podmienkach (298,15 K a 1 bar) je experimentálna štandardná spaľovacia entalpia metánu, ak voda zostáva v plynnej fáze, približne:
 
@@ -29,7 +29,7 @@ Ide o dolnú výhrevnosť (LHV). Ak by vzniknutá voda skondenzovala na kvapalin
 
 Spaľovacia entalpia sa vypočíta ako rozdiel súčtu entalpií tvorby produktov a reaktantov:
 
-$
+$$
 \begin{aligned}
 \Delta_\mathrm{c}H^\circ
 &= [\Delta_\mathrm{f}H^\circ(\mathrm{CO_2})+
@@ -39,7 +39,7 @@ $
 &= [-393{,}51+2(-241{,}83)]-[-74{,}87+2(0)] \\
 &= -802{,}30\;\mathrm{kJ\,mol^{-1}}.
 \end{aligned}
-$
+$$
 
 Záporné znamienko znamená, že pri reakcii sa teplo uvoľňuje.
 
@@ -64,10 +64,10 @@ Upravte skripty v adresároch **mace-ase**, **mopac-ase** a **nwchem-ase** tak, 
 
 Vyčíslená reakcia:
 
-$
+$$
 \mathrm{C_2H_6(g) + \tfrac{7}{2}O_2(g)
 \longrightarrow 2CO_2(g) + 3H_2O(g)}
-$
+$$
 
 Referenčná hodnota spaľovacej entalpie etánu pri 298,15 K, pri vzniku vodnej pary, je približne **−1428,7 kJ·mol⁻¹** (−14,81 eV; −341,5 kcal·mol⁻¹).
 
