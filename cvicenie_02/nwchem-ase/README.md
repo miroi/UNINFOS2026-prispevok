@@ -27,3 +27,6 @@ The `NWChem` `B3LYP/6-311++G**` run completed cleanly with near-exact equilibriu
   - Even with hybrid exchange ($20\%$ Hartree–Fock in B3LYP), combustion reactions break a spin-triplet $\text{O=O}$ double bond ($2\text{ mol}$ of $\text{O}_2$) and form four polar $\text{C=O}/\text{O–H}$ bonds—changing both spin multiplicity and electron-pair correlation across every bond.
   - In standard B3LYP/triple-zeta DFT, differential correlation error between open-shell triplet $\text{O}_2$ and closed-shell $\text{CO}_2/\text{H}_2\text{O}$ (alongside basis-set incompleteness toward the CBS limit, requiring tight $d/f$ polarization functions on C and O) leaves a well-documented $\sim 45\text{–}50\text{ kJ/mol}$ systematic offset on hydrocarbon combustion enthalpies—matching published `B3LYP/6-311++G(d,p)` literature values ($-750\text{ to }-753\text{ kJ/mol}$).
 
+Zadanie
+
+pre vypocet spalnej entalpie skuste ine kombinacie funckionalov a bazy, plus pridajte aj disperznu korekciu. Vyuzite online AI.

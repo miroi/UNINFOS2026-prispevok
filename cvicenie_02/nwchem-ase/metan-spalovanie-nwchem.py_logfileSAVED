@@ -1,0 +1,37 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_02/nwchem-ase/.python metan-spalovanie-nwchem.py
+=== Inicializácia NWChem DFT kalkulátora ===
+Funkcionál / Báza  : B3LYP / 6-311++G**
+MPI príkaz         : mpirun -np 6 nwchem PREFIX.nwi > PREFIX.nwo
+Reakcia            : CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
+Spinové ošetrenie  : Restricted singlet (mult=1) okrem open-shell triplet O2 (odft, mult=3)
+
+=== ASE optimalizácia geometrie a harmonické vibrácie (delta = 0,01 A) ===
+
+
+[CH4 (singlet)] kroky=2  | E_opt=-1102.999374 eV | ZPE=1.2115 eV | čas=244.01 s
+  Interné frekvencie (cm^-1): 1340.9, 1340.9, 1340.9, 1558.8, 1558.8, 3022.6, 3126.7, 3126.7, 3126.7
+
+[O2  (triplet)] kroky=5  | E_opt=-4091.833122 eV | ZPE=0.1028 eV | čas=80.73 s
+  Interné frekvencie (cm^-1): 1632.1
+
+[CO2 (singlet)] kroky=6  | E_opt=-5133.398967 eV | ZPE=0.3158 eV | čas=274.38 s
+  Interné frekvencie (cm^-1): 656.1, 656.1, 1371.9, 2406.0
+
+
+[H2O (singlet)] kroky=6  | E_opt=-2080.562019 eV | ZPE=0.5846 eV | čas=134.13 s
+  Interné frekvencie (cm^-1): 1601.6, 3816.2, 3921.7
+
+=== Dĺžky väzieb po relaxácii vs. experiment ===
+C-H v CH4          : 1.0908 A  (Expt: 1,087 A)
+O=O v O2 (triplet) : 1.2062 A  (Expt: 1,208 A)
+C=O v CO2          : 1.1608 A  (Expt: 1,160 A)
+O-H v H2O          : 0.9621 A  (Expt: 0,958 A)
+
+=== Súhrn spaľovania metánu v plynnej fáze (NWChem B3LYP/6-311++G**) ===
+Elektronická dE_rxn  :  -7.8574 eV  ( -758.12 kJ/mol)
+Zerový bod dZPE      :  +0.0679 eV  (   +6.55 kJ/mol)
+ZPE-korigovaná dE_0K :  -7.7895 eV  ( -751.57 kJ/mol)
+Entalpia dcH_298K    :  -7.7785 eV  ( -750.51 kJ/mol)  [Expt ref: -802,30 kJ/mol]
+
+=== Celkový čas výpočtu: 733.26 s ===
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_02/nwchem-ase/.
