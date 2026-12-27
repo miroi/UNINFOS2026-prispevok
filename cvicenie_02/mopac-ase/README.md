@@ -1,5 +1,7 @@
 # Methane Burning Enthalpy Calculation with MOPAC
 
+python  metan-spalovanie-mopac.py > metan-spalovanie-mopac.py_logfile
+
 ## Why `TRIPLET UHF` Is Essential for $\text{O}_2$
 
 - **Spin multiplicity:** Ground-state $\text{O}_2$ requires `TRIPLET UHF` to avoid forcing an inaccurate, high-energy closed-shell singlet state.
