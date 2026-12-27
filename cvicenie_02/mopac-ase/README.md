@@ -13,3 +13,7 @@ python  metan-spalovanie-mopac.py > metan-spalovanie-mopac.py_logfile
 - **$\text{O}_2$ Diatomic Offset:** Overbinding in triplet $\text{O}_2$ introduces a systematic enthalpy shift across the combustion stoichiometry.
 - **Remaining Enthalpy Difference:** Arises from minor PM7 underbinding in $\text{CO}_2$ and $\text{CH}_4$.
 
+Zadanie
+-------
+S pomocou AI rozsirte skript tak, vypocita entalpie pre viacere semiempiricke Hamiltoniany (PM6, AM1 ...)
+
