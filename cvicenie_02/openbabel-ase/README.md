@@ -22,7 +22,7 @@ Skript skúša viacero silových polí dostupných v Open Babel, napríklad MMFF
 
 ## Čo je cieľom príkladu?
 
-Na molekulách \(\mathrm{CH_4}\), \(\mathrm{O_2}\), \(\mathrm{CO_2}\) a \(\mathrm{H_2O}\) sa demonštruje:
+Na molekulách $\mathrm{CH_4}$, $\mathrm{O_2}$, $\mathrm{CO_2}$ a $\mathrm{H_2O}$ sa demonštruje:
 
 - optimalizácia geometrie molekúl,
 - výpočet energií a gradientov,
@@ -36,7 +36,7 @@ Klasické silové polia sú parametrizované modely molekulových energií. Nie 
 
 Preto ani v prípade, že optimalizácia geometrie a vibračná analýza prebehnú bez chyby, formálny súčet energií reaktantov a produktov **nie je spoľahlivou predikciou spaľovacej entalpie**. Veľké alebo dokonca kladné hodnoty reakčnej entalpie nie sú dôkazom exotermickej či endotermickej povahy skutočnej reakcie; ukazujú limity použitého modelu.
 
-Osobitným problémom je molekula \(\mathrm{O_2}\), ktorej základný stav je otvorený tripletový stav. Bežné klasické silové pole spravidla neobsahuje explicitný opis elektronického spinu. Nastavenie spinovej degenerácie v následnom termochemickom spracovaní túto chýbajúcu fyziku nedoplní.
+Osobitným problémom je molekula $\mathrm{O_2}$, ktorej základný stav je otvorený tripletový stav. Bežné klasické silové pole spravidla neobsahuje explicitný opis elektronického spinu. Nastavenie spinovej degenerácie v následnom termochemickom spracovaní túto chýbajúcu fyziku nedoplní.
 
 ## Ako vyhodnotiť výsledky
 
