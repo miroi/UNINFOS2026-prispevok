@@ -1,3 +1,0 @@
-# Ethene hydrogenation with MACE
-
-
