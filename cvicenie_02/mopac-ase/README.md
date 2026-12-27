@@ -20,7 +20,7 @@ python metan-spalovanie-mopac.py > metan-spalovanie-mopac.log 2>&1
 
 ## Prečo je pre kyslík dôležitý tripletový stav?
 
-Základný elektronický stav molekuly kyslíka \(\mathrm{O_2}\) je **tripletový** (multiplicita 3). Výpočet, ktorý by kyslík nesprávne vynútil do uzavretého singletového stavu, by mohol viesť k nesprávnej energii a následne aj k nesprávnej reakčnej entalpii.
+Základný elektronický stav molekuly kyslíka $\mathrm{O_2}$ je **tripletový** (multiplicita 3). Výpočet, ktorý by kyslík nesprávne vynútil do uzavretého singletového stavu, by mohol viesť k nesprávnej energii a následne aj k nesprávnej reakčnej entalpii.
 
 Vstup pre MOPAC preto používa nastavenie `TRIPLET UHF`. UHF (Unrestricted Hartree–Fock) umožňuje odlišné priestorové orbitály pre elektróny s opačným spinom a nastavenie tripletu zodpovedá požadovanej multiplicite. Pri interpretácii výsledku vždy skontrolujte, či MOPAC daný stav skutočne vypočítal a či výpočet konvergoval.
 
@@ -30,8 +30,8 @@ Skript používa semiempirický Hamiltonián PM7. Výsledok závisí od parametr
 
 Pri porovnávaní sledujte najmä:
 
-- optimalizované dĺžky väzieb v \(\mathrm{CH_4}\), \(\mathrm{O_2}\), \(\mathrm{CO_2}\) a \(\mathrm{H_2O}\),
-- použitý spinový stav a konvergenciu výpočtu pre \(\mathrm{O_2}\),
+- optimalizované dĺžky väzieb v $\mathrm{CH_4}$, $\mathrm{O_2}$, $\mathrm{CO_2}$ a $\mathrm{H_2O}$,
+- použitý spinový stav a konvergenciu výpočtu pre $\mathrm{O_2}$,
 - elektronické energie a prípadné korekcie na ZPE a teplotu,
 - výslednú reakčnú entalpiu a jej odchýlku od experimentálnej hodnoty.
 
@@ -43,8 +43,8 @@ Rozšírte skript tak, aby ste porovnali viacero semiempirických Hamiltoniánov
 
 Použite rovnakú stechiometriu:
 
-\[
+$
 \mathrm{CH_4(g) + 2O_2(g) \longrightarrow CO_2(g) + 2H_2O(g)}
-\]
+$
 
 a referenčnú hodnotu **−802,3 kJ·mol⁻¹** pri 298,15 K, keď voda zostáva v plynnej fáze. Výsledky porovnajte a vysvetlite, prečo rôzne parametrizácie môžu poskytovať odlišné hodnoty.
