@@ -4,7 +4,7 @@
 
 """
 SPAĽOVANIE METÁNU – OPEN BABEL + ASE
-Verzia 3
+Opravená verzia 4
 
 Reakcia:
 CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
@@ -12,17 +12,18 @@ CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
 Funkcie:
 1. Open Babel ako zdroj klasických silových polí.
 2. ASE optimalizácia geometrie.
-3. Automatická diagnostika znamienka gradientu.
+3. Diagnostika analytických gradientov.
 4. Numerická kontrola analytických síl.
-5. Automatické prepnutie na numerické sily pri nezhode.
+5. Automatické prepnutie na numerické sily.
 6. Explicitná definícia molekulových väzieb.
-7. Kontrola jednotiek energie.
-8. Kontrola geometrie.
+7. Kontrola energetických jednotiek.
+8. Geometrická validácia.
 9. Vibračná analýza.
 10. Detekcia imaginárnych frekvencií.
-11. ZPE a IdealGasThermo.
-12. Súhrnná tabuľka piatich silových polí.
-13. Export CSV.
+11. Výpočet ZPE.
+12. Výpočet termochemických veličín.
+13. Porovnanie piatich silových polí.
+14. Export CSV.
 
 UPOZORNENIE:
 Klasické silové polia nemodelujú explicitne
@@ -33,13 +34,12 @@ automaticky porovnateľné s experimentom.
 
 import csv
 import shutil
-import warnings
+import traceback
 
 from pathlib import Path
 
 import numpy as np
 
-from ase import Atoms
 from ase.build import molecule
 from ase.optimize import BFGS
 from ase.vibrations import Vibrations
@@ -71,32 +71,24 @@ FORCEFIELDS = [
 FMAX = 0.0005
 MAX_STEPS = 500
 
-# Numerická derivácia energie
 GRADIENT_DELTA = 1.0e-4
-
-# Tolerancia analytického gradientu
 GRADIENT_TOL = 1.0e-3
 
-# Prah imaginárnych frekvencií
 IMAGINARY_TOL = 20.0
 
-# Geometrická tolerancia
 BOND_TOL = 0.10
 ANGLE_TOL = 5.0
 
 TEMPERATURE = 298.15
 
-OUTPUT_DIR = Path("vysledky_v3")
+OUTPUT_DIR = Path("vysledky_v4")
 
-# Prevod kcal/mol -> eV
 KCAL_TO_EV = 4.184 * kJ / mol
-
-# Prevod kJ/mol -> eV
 KJ_TO_EV = kJ / mol
 
 
 # ============================================================
-# 2. DEFINÍCIA MOLEKÚL A REFERENČNÝCH GEOMETRIÍ
+# 2. DEFINÍCIA MOLEKÚL
 # ============================================================
 
 SPECS = {
@@ -159,29 +151,11 @@ SPECS = {
 }
 
 
-# Explicitné väzby podľa chemickej štruktúry.
-# Indexy atómov sú automaticky odvodené zo symbolov.
-
-BOND_ORDERS = {
-    "CH4": ("C", "H", 1),
-    "O2": ("O", "O", 2),
-    "CO2": ("C", "O", 2),
-    "H2O": ("O", "H", 1)
-}
-
-
 # ============================================================
 # 3. POMOCNÉ FUNKCIE
 # ============================================================
 
 def energy_conversion(unit):
-
-    """
-    Prevod energetických jednotiek Open Babel na eV.
-
-    Open Babel bežne používa kcal/mol.
-    Niektoré silové polia môžu používať kJ/mol.
-    """
 
     unit = str(unit).lower().replace(" ", "")
 
@@ -198,65 +172,60 @@ def energy_conversion(unit):
 
 def get_bond_pairs(name, atoms):
 
-    """
-    Vytvorenie explicitnej konektivity molekuly.
-    """
-
-    first, second, order = BOND_ORDERS[name]
-
     symbols = atoms.get_chemical_symbols()
 
     pairs = []
 
     if name == "CH4":
 
-        center = symbols.index("C")
+        carbon = symbols.index("C")
 
         for i, symbol in enumerate(symbols):
 
             if symbol == "H":
-                pairs.append((center, i, order))
+                pairs.append((carbon, i, 1))
 
     elif name == "O2":
 
-        indices = [
-            i for i, s in enumerate(symbols)
-            if s == "O"
+        oxygens = [
+            i for i, symbol in enumerate(symbols)
+            if symbol == "O"
         ]
 
-        pairs.append(
-            (indices[0], indices[1], order)
-        )
+        if len(oxygens) != 2:
+            raise ValueError("O2 musí obsahovať dva atómy O.")
+
+        pairs.append((oxygens[0], oxygens[1], 2))
 
     elif name == "CO2":
 
         carbon = symbols.index("C")
 
         oxygens = [
-            i for i, s in enumerate(symbols)
-            if s == "O"
+            i for i, symbol in enumerate(symbols)
+            if symbol == "O"
         ]
 
-        for oxygen in oxygens:
+        if len(oxygens) != 2:
+            raise ValueError("CO2 musí obsahovať dva atómy O.")
 
-            pairs.append(
-                (carbon, oxygen, order)
-            )
+        for oxygen in oxygens:
+            pairs.append((carbon, oxygen, 2))
 
     elif name == "H2O":
 
         oxygen = symbols.index("O")
 
         hydrogens = [
-            i for i, s in enumerate(symbols)
-            if s == "H"
+            i for i, symbol in enumerate(symbols)
+            if symbol == "H"
         ]
 
-        for hydrogen in hydrogens:
+        if len(hydrogens) != 2:
+            raise ValueError("H2O musí obsahovať dva atómy H.")
 
-            pairs.append(
-                (oxygen, hydrogen, order)
-            )
+        for hydrogen in hydrogens:
+            pairs.append((oxygen, hydrogen, 1))
 
     return pairs
 
@@ -274,7 +243,6 @@ def angle_value(atoms, i, j, k):
         return np.nan
 
     cosine = np.dot(v1, v2) / denominator
-
     cosine = np.clip(cosine, -1.0, 1.0)
 
     return np.degrees(np.arccos(cosine))
@@ -290,14 +258,13 @@ def frequency_string(energy):
     frequency = complex(energy / invcm)
 
     if abs(frequency.imag) > 1e-6:
-
         return f"i{abs(frequency.imag):.1f}"
 
     return f"{frequency.real:.1f}"
 
 
 # ============================================================
-# 4. VYTVORENIE OBMOL S EXPLICITNÝMI VÄZBAMI
+# 4. VYTVORENIE OBMOL
 # ============================================================
 
 def atoms_to_obmol(atoms, name):
@@ -317,9 +284,6 @@ def atoms_to_obmol(atoms, name):
             float(atom.position[1]),
             float(atom.position[2])
         )
-
-    # Explicitné vytvorenie väzieb.
-    # Nepoužívame ConnectTheDots ani PerceiveBondOrders.
 
     for i, j, order in get_bond_pairs(name, atoms):
 
@@ -341,22 +305,15 @@ def atoms_to_obmol(atoms, name):
 
 
 # ============================================================
-# 5. VYHODNOTENIE ENERGIE A SÍL OPEN BABEL
+# 5. OPEN BABEL – ENERGIA A SILY
 # ============================================================
 
-def evaluate_openbabel(atoms, name, forcefield,
-                       calculate_gradient=True):
-
-    """
-    Vytvorí nový OBMol a nový objekt silového poľa
-    pre konkrétnu geometriu.
-
-    Vracia:
-        energy_ev
-        forces_ev_angstrom
-        analytical_gradient_available
-        energy_unit
-    """
+def evaluate_openbabel(
+    atoms,
+    name,
+    forcefield,
+    calculate_gradient=True
+):
 
     obmol = atoms_to_obmol(atoms, name)
 
@@ -371,72 +328,69 @@ def evaluate_openbabel(atoms, name, forcefield,
     if not obff.Setup(obmol):
 
         raise RuntimeError(
-            f"Setup zlyhal pre {forcefield}, molekula {name}"
+            f"Setup zlyhal: {forcefield}, {name}"
         )
 
     unit = obff.GetUnit()
-
     conversion = energy_conversion(unit)
 
     analytical = bool(
         obff.HasAnalyticalGradients()
     )
 
-    # Energia a prípadne gradient.
     energy = obff.Energy(
         bool(calculate_gradient)
     )
 
-    energy_ev = energy * conversion
+    energy_ev = float(energy * conversion)
 
     forces = None
 
     if calculate_gradient:
 
-        forces = np.zeros(
-            (obmol.NumAtoms(), 3)
-        )
+        if not analytical:
 
-        for i in range(obmol.NumAtoms()):
+            forces = None
 
-            atom = obmol.GetAtom(i + 1)
+        else:
 
-            grad = obff.GetGradient(atom)
+            forces = np.zeros(
+                (obmol.NumAtoms(), 3),
+                dtype=float
+            )
 
-            # Open Babel GetGradient vracia silu:
-            # F = -grad(E).
-            #
-            # Preto znamienko NEOTÁČAME.
+            for i in range(obmol.NumAtoms()):
 
-            forces[i] = np.array([
-                grad.GetX(),
-                grad.GetY(),
-                grad.GetZ()
-            ]) * conversion
+                atom = obmol.GetAtom(i + 1)
 
-    return (
-        energy_ev,
-        forces,
-        analytical,
-        unit
-    )
+                grad = obff.GetGradient(atom)
+
+                # GetGradient vracia silu F = -dE/dx.
+                # Znamienko preto nemeníme.
+
+                forces[i] = np.array([
+                    grad.GetX(),
+                    grad.GetY(),
+                    grad.GetZ()
+                ]) * conversion
+
+    return energy_ev, forces, analytical, unit
 
 
 # ============================================================
 # 6. NUMERICKÉ SILY
 # ============================================================
 
-def numerical_forces(atoms, name, forcefield,
-                     delta=GRADIENT_DELTA):
-
-    """
-    Výpočet síl pomocou centrálnej numerickej derivácie.
-
-    F = -dE/dx
-    """
+def numerical_forces(
+    atoms,
+    name,
+    forcefield,
+    delta=GRADIENT_DELTA
+):
 
     forces = np.zeros(
-        (len(atoms), 3)
+        (len(atoms), 3),
+        dtype=float
     )
 
     displaced = atoms.copy()
@@ -497,7 +451,21 @@ def check_gradient(atoms, name, forcefield):
         forcefield
     )
 
-    # Porovnanie znamienok.
+    if analytical is None:
+
+        print("    Analytické gradienty nie sú dostupné.")
+        print("    Použijú sa numerické sily.")
+
+        return {
+            "mode": "NUMERICAL",
+            "sign": 1,
+            "max_error": np.nan,
+            "rms_error": np.nan,
+            "passed": False,
+            "unit": unit,
+            "has_analytical": False
+        }
+
     error_plus = np.max(
         np.abs(analytical - numerical)
     )
@@ -515,9 +483,7 @@ def check_gradient(atoms, name, forcefield):
     )
 
     print(f"    Jednotky Open Babel: {unit}")
-    print(
-        f"    Analytické gradienty: {has_analytical}"
-    )
+    print(f"    Analytické gradienty: {has_analytical}")
 
     print(
         f"    Chyba pri + znamienku: "
@@ -568,12 +534,7 @@ def check_gradient(atoms, name, forcefield):
         mode = "NUMERICAL"
 
         print("    Výsledok: VAROVANIE")
-        print(
-            "    Analytické sily nesúhlasia s numerickými."
-        )
-        print(
-            "    Kalkulátor prepne na numerické sily."
-        )
+        print("    Použijú sa numerické sily.")
 
     return {
         "mode": mode,
@@ -582,9 +543,9 @@ def check_gradient(atoms, name, forcefield):
         "rms_error": best_rms,
         "error_plus": error_plus,
         "error_minus": error_minus,
-        "has_analytical": has_analytical,
         "passed": passed,
-        "unit": unit
+        "unit": unit,
+        "has_analytical": has_analytical
     }
 
 
@@ -610,7 +571,11 @@ class OpenBabelFFCalculator(Calculator):
 
         super().__init__(**kwargs)
 
-        self.name = name
+        # Dôležité:
+        # ASE Calculator má vlastnosť name iba na čítanie.
+        # Preto používame vlastnú premennú molecule_name.
+
+        self.molecule_name = name
         self.forcefield = forcefield
 
         self.force_mode = force_mode
@@ -631,7 +596,7 @@ class OpenBabelFFCalculator(Calculator):
 
         energy, analytical, _, _ = evaluate_openbabel(
             atoms,
-            self.name,
+            self.molecule_name,
             self.forcefield,
             calculate_gradient=(
                 self.force_mode == "ANALYTICAL"
@@ -642,6 +607,12 @@ class OpenBabelFFCalculator(Calculator):
 
         if self.force_mode == "ANALYTICAL":
 
+            if analytical is None:
+
+                raise RuntimeError(
+                    "Analytické sily nie sú dostupné."
+                )
+
             self.results["forces"] = (
                 analytical * self.force_sign
             )
@@ -650,7 +621,7 @@ class OpenBabelFFCalculator(Calculator):
 
             self.results["forces"] = numerical_forces(
                 atoms,
-                self.name,
+                self.molecule_name,
                 self.forcefield
             )
 
@@ -749,7 +720,6 @@ def vibrational_analysis(name, atoms, forcefield):
     )
 
     if vib_dir.exists():
-
         shutil.rmtree(vib_dir)
 
     vib = Vibrations(
@@ -766,24 +736,16 @@ def vibrational_analysis(name, atoms, forcefield):
             vib.get_energies()
         )
 
-        # Vonkajšie módy identifikujeme ako módy
-        # s najmenšou absolútnou frekvenciou.
-
         indices = sorted(
             range(len(energies)),
             key=lambda i: abs(complex(energies[i]))
         )
 
-        n_external = external_mode_count(
-            geometry
-        )
+        n_external = external_mode_count(geometry)
 
-        external = indices[:n_external]
-
-        internal = indices[n_external:]
-
-        internal_energies = [
-            energies[i] for i in internal
+        internal = [
+            energies[i]
+            for i in indices[n_external:]
         ]
 
         print("    Všetky frekvencie:")
@@ -802,29 +764,23 @@ def vibrational_analysis(name, atoms, forcefield):
             "    ",
             ", ".join(
                 frequency_string(e)
-                for e in internal_energies
+                for e in internal
             )
         )
 
-        # Kontrola imaginárnych módov.
-
         imaginary = []
 
-        for energy in internal_energies:
+        for energy in internal:
 
             freq = complex(energy / invcm)
 
             if abs(freq.imag) > IMAGINARY_TOL:
 
-                imaginary.append(
-                    abs(freq.imag)
-                )
+                imaginary.append(abs(freq.imag))
 
             elif freq.real < -IMAGINARY_TOL:
 
-                imaginary.append(
-                    abs(freq.real)
-                )
+                imaginary.append(abs(freq.real))
 
         stable = len(imaginary) == 0
 
@@ -835,15 +791,13 @@ def vibrational_analysis(name, atoms, forcefield):
 
         for freq in imaginary:
 
-            print(
-                f"      i{freq:.2f} cm-1"
-            )
+            print(f"      i{freq:.2f} cm-1")
 
-        # ZPE: iba kladné reálne vnútorné módy.
+        # ZPE iba z kladných reálnych módov.
 
         zpe = 0.0
 
-        for energy in internal_energies:
+        for energy in internal:
 
             freq = complex(energy / invcm)
 
@@ -854,7 +808,7 @@ def vibrational_analysis(name, atoms, forcefield):
 
                 zpe += 0.5 * float(energy.real)
 
-        # Termochémia.
+        # Termochemický výpočet.
 
         h_298 = np.nan
 
@@ -864,7 +818,7 @@ def vibrational_analysis(name, atoms, forcefield):
 
                 positive_energies = [
                     float(e.real)
-                    for e in internal_energies
+                    for e in internal
                     if (
                         abs(complex(e / invcm).imag)
                         <= IMAGINARY_TOL
@@ -878,8 +832,7 @@ def vibrational_analysis(name, atoms, forcefield):
                     atoms=atoms,
                     geometry=geometry,
                     symmetrynumber=SPECS[name]["symmetry"],
-                    spin=SPECS[name]["spin"],
-                    ignore_imag_modes=True
+                    spin=SPECS[name]["spin"]
                 )
 
                 h_298 = thermo.get_enthalpy(
@@ -896,16 +849,14 @@ def vibrational_analysis(name, atoms, forcefield):
 
         else:
 
-            print(
-                "    Termochémia preskočená."
-            )
+            print("    Termochémia preskočená.")
 
         return {
             "stable": stable,
             "imaginary_count": len(imaginary),
             "frequencies": [
                 frequency_string(e)
-                for e in internal_energies
+                for e in internal
             ],
             "zpe": zpe,
             "h_298": h_298
@@ -919,7 +870,6 @@ def vibrational_analysis(name, atoms, forcefield):
             pass
 
         if vib_dir.exists():
-
             shutil.rmtree(vib_dir)
 
 
@@ -930,30 +880,18 @@ def vibrational_analysis(name, atoms, forcefield):
 def analyze_molecule(name, forcefield):
 
     print("\n" + "=" * 70)
-
-    print(
-        f"MOLEKULA {name} | SILOVÉ POLE {forcefield}"
-    )
-
+    print(f"MOLEKULA {name} | SILOVÉ POLE {forcefield}")
     print("=" * 70)
 
     atoms = molecule(name)
 
     atoms.center(vacuum=12.0)
 
-    # --------------------------------------------------------
-    # Diagnostika gradientov
-    # --------------------------------------------------------
-
     gradient = check_gradient(
         atoms,
         name,
         forcefield
     )
-
-    # --------------------------------------------------------
-    # Kalkulátor podľa diagnostiky
-    # --------------------------------------------------------
 
     atoms.calc = OpenBabelFFCalculator(
         name=name,
@@ -967,10 +905,6 @@ def analyze_molecule(name, forcefield):
     print(
         f"\n  Počiatočná energia: {e_initial:.8f} eV"
     )
-
-    # --------------------------------------------------------
-    # Optimalizácia
-    # --------------------------------------------------------
 
     print("\n  Optimalizácia:")
 
@@ -992,21 +926,10 @@ def analyze_molecule(name, forcefield):
         np.linalg.norm(forces, axis=1)
     )
 
-    print(
-        f"    Konvergencia: {converged}"
-    )
-
-    print(
-        f"    Kroky: {optimizer.nsteps}"
-    )
-
-    print(
-        f"    E_opt: {e_opt:.8f} eV"
-    )
-
-    print(
-        f"    Max. sila: {max_force:.6e} eV/A"
-    )
+    print(f"    Konvergencia: {converged}")
+    print(f"    Kroky: {optimizer.nsteps}")
+    print(f"    E_opt: {e_opt:.8f} eV")
+    print(f"    Max. sila: {max_force:.6e} eV/A")
 
     if not converged:
 
@@ -1017,18 +940,10 @@ def analyze_molecule(name, forcefield):
             "error": "Optimalizácia nekonvergovala."
         }
 
-    # --------------------------------------------------------
-    # Geometria
-    # --------------------------------------------------------
-
     geometry = validate_geometry(
         name,
         atoms
     )
-
-    # --------------------------------------------------------
-    # Vibrácie
-    # --------------------------------------------------------
 
     vibration = vibrational_analysis(
         name,
@@ -1065,7 +980,7 @@ def calculate_reaction(results):
 
     if not all(
         name in results
-        and results[name]["success"]
+        and results[name].get("success", False)
         for name in required
     ):
 
@@ -1110,11 +1025,9 @@ def calculate_reaction(results):
         "dZPE": dZPE,
         "dE0": dE0,
         "dH298": dH298,
-
         "dE_kJ": dE / KJ_TO_EV,
         "dZPE_kJ": dZPE / KJ_TO_EV,
         "dE0_kJ": dE0 / KJ_TO_EV,
-
         "dH298_kJ": (
             dH298 / KJ_TO_EV
             if np.isfinite(dH298)
@@ -1130,13 +1043,8 @@ def calculate_reaction(results):
 def print_summary(summary):
 
     print("\n\n")
-
     print("=" * 125)
-
-    print(
-        "SÚHRNNÉ POROVNANIE SILOVÝCH POLÍ"
-    )
-
+    print("SÚHRNNÉ POROVNANIE SILOVÝCH POLÍ")
     print("=" * 125)
 
     print(
@@ -1157,7 +1065,7 @@ def print_summary(summary):
         molecules = data["molecules"]
 
         successful = sum(
-            x["success"]
+            x.get("success", False)
             for x in molecules.values()
         )
 
@@ -1167,20 +1075,20 @@ def print_summary(summary):
             if "gradient" in x
         ]
 
-        numeric_count = gradient_modes.count(
-            "NUMERICAL"
-        )
+        numeric_count = gradient_modes.count("NUMERICAL")
 
         geom_count = sum(
             x["geometry"]["valid"]
             for x in molecules.values()
-            if x["success"]
+            if x.get("success", False)
+            and "geometry" in x
         )
 
         imaginary = sum(
             x["vibration"]["imaginary_count"]
             for x in molecules.values()
-            if x["success"]
+            if x.get("success", False)
+            and "vibration" in x
         )
 
         reaction = data["reaction"]
@@ -1210,7 +1118,8 @@ def print_summary(summary):
 
     print(
         "\nExperimentálna reakčná entalpia "
-        "pre H2O(g): približne -802.30 kJ/mol."
+        "CH4 + 2 O2 -> CO2 + 2 H2O(g): "
+        "približne -802.3 kJ/mol."
     )
 
     print(
@@ -1234,10 +1143,6 @@ def export_csv(summary):
         parents=True,
         exist_ok=True
     )
-
-    # --------------------------------------------------------
-    # Molekuly
-    # --------------------------------------------------------
 
     filename = OUTPUT_DIR / "molekuly.csv"
 
@@ -1269,19 +1174,17 @@ def export_csv(summary):
             "Angle_RMS_deg",
             "Imaginarne_mody",
             "ZPE_eV",
-            "H298_eV"
+            "H298_eV",
+            "Chyba"
         ])
 
         for ff, data in summary.items():
 
             for name, result in data["molecules"].items():
 
-                grad = result.get(
-                    "gradient",
-                    {}
-                )
+                grad = result.get("gradient", {})
 
-                if result["success"]:
+                if result.get("success", False):
 
                     geo = result["geometry"]
                     vib = result["vibration"]
@@ -1302,7 +1205,8 @@ def export_csv(summary):
                         geo["angle_rms"],
                         vib["imaginary_count"],
                         vib["zpe"],
-                        vib["h_298"]
+                        vib["h_298"],
+                        ""
                     ])
 
                 else:
@@ -1323,12 +1227,9 @@ def export_csv(summary):
                         "",
                         "",
                         "",
-                        ""
+                        "",
+                        result.get("error", "")
                     ])
-
-    # --------------------------------------------------------
-    # Reakčná energetika
-    # --------------------------------------------------------
 
     filename = OUTPUT_DIR / "reakcna_energetika.csv"
 
@@ -1367,10 +1268,7 @@ def export_csv(summary):
                 reaction["dH298_kJ"]
             ])
 
-    print(
-        "\nCSV súbory uložené v:",
-        OUTPUT_DIR
-    )
+    print("\nCSV súbory uložené v:", OUTPUT_DIR)
 
 
 # ============================================================
@@ -1385,16 +1283,11 @@ def main():
     )
 
     print("=" * 75)
-
-    print(
-        "SPAĽOVANIE METÁNU – OPEN BABEL + ASE – VERZIA 3"
-    )
-
+    print("SPAĽOVANIE METÁNU – OPEN BABEL + ASE – VERZIA 4")
     print("=" * 75)
 
     print(
-        "\nReakcia:"
-        " CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)"
+        "\nReakcia: CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)"
     )
 
     print("\nDostupnosť silových polí:")
@@ -1403,66 +1296,42 @@ def main():
 
     for ff in FORCEFIELDS:
 
-        available = ob.OBForceField.FindForceField(ff)
+        try:
 
-        if available:
+            available = ob.OBForceField.FindForceField(ff)
 
-            print(f"  {ff:<12} DOSTUPNÉ")
+            if available:
 
-            available_forcefields.append(ff)
+                print(f"  {ff:<12} DOSTUPNÉ")
+                available_forcefields.append(ff)
 
-        else:
+            else:
 
-            print(f"  {ff:<12} NEDOSTUPNÉ")
+                print(f"  {ff:<12} NEDOSTUPNÉ")
+
+        except Exception as exc:
+
+            print(f"  {ff:<12} CHYBA: {exc}")
 
     print("\nNastavenia:")
 
     print("  fmax:", FMAX, "eV/A")
-    print("  Max. kroky:", MAX_STEPS)
+    print("  Max. krokov:", MAX_STEPS)
+    print("  Gradient delta:", GRADIENT_DELTA, "A")
+    print("  Gradient tolerancia:", GRADIENT_TOL, "eV/A")
+    print("  Imaginárna frekvencia:", IMAGINARY_TOL, "cm-1")
 
-    print(
-        "  Gradient delta:",
-        GRADIENT_DELTA,
-        "A"
-    )
-
-    print(
-        "  Gradient tolerancia:",
-        GRADIENT_TOL,
-        "eV/A"
-    )
-
-    print(
-        "  Imaginárna frekvencia:",
-        IMAGINARY_TOL,
-        "cm-1"
-    )
-
-    print(
-        "\nEnergetické jednotky sa zisťujú cez GetUnit()."
-    )
-
-    print(
-        "Väzby sa vytvárajú explicitne."
-    )
-
-    print(
-        "Pri nezhode analytických síl sa použijú "
-        "numerické sily."
-    )
+    print("\nEnergetické jednotky sa zisťujú cez GetUnit().")
+    print("Väzby sa vytvárajú explicitne.")
+    print("Pri nezhode analytických síl sa použijú numerické sily.")
 
     summary = {}
 
     for ff in available_forcefields:
 
         print("\n\n")
-
         print("=" * 75)
-
-        print(
-            f"SILOVÉ POLE: {ff}"
-        )
-
+        print(f"SILOVÉ POLE: {ff}")
         print("=" * 75)
 
         ff_results = {}
@@ -1471,38 +1340,22 @@ def main():
 
             try:
 
-                result = analyze_molecule(
-                    name,
-                    ff
-                )
+                result = analyze_molecule(name, ff)
 
                 ff_results[name] = result
 
-                if result["success"]:
+                if result.get("success", False):
 
-                    print(
-                        f"\nVÝSLEDOK {name}: OK"
-                    )
+                    print(f"\nVÝSLEDOK {name}: OK")
 
                 else:
 
-                    print(
-                        f"\nVÝSLEDOK {name}: ZLYHANIE"
-                    )
-
-                    print(
-                        result.get(
-                            "error",
-                            "Neznáma chyba"
-                        )
-                    )
+                    print(f"\nVÝSLEDOK {name}: ZLYHANIE")
+                    print(result.get("error", "Neznáma chyba"))
 
             except Exception as exc:
 
-                print(
-                    f"\nVÝPOČET {name} ZLYHAL:"
-                )
-
+                print(f"\nVÝPOČET {name} ZLYHAL:")
                 print(str(exc))
 
                 ff_results[name] = {
@@ -1510,9 +1363,9 @@ def main():
                     "error": str(exc)
                 }
 
-        reaction = calculate_reaction(
-            ff_results
-        )
+                traceback.print_exc()
+
+        reaction = calculate_reaction(ff_results)
 
         if reaction is not None:
 
@@ -1540,9 +1393,7 @@ def main():
 
         else:
 
-            print(
-                "\nReakčná energetika nedostupná."
-            )
+            print("\nReakčná energetika nedostupná.")
 
         summary[ff] = {
             "molecules": ff_results,
@@ -1557,6 +1408,5 @@ def main():
 
 
 if __name__ == "__main__":
-
     main()
 
