@@ -1,0 +1,54 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_02/mace-ase/.python metan-spalovanie-mace.py
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+=== Inicializácia MACE potenciálu ===
+Variant modelu     : MACE-MP-0 (medium) + D3 disperzia
+Výpočtové zariadenie: cpu (PyTorch 2.15.0)
+Reakcia            : CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)
+Spinové ošetrenie  : Spin-polarizovaný PBE referencia (S=1 pre triplet O2 v IdealGasThermo)
+Using Materials Project MACE for MACECalculator with /home/miroi/.cache/mace/20231203mace128L1_epoch199model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Using TorchDFTD3Calculator for D3 dispersion corrections
+Disperzia          : D3 zapnutá
+
+=== Tesná optimalizácia geometrie a harmonické vibrácie (delta = 0,01 A) ===
+
+[CH4 (singlet)] kroky=3  | E_opt= -23.945820 eV | ZPE=1.1666 eV | čas=18.62 s
+  Interné frekvencie (cm^-1): 1194.2, 1194.2, 1194.2, 1392.6, 1392.6, 3009.2, 3147.3, 3147.3, 3147.3
+
+[O2  (triplet)] kroky=4  | E_opt=  -9.696549 eV | ZPE=0.0890 eV | čas=3.23 s
+  Interné frekvencie (cm^-1): 1419.5
+
+[CO2 (singlet)] kroky=3  | E_opt= -22.805005 eV | ZPE=0.3231 eV | čas=5.72 s
+  Interné frekvencie (cm^-1): 710.2, 710.2, 1326.3, 2451.1
+
+[H2O (singlet)] kroky=6  | E_opt= -14.170072 eV | ZPE=0.5565 eV | čas=7.00 s
+  Interné frekvencie (cm^-1): 1599.6, 3590.1, 3734.4
+
+=== Dĺžky väzieb po relaxácii vs. experiment ===
+C-H v CH4          : 1.0931 A  (Expt: 1,087 A)
+O=O v O2 (triplet) : 1.2366 A  (Expt: 1,208 A)
+C=O v CO2          : 1.1744 A  (Expt: 1,160 A)
+O-H v H2O          : 0.9730 A  (Expt: 0,958 A)
+
+=== Súhrn spaľovania metánu v plynnej fáze (MACE-MP-0): CH4 + 2 O2 -> CO2 + 2 H2O ===
+Elektronická dE_rxn  :  -7.8062 eV  ( -753.19 kJ/mol)
+Zerový bod dZPE      :  +0.0915 eV  (   +8.83 kJ/mol)
+ZPE-korigovaná dE_0K :  -7.7148 eV  ( -744.36 kJ/mol)
+Entalpia dcH_298K    :  -7.7032 eV  ( -743.24 kJ/mol)  [Expt ref: -802,30 kJ/mol]
+
+=== Celkový čas výpočtu: 35.00 s ===
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_02/mace-ase/.

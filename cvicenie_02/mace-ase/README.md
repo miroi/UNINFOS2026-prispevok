@@ -1,3 +1,10 @@
+
+# Methane Combustion with MACE
+
+pridaj
+
+pip install torch-dftd
+
 # Methane Combustion with MACE
 
 Because standard **MACE-OFF23** is parameterized strictly for closed-shell singlet organic molecules and has no spin-state awareness for ground-state triplet $\text{O}_2$, this script uses the universal foundation model `mace_mp` (which covers the periodic table, supports D3 dispersion, and is trained on spin-polarized Materials Project PBE/PBE+U calculations where ground-state $\text{O}_2$ is naturally a triplet) while passing `spin=1` for $\text{O}_2$ into `IdealGasThermo`.

@@ -1,4 +1,5 @@
 import shutil
+import time
 import torch
 from pathlib import Path
 from ase.build import molecule
@@ -8,7 +9,10 @@ from ase.thermochemistry import IdealGasThermo
 from ase.units import kJ, mol, invcm
 from mace.calculators import mace_mp
 
-# 1. Výber zariadenia a inicializácia univerzálneho MACE modelu (napr. "medium" alebo "medium-mpa-0")
+# 0. Meranie celkového času
+t_start = time.perf_counter()
+
+# 1. Výber zariadenia a inicializácia univerzálneho MACE modelu
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model_variant = "medium"
 
@@ -18,17 +22,29 @@ print(f"Výpočtové zariadenie: {device} (PyTorch {torch.__version__})")
 print("Reakcia            : CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)")
 print("Spinové ošetrenie  : Spin-polarizovaný PBE referencia (S=1 pre triplet O2 v IdealGasThermo)")
 
-calc = mace_mp(
-    model=model_variant,
-    dispersion=True,
-    default_dtype="float64",
-    device=device,
-)
+# Skúsime s disperziou, ak torch_dftd chýba, pokračujeme bez nej
+try:
+    calc = mace_mp(
+        model=model_variant,
+        dispersion=True,
+        default_dtype="float64",
+        device=device,
+    )
+    print("Disperzia          : D3 zapnutá")
+except RuntimeError as e:
+    print(f"Disperzia          : D3 nedostupná ({e})")
+    print("                     pokračujem bez disperzie")
+    calc = mace_mp(
+        model=model_variant,
+        dispersion=False,
+        default_dtype="float64",
+        device=device,
+    )
 
 # 2. Pomocná funkcia na tesnú relaxáciu pred výpočtom Hessovej matice
 def relax_molecule(name, fmax=0.0005):
     atoms = molecule(name)
-    atoms.center(vacuum=12.0)   # dostatočný priestor pre izolovanú molekulu
+    atoms.center(vacuum=12.0)
     atoms.calc = calc
     opt = BFGS(atoms, logfile=None)
     opt.run(fmax=fmax)
@@ -67,7 +83,7 @@ def analyze_vibrations(name, atoms, e_pot, geometry, symmetrynumber, spin=0):
 # 4. Špecifikácia molekúl: (geometria, symetrické číslo, celkový spin S)
 specs = {
     "CH4": ("nonlinear", 12, 0),
-    "O2":  ("linear",     2, 1),   # tripletový kyslík, S=1
+    "O2":  ("linear",     2, 1),
     "CO2": ("linear",     2, 0),
     "H2O": ("nonlinear",  2, 0),
 }
@@ -75,8 +91,10 @@ specs = {
 print("\n=== Tesná optimalizácia geometrie a harmonické vibrácie (delta = 0,01 A) ===")
 results = {}
 for name, (geom, sym, spin) in specs.items():
+    t0 = time.perf_counter()
     atoms, e_opt, steps = relax_molecule(name, fmax=0.0005)
     freqs_cm1, zpe, h_298 = analyze_vibrations(name, atoms, e_opt, geom, sym, spin=spin)
+    dt = time.perf_counter() - t0
     results[name] = {
         "atoms": atoms,
         "e_opt": e_opt,
@@ -85,7 +103,7 @@ for name, (geom, sym, spin) in specs.items():
         "freqs": freqs_cm1,
     }
     state_label = "triplet" if spin == 1 else "singlet"
-    print(f"\n[{name:<3} ({state_label})] kroky={steps:<2} | E_opt={e_opt:11.6f} eV | ZPE={zpe:.4f} eV")
+    print(f"\n[{name:<3} ({state_label})] kroky={steps:<2} | E_opt={e_opt:11.6f} eV | ZPE={zpe:.4f} eV | čas={dt:.2f} s")
     print("  Interné frekvencie (cm^-1):", ", ".join(f"{f:.1f}" for f in freqs_cm1))
 
 # 5. Kľúčové dĺžky väzieb po relaxácii
@@ -117,3 +135,7 @@ print(f"Elektronická dE_rxn  : {dE_elec:8.4f} eV  ({dE_elec / (kJ / mol):8.2f} 
 print(f"Zerový bod dZPE      : {dZPE:+8.4f} eV  ({dZPE / (kJ / mol):+8.2f} kJ/mol)")
 print(f"ZPE-korigovaná dE_0K : {dE_0K:8.4f} eV  ({dE_0K / (kJ / mol):8.2f} kJ/mol)")
 print(f"Entalpia dcH_298K    : {dH_298:8.4f} eV  ({dH_298 / (kJ / mol):8.2f} kJ/mol)  [Expt ref: -802,30 kJ/mol]")
+
+# 7. Celkový čas
+t_total = time.perf_counter() - t_start
+print(f"\n=== Celkový čas výpočtu: {t_total:.2f} s ===")
