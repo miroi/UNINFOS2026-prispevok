@@ -1,3 +1,8 @@
+import time
+
+# Meranie času začíname pred importom knižnice ASE
+start_time = time.perf_counter()
+
 from pathlib import Path
 from ase import Atoms
 from ase.build import molecule
@@ -7,19 +12,21 @@ from ase.units import kJ, mol
 from ase.calculators.mopac import MOPAC
 from ase.io import read, write
 
+# Semiempirická metóda (hamiltonián) programu MOPAC
 method = "PM7"
 
-# Output directory for optimization trajectories and final geometries
+# Výstupný adresár pre trajektórie optimalizácie a konečné geometrie
 out_dir = Path("geometries")
 out_dir.mkdir(exist_ok=True)
 
-print("=== MOPAC Calculator Initialization ===")
-print(f"Method             : {method} (Semi-Empirical NDDO Hamiltonian)")
-print("Reaction           : C4H6(g, 1,3-butadiene) + C2H4(g) -> C6H10(g, cyclohexene)")
-print("Energy Definition  : FINAL HEAT OF FORMATION dHf(298.15 K)")
+print("=== Inicializácia kalkulátora MOPAC ===")
+print(f"Metóda             : {method} (semiempirický hamiltonián NDDO)")
+print("Reakcia            : C4H6(g, 1,3-butadién) + C2H4(g) -> C6H10(g, cyklohexén)")
+print("Použitá energia    : zlučovacie teplo dHf(298.15 K), v MOPAC: FINAL HEAT OF FORMATION")
 
 
 def make_mopac_calc(label):
+    # 1SCF GRADIENTS: MOPAC spočíta energiu a sily, geometriu optimalizuje ASE
     return MOPAC(
         label=label,
         method=method,
@@ -29,6 +36,7 @@ def make_mopac_calc(label):
 
 
 def build_species(name):
+    # Vytvorí štartovaciu geometriu zadanej molekuly
     if name == "C4H6":
         return molecule("butadiene")
     elif name == "C2H4":
@@ -36,7 +44,7 @@ def build_species(name):
     elif name == "C6H10":
         if "cyclohexene" in g2.names:
             return molecule("cyclohexene")
-        # Half-chair cyclohexene (C6H10) starting coordinates (in Angstroms)
+        # Štartovacie súradnice cyklohexénu (C6H10) v konformácii polostoličky (v angströmoch)
         symbols = ["C"] * 6 + ["H"] * 10
         positions = [
             [ 0.000,  0.668,  1.258],
@@ -57,15 +65,15 @@ def build_species(name):
             [-0.453,  2.411,  0.088],
         ]
         return Atoms(symbols=symbols, positions=positions)
-    raise ValueError(f"Unknown species: {name}")
+    raise ValueError(f"Neznáma molekula: {name}")
 
 
 def relax_and_get_dhf(label, display_name, fmax=0.001):
     atoms = build_species(label)
     atoms.pbc = False
 
-    # Geometry optimization; MOPAC's FINAL HEAT OF FORMATION (298.15 K) is
-    # already the formation enthalpy, so no vibrational analysis is needed.
+    # Optimalizácia geometrie. Hodnota "FINAL HEAT OF FORMATION" (298.15 K)
+    # je priamo zlučovacia entalpia, preto netreba vibračnú analýzu.
     calc = make_mopac_calc(f"mopac_opt_{label}")
     atoms.calc = calc
     traj_file = out_dir / f"{label}_opt.traj"
@@ -73,11 +81,11 @@ def relax_and_get_dhf(label, display_name, fmax=0.001):
     opt.run(fmax=fmax)
     dhf_ev = calc.get_final_heat_of_formation()
 
-    # Optimization trajectory (all BFGS steps, incl. the starting geometry) as multi-frame extxyz
+    # Trajektória optimalizácie (všetky kroky BFGS vrátane štartu) vo formáte extxyz
     frames = read(str(traj_file), index=":")
     write(out_dir / f"{label}_opt_traj.xyz", frames, format="extxyz")
 
-    # Final converged geometry as plain xyz (comment line holds the PM7 heat of formation)
+    # Konečná geometria vo formáte xyz (v riadku komentára je zlučovacie teplo PM7)
     write(
         out_dir / f"{label}_final.xyz",
         atoms,
@@ -86,17 +94,17 @@ def relax_and_get_dhf(label, display_name, fmax=0.001):
     )
 
     print(
-        f"[{label:<5} ({display_name:<14})] steps={opt.nsteps:<3} | "
+        f"[{label:<5} ({display_name:<14})] kroky={opt.nsteps:<3} | "
         f"dHf_298K={dhf_ev / (kJ / mol):+8.2f} kJ/mol"
     )
     return atoms, dhf_ev
 
 
-print("\n=== Tight Geometry Optimization & MOPAC Heat of Formation ===")
+print("\n=== Presná optimalizácia geometrie a zlučovacie teplo z MOPAC ===")
 species_list = [
-    ("C4H6",  "1,3-butadiene"),
-    ("C2H4",  "ethene"),
-    ("C6H10", "cyclohexene"),
+    ("C4H6",  "1,3-butadién"),
+    ("C2H4",  "etén"),
+    ("C6H10", "cyklohexén"),
 ]
 
 results = {}
@@ -104,30 +112,36 @@ for label, disp in species_list:
     atoms, dhf_ev = relax_and_get_dhf(label, disp, fmax=0.001)
     results[label] = {"atoms": atoms, "dhf_ev": dhf_ev}
 
-# Key double-bond lengths check
+# Kontrola dĺžok kľúčových dvojitých väzieb
 d_cc_diene = results["C4H6"]["atoms"].get_distance(0, 1)
 d_cc_ene   = results["C2H4"]["atoms"].get_distance(0, 1)
 d_cc_cyhex = results["C6H10"]["atoms"].get_distance(0, 1)
 
-print("\n=== Relaxed C=C Double Bond Lengths ===")
-print(f"C=C in 1,3-butadiene : {d_cc_diene:.4f} A  (Expt: 1.341 A)")
-print(f"C=C in ethene        : {d_cc_ene:.4f} A  (Expt: 1.339 A)")
-print(f"C=C in cyclohexene   : {d_cc_cyhex:.4f} A  (Expt: 1.335 A)")
+print("\n=== Dĺžky dvojitých väzieb C=C po optimalizácii ===")
+print(f"C=C v 1,3-butadiéne  : {d_cc_diene:.4f} A  (experiment: 1.341 A)")
+print(f"C=C v eténe          : {d_cc_ene:.4f} A  (experiment: 1.339 A)")
+print(f"C=C v cyklohexéne    : {d_cc_cyhex:.4f} A  (experiment: 1.335 A)")
 
-# Reaction enthalpy at 298.15 K
+# Reakčná entalpia pri 298.15 K: produkt mínus reaktanty
 dh_c4h6  = results["C4H6"]["dhf_ev"] / (kJ / mol)
 dh_c2h4  = results["C2H4"]["dhf_ev"] / (kJ / mol)
 dh_c6h10 = results["C6H10"]["dhf_ev"] / (kJ / mol)
 
 dr_H_298 = dh_c6h10 - (dh_c4h6 + dh_c2h4)
 
-print("\n=== Diels-Alder Reaction Enthalpy Summary (PM7): C4H6 + C2H4 -> C6H10 ===")
-print(f"dHf(1,3-butadiene) : {dh_c4h6:+8.2f} kJ/mol  (Expt ref: +110.00 kJ/mol)")
-print(f"dHf(ethene)        : {dh_c2h4:+8.2f} kJ/mol  (Expt ref:  +52.40 kJ/mol)")
-print(f"dHf(cyclohexene)   : {dh_c6h10:+8.2f} kJ/mol  (Expt ref:   -4.30 kJ/mol)")
-print(f"Reaction drH_298K  : {dr_H_298:+8.2f} kJ/mol  ({dr_H_298 * (kJ / mol):+.4f} eV)  [Expt ref: -166.70 kJ/mol]")
+print("\n=== Súhrn entalpie Dielsovej-Alderovej reakcie (PM7): C4H6 + C2H4 -> C6H10 ===")
+print(f"dHf(1,3-butadién)  : {dh_c4h6:+8.2f} kJ/mol  (experiment: +110.00 kJ/mol)")
+print(f"dHf(etén)          : {dh_c2h4:+8.2f} kJ/mol  (experiment:  +52.40 kJ/mol)")
+print(f"dHf(cyklohexén)    : {dh_c6h10:+8.2f} kJ/mol  (experiment:   -4.30 kJ/mol)")
+print(f"Reakčná drH_298K   : {dr_H_298:+8.2f} kJ/mol  ({dr_H_298 * (kJ / mol):+.4f} eV)  [experiment: -166.70 kJ/mol]")
 
-# Clean up temporary MOPAC files
+# Odstránenie dočasných súborov MOPAC.
+# POZOR: zmaže VŠETKY súbory .mop, .out, .arc a .aux v aktuálnom adresári!
 for ext in ("*.mop", "*.out", "*.arc", "*.aux"):
     for f in Path(".").glob(ext):
         f.unlink()
+
+# Celkový čas behu skriptu
+elapsed = time.perf_counter() - start_time
+minutes, seconds = divmod(elapsed, 60)
+print(f"\nCelkový čas výpočtu: {elapsed:.1f} s ({int(minutes)} min {seconds:.1f} s)")

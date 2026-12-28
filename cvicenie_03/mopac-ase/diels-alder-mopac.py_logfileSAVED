@@ -1,0 +1,24 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_03/mopac-ase/.python diels-alder-mopac.py
+=== Inicializácia kalkulátora MOPAC ===
+Metóda             : PM7 (semiempirický hamiltonián NDDO)
+Reakcia            : C4H6(g, 1,3-butadién) + C2H4(g) -> C6H10(g, cyklohexén)
+Použitá energia    : zlučovacie teplo dHf(298.15 K), v MOPAC: FINAL HEAT OF FORMATION
+
+=== Presná optimalizácia geometrie a zlučovacie teplo z MOPAC ===
+[C4H6  (1,3-butadién  )] kroky=20  | dHf_298K= +113.67 kJ/mol
+[C2H4  (etén          )] kroky=9   | dHf_298K=  +57.97 kJ/mol
+[C6H10 (cyklohexén    )] kroky=53  | dHf_298K=  -14.06 kJ/mol
+
+=== Dĺžky dvojitých väzieb C=C po optimalizácii ===
+C=C v 1,3-butadiéne  : 1.3362 A  (experiment: 1.341 A)
+C=C v eténe          : 1.3298 A  (experiment: 1.339 A)
+C=C v cyklohexéne    : 1.3363 A  (experiment: 1.335 A)
+
+=== Súhrn entalpie Dielsovej-Alderovej reakcie (PM7): C4H6 + C2H4 -> C6H10 ===
+dHf(1,3-butadién)  :  +113.67 kJ/mol  (experiment: +110.00 kJ/mol)
+dHf(etén)          :   +57.97 kJ/mol  (experiment:  +52.40 kJ/mol)
+dHf(cyklohexén)    :   -14.06 kJ/mol  (experiment:   -4.30 kJ/mol)
+Reakčná drH_298K   :  -185.70 kJ/mol  (-1.9246 eV)  [experiment: -166.70 kJ/mol]
+
+Celkový čas výpočtu: 6.0 s (0 min 6.0 s)
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_03/mopac-ase/.
