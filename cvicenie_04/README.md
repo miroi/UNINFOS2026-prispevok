@@ -1,6 +1,6 @@
 Cvicenie 05
 
-Molekulova magnetizovatelnost vodika H2
+Staticka dipolova polarizovatelnosti molekuly vodika H2
 
 
 
