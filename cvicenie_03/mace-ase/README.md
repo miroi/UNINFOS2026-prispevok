@@ -1,64 +1,106 @@
-## Physical Breakdown of the MACE-OFF23 Diels–Alder Results
+# Dielsova–Alderova reakcia s potenciálom MACE-OFF23 a ASE
 
-MACE-OFF23 (medium) achieves a reaction enthalpy of
+Cvičenie počíta reakčnú entalpiu cykloadície [4+2] v plynnej fáze pomocou strojovo učeného medziatómového potenciálu **MACE-OFF23** a knižnice **ASE (Atomic Simulation Environment)**:
 
-`ΔrH°(298.15 K) = -173.35 kJ/mol`
+$$
+\mathrm{C_4H_6\,(1{,}3\text{-butadién}) + C_2H_4\,(etén) \longrightarrow C_6H_{10}\,(cyklohexén)}
+$$
 
-landing within **6.65 kJ/mol (0.069 eV)** of the NIST experimental value (**−166.70 kJ/mol**).
+## Súbory
 
-Because all three hydrocarbons (**C₄H₆**, **C₂H₄**, and **C₆H₁₀**) are closed-shell singlets well inside its organic training domain (SPICE / QM7-X at the **ωB97M-D3(BJ)/def2-TZVPPD** level), MACE avoids the diatomic H₂ edge-case error seen in `exercise_03` and captures the physics of pericyclic ring formation.
+| Súbor | Obsah |
+|---|---|
+| `diels-alder-mace.py` | výpočtový skript |
+| `diels-alder-mace.py_logfileSAVED` | uložený výstup na porovnanie |
 
-### Balanced π → σ Bond Conversion
+## Inštalácia a spustenie
 
-`ΔE_elec = -192.17 kJ/mol`
+Odporúča sa samostatné prostredie conda (v Linuxe alebo vo WSL2):
 
-- Converting two C=C π bonds (one in *trans-1,3-butadiene* and one in *ethene*) into two new C-C σ bonds in half-chair *cyclohexene* is strongly exothermic.
+```bash
+conda create -n molmod python=3.12
+conda activate molmod
+python -m pip install ase mace-torch
+python diels-alder-mace.py
+```
 
-- Because MACE-OFF23 is trained on range-separated hybrid DFT with dispersion (**ωB97M-D3(BJ)**), it avoids the systematic minimal-basis σ-overbinding of GFN2-xTB:
+Výstup možno zároveň sledovať aj uložiť:
 
-  `ΔE_elec = -282.18 kJ/mol`
+```bash
+python diels-alder-mace.py 2>&1 | tee diels-alder-mace.log
+```
 
-  and accurately accounts for conjugation stabilization in *1,3-butadiene* versus ring strain in *cyclohexene*.
+Poznámky:
 
-### Zero-Point Energy Penalty
+- Pri prvom spustení sa stiahne model (približne 17,5 MB), preto je potrebné pripojenie na internet.
+- Model sa šíri pod licenciou **ASL (Academic Software License)**, ktorá nedovoľuje komerčné použitie.
+- GPU nie je potrebné. Ak je dostupná CUDA, skript ju použije automaticky.
+- Varovania `UserWarning` a `FutureWarning` v uloženom výstupe neprerušili výpočet.
+- Uložený výpočet na procesore AMD Phenom II X6 trval **273,9 s (asi 4,5 minúty)**.
 
-**ΔZPE = +26.97 kJ/mol**
+## Čo skript robí
 
-- Associating two nonlinear reactant molecules (36 internal vibrational modes + 12 translational/rotational degrees of freedom) into a single nonlinear product (42 internal modes + 6 translational/rotational degrees of freedom) converts six soft external translations/rotations into stiff internal ring-deformation and C-H bending modes.
+1. **Načíta model** MACE-OFF23 (`medium`) v dvojitej presnosti (`float64`).
+2. **Pripraví štruktúry.** Butadién a etén pochádzajú z databázy molekúl v ASE. Ak v nej cyklohexén nie je, použijú sa súradnice polostoličkovej konformácie zapísané v skripte.
+3. **Optimalizuje geometriu** algoritmom BFGS, kým najväčšia sila na atóm neklesne pod 0,001 eV/Å.
+4. **Vypočíta harmonické vibrácie** metódou konečných diferencií (posun 0,01 Å) a energiu nulových kmitov (ZPE).
+5. **Určí entalpiu pri 298,15 K** triedou `IdealGasThermo` (ideálny plyn, tuhý rotor, harmonický oscilátor).
+6. **Zostaví energetiku reakcie** ako rozdiel medzi produktom a reaktantmi a vypíše celkový čas výpočtu.
 
-- This raises the zero-point energy by **+26.97 kJ/mol** (closely matching the approximately **+22 to +25 kJ/mol** DFT/experimental zero-point shift), bringing the 0 K reaction energy to
+$$
+\Delta_r H_{298} = H_{298}(\mathrm{C_6H_{10}}) - H_{298}(\mathrm{C_4H_6}) - H_{298}(\mathrm{C_2H_4})
+$$
 
-  `ΔE₀K = -165.20 kJ/mol`
+## Výsledky
 
-### Thermal Enthalpy Contribution
+| Veličina | Hodnota (kJ/mol) |
+|---|---|
+| Elektrónová energia, ΔE<sub>el</sub> | −192,17 |
+| Príspevok nulových kmitov, ΔZPE | +26,97 |
+| Reakčná energia pri 0 K, ΔE<sub>0K</sub> | −165,20 |
+| Tepelný príspevok (0 → 298,15 K) | −8,15 |
+| **Reakčná entalpia, Δ<sub>r</sub>H(298,15 K)** | **−173,35** |
+| Experimentálna referencia (NIST) | −166,70 |
 
-`ΔH_thermal(0 → 298.15 K) = -8.15 kJ/mol`
+Vypočítaná reakcia je o **6,65 kJ/mol (0,069 eV)** exotermickejšia než experimentálna hodnota.
 
-- Because two independent ideal-gas molecules (**2 × 4RT**) condense into one ideal-gas molecule (**1 × 4RT**), the reaction loses
+## Fyzikálna interpretácia
 
-  `4RT ≈ 9.9 kJ/mol`
+### Premena väzieb π na väzby σ
 
-  of translational/rotational enthalpy at 298.15 K.
+Pri reakcii zjednodušene zanikajú dve väzby π a vznikajú dve nové väzby σ C–C (zvyšná dvojitá väzba sa presunie do novej polohy). Väzby σ sú pevnejšie, preto je reakcia výrazne exotermická. Hodnota ΔE<sub>el</sub> zahŕňa aj stratu konjugácie butadiénu a vlastnosti vzniknutého šesťčlánkového kruhu.
 
-- This loss is partially offset by low-frequency ring-puckering modes in *cyclohexene*, shifting
+### Energia nulových kmitov
 
-  `ΔE₀K`
+Reaktanty majú spolu 36 vibračných módov a 12 translačných a rotačných stupňov voľnosti. Produkt má 42 vibračných módov a 6 translačných a rotačných. Šesť voľných pohybov sa teda zmení na vibrácie, čo zvyšuje ZPE o 26,97 kJ/mol.
 
-  from **−165.20 kJ/mol** to
+### Tepelný príspevok
 
-  `ΔrH°(298.15 K) = -173.35 kJ/mol`
+Každá nelineárna molekula ideálneho plynu nesie v translácii, rotácii a člene *pV* entalpiu 4*RT*. Z dvoch molekúl vznikne jedna, takže sa stratí 4*RT* ≈ 9,9 kJ/mol. Vibračné príspevky túto stratu čiastočne kompenzujú (približne +1,8 kJ/mol), výsledok je −8,15 kJ/mol.
 
-### Conjugation Trend in C=C Bond Lengths
+### Dĺžky väzieb C=C
 
-- Relaxed C=C distances reproduce the subtle electronic delocalization ordering:
+| Molekula | MACE-OFF23 (Å) | Experiment (Å) |
+|---|---|---|
+| 1,3-butadién | 1,3278 | 1,341 |
+| cyklohexén | 1,3268 | 1,335 |
+| etén | 1,3222 | 1,339 |
 
-  - **1,3-butadiene:** 1.3278 Å (elongated by π-conjugation across the central C-C single bond)
-  - **cyclohexene:** 1.3268 Å
-  - **ethene:** 1.3222 Å (localized double bond)
+Predĺženie väzby v butadiéne oproti eténu zodpovedá konjugácii. Rozdiel medzi butadiénom a cyklohexénom (0,001 Å) je však príliš malý na závery. Poradie eténu a cyklohexénu sa navyše nezhoduje s uvedenými experimentálnymi hodnotami. Experimentálne a vypočítané rovnovážne dĺžky nie sú definované úplne rovnako.
 
-`1,3-butadiene (1.3278 Å) > cyclohexene (1.3268 Å) > ethene (1.3222 Å)`
+## Prečo je MACE-OFF23 vhodný a kde má hranice
 
-This trend is consistent with increasing localization of the π bond.
+- Všetky tri molekuly sú neutrálne organické systémy s uzavretou elektrónovou vrstvou, na aké je model určený.
+- Referenčné údaje modelu boli vypočítané na úrovni **ωB97M-D3(BJ)/def2-TZVPPD** (najmä súbor SPICE).
+- Skript porovnáva iba minimá energie. **Nehľadá tranzitný stav**, takže nehovorí nič o aktivačnej energii ani o mechanizme reakcie.
+- Zhoda pre jednu reakciu nezaručuje rovnakú presnosť pre iné systémy.
+- Harmonické priblíženie je menej presné pre mäkké módy, napríklad deformácie kruhu. Skript zároveň neuvažuje ďalšie konforméry (napríklad *s-cis* butadién).
 
+## Zadanie
 
-Zadanie: uprav skript s pomocou nastrojou AI tak, aby ulozil skonvergovane struktury do suborov, ako aj traj subory geometrickej optimalizacie.
+Upravte skript s pomocou nástrojov AI tak, aby ukladal:
+
+- skonvergované štruktúry všetkých troch molekúl do súborov (napríklad `.xyz`),
+- trajektórie optimalizácie geometrie do súborov `.traj`.
+
+Výsledné súbory zobrazte príkazom `ase gui` a overte, že sa energia počas optimalizácie ustálila.
