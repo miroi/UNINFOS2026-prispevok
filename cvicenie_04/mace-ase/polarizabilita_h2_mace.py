@@ -1,140 +1,132 @@
-from pathlib import Path
-import json
+"""Statická dipólová polarizovateľnosť H2 modelom MACE-MDP (cez ASE).
+
+Spustenie:  python polarizabilita_h2_mace.py
+"""
 import time
+
+start_time = time.perf_counter()  # čas meriame vrátane importu torch a mace
+
+import json
+from pathlib import Path
+
 import numpy as np
+from ase import units
 from ase.build import molecule
 from mace.calculators import mace_mdp  # vyžaduje mace-torch s podporou MACE-MDP
 
-EXP_GEOMETRY_REF = {
-    "source": "Experimentálna rovnovážna geometria H2 (plyn)",
-    "citation": "DOPLŇTE PRIMÁRNY ZDROJ (napr. Huber & Herzberg)",
-    "bond_length_ang": 0.7414,
-}
+# Prevod polarizovateľnosti z e*Å^2/V na polarizovateľnostný objem v Å^3:
+# alfa' = alfa / (4*pi*eps0), výsledný faktor je približne 14,39964
+TO_ANG3 = units._e / (4.0 * np.pi * units._eps0 * 1e-10)
 
-# Referenčné dáta ostávajú uložené len ako metadáta; priame porovnanie s Å^3
-# je zámerne vypnuté, kým nie je overená konverzia z e * Å^2 / V na Å^3.
-EXP_STATIC_REF_ANG3 = {
-    "regime": "static",
-    "source": "NIST CCCBDB — Experimental data for H2 (1997Oln)",
-    "url": "https://cccbdb.nist.gov/exp2x.asp?casno=1333740",
-    "alpha_avg_ang3": 0.787,
-    "alpha_parallel_ang3": None,
-    "alpha_perp_ang3": None,
-}
+# --- Experimentálne údaje ----------------------------------------------------
+CCCBDB = "NIST CCCBDB, https://cccbdb.nist.gov/exp2x.asp?casno=1333740"
+
+EXP_R = 0.7414             # rovnovážna dĺžka väzby H-H v Å (CCCBDB)
+EXP_ALPHA_STATIC = 0.787   # statická <alfa> v Å^3 (Olney a kol., 1997)
+
+# Optické (dynamické) hodnoty pri 632,8 nm: NIE SÚ to statické hodnoty
+EXP_WAVELENGTH_NM = 632.8
+AU_TO_ANG3 = 0.529177210903 ** 3
+EXP_ALPHA_OPT = 5.527 * AU_TO_ANG3  # Bridge a Buckingham (1966)
+# model Victora a Dalgarna (1969) prispôsobený meraniu
+EXP_ANISO_OPT = 2.092 * AU_TO_ANG3
 
 
-def compute_h2_polarizability_mace(
-    device: str = "cpu",
-    dtype: str = "float64",
-    exp_ref: dict = EXP_STATIC_REF_ANG3,
-) -> dict:
-    """Vypočíta 3x3 tenzor polarizovateľnosti H2 cez ASE + MACE-MDP v jednotkách e*Å^2/V."""
-    h2 = molecule("H2")
-    bond_len = float(h2.get_distance(0, 1))
-    diff_bond = bond_len - EXP_GEOMETRY_REF["bond_length_ang"]
-    rel_bond_pct = (diff_bond / EXP_GEOMETRY_REF["bond_length_ang"]) * 100.0
-
+def compute_polarizability(device: str = "cpu", dtype: str = "float64") -> dict:
+    """Vypočíta tenzor polarizovateľnosti H2 a prevedie ho na Å^3."""
+    h2 = molecule("H2")  # geometria z ASE, neoptimalizuje sa
     calc = mace_mdp(device=device, default_dtype=dtype)
-    h2.calc = calc
 
-    raw_alpha = calc.get_property("polarizability", h2)
-    alpha_raw = np.asarray(raw_alpha, dtype=float).reshape(3, 3)
+    raw = calc.get_property("polarizability", h2)
+    tensor = np.asarray(raw, dtype=float).reshape(3, 3)
+    tensor = 0.5 * (tensor + tensor.T)  # symetrizácia (numerický šum)
 
-    # Symetrizácia pre numerickú kontrolu a vlastné čísla (vzostupne)
-    alpha_sym = 0.5 * (alpha_raw + alpha_raw.T)
-    eigvals = np.sort(np.linalg.eigvalsh(alpha_sym))
-
-    alpha_perp = float(0.5 * (eigvals[0] + eigvals[1]))
-    alpha_par = float(eigvals[2])
-    anisotropy = float(alpha_par - alpha_perp)
-    iso_avg = float(np.trace(alpha_sym) / 3.0)
+    tensor_ang3 = tensor * TO_ANG3
+    eig = np.linalg.eigvalsh(tensor_ang3)  # vzostupne
+    # H2 je lineárna molekula: dve rovnaké kolmé a jedna rovnobežná zložka
+    perp = float(eig[:2].mean())
+    par = float(eig[2])
 
     return {
-        "calculator": "MACE-MDP (mace.calculators.mace_mdp)",
+        "model": "MACE-MDP",
         "device": device,
         "dtype": dtype,
-        "tensor_units": "e * Ang^2 / V",
-        "geometry": {
-            "source": "ase.build.molecule('H2')",
-            "bond_length_ang": bond_len,
-            "ref_bond_length_ang": EXP_GEOMETRY_REF["bond_length_ang"],
-            "ref_source": EXP_GEOMETRY_REF["source"],
-            "ref_citation": EXP_GEOMETRY_REF["citation"],
-            "diff_bond_ang": diff_bond,
-            "rel_error_pct": rel_bond_pct,
-            "positions_ang": h2.get_positions().tolist(),
-        },
-        "polarizability_tensor_e_ang2_per_v": alpha_sym.tolist(),
-        "eigenvalues_e_ang2_per_v": eigvals.tolist(),
-        "alpha_parallel_e_ang2_per_v": alpha_par,
-        "alpha_perp_e_ang2_per_v": alpha_perp,
-        "anisotropy_e_ang2_per_v": anisotropy,
-        "isotropic_average_e_ang2_per_v": iso_avg,
-        "experiment_comparison": {
-            "status": "skipped_unit_mismatch",
-            "reason": (
-                "Priame porovnanie s referenciou v Å^3 je vypnuté: výstup MACE-MDP "
-                "je v e*Å^2/V a bez overenej konverznej konštanty by išlo o nesúlad jednotiek."
-            ),
-            "regime": exp_ref.get("regime", "static"),
-            "source": exp_ref["source"],
-            "url": exp_ref.get("url"),
-            "ref_avg_ang3": exp_ref.get("alpha_avg_ang3"),
-            "ref_parallel_ang3": exp_ref.get("alpha_parallel_ang3"),
-            "ref_perp_ang3": exp_ref.get("alpha_perp_ang3"),
-        },
+        "bond_length_ang": float(h2.get_distance(0, 1)),
+        "tensor_e_ang2_per_v": tensor.tolist(),
+        "tensor_ang3": tensor_ang3.tolist(),
+        "alpha_mean_ang3": float(eig.mean()),
+        "alpha_parallel_ang3": par,
+        "alpha_perp_ang3": perp,
+        "anisotropy_ang3": par - perp,
     }
 
 
-def format_mace_report(data: dict, elapsed_seconds: float) -> str:
-    """Vytvorí čitateľnú textovú správu z výsledkov ASE-MACE bez priameho porovnania v Å^3."""
-    mat = np.asarray(data["polarizability_tensor_e_ang2_per_v"], dtype=float)
-    eigs = data["eigenvalues_e_ang2_per_v"]
-    geom = data["geometry"]
-    exp = data["experiment_comparison"]
+def compare(calc: float, ref: float) -> str:
+    return (f"výpočet {calc:.4f} | experiment {ref:.4f} | "
+            f"rozdiel {calc - ref:+.4f} ({100 * (calc - ref) / ref:+.1f} %)")
 
-    lines = [
-        "=== ASE + MACE: Polarizovateľnosť molekuly H2 ===",
-        f"Kalkulátor:            {data['calculator']} ({data['device']}, {data['dtype']})",
-        f"Jednotky tenzora:      {data['tensor_units']}",
-        "\n--- Geometria H2 ---",
-        f"Zdroj:                 {geom['source']}",
-        f"r(H-H):                {geom['bond_length_ang']:.5f} Å (ref: {geom['ref_bond_length_ang']:.5f} Å, diff: {geom['diff_bond_ang']:+.5f} Å, {geom['rel_error_pct']:+.2f} %)",
-        "\n--- Tenzor polarizovateľnosti (e*Å^2/V) ---",
-    ]
-    for row in mat:
-        lines.append(f"  [ {row[0]:10.6f}  {row[1]:10.6f}  {row[2]:10.6f} ]")
 
-    lines.extend([
-        f"Vlastné čísla (e*Å^2/V): {format(', '.join(f'{x:.5f}' for x in eigs))}",
-        f"α∥ (odhad):            {data['alpha_parallel_e_ang2_per_v']:.5f} e*Å^2/V",
-        f"α⊥ (odhad):            {data['alpha_perp_e_ang2_per_v']:.5f} e*Å^2/V",
-        f"Anizotropia Δα:        {data['anisotropy_e_ang2_per_v']:.5f} e*Å^2/V",
-        f"Izotropný priemer <α>: {data['isotropic_average_e_ang2_per_v']:.5f} e*Å^2/V",
-        f"\n--- Porovnanie s experimentom (režim: {exp['regime']}) ---",
-        f"Stav:                  {exp['status']}",
-        f"Zdroj referencie:      {exp['source']}",
+def matrix_text(matrix: list) -> str:
+    return "\n".join(
+        "  [" + "".join(f"{x:11.6f}" for x in row) + " ]" for row in matrix)
+
+
+def format_report(res: dict) -> str:
+    return "\n".join([
+        "=== ASE + MACE: statická dipólová polarizovateľnosť H2 ===",
+        f"Model:                   {res['model']} "
+        f"({res['device']}, {res['dtype']})",
+        "",
+        "--- Geometria (z ASE, bez optimalizácie) ---",
+        f"r(H-H) v Å:              {compare(res['bond_length_ang'], EXP_R)}",
+        "",
+        "--- Tenzor polarizovateľnosti (e*Å^2/V, priamy výstup modelu) ---",
+        matrix_text(res["tensor_e_ang2_per_v"]),
+        "",
+        f"--- Tenzor polarizovateľnosti (Å^3, faktor {TO_ANG3:.5f}) ---",
+        matrix_text(res["tensor_ang3"]),
+        "",
+        "--- Porovnanie so statickým experimentom (Å^3) ---",
+        f"<alfa>:                  "
+        f"{compare(res['alpha_mean_ang3'], EXP_ALPHA_STATIC)}",
+        f"alfa rovnobežná:         {res['alpha_parallel_ang3']:.4f}",
+        f"alfa kolmá:              {res['alpha_perp_ang3']:.4f}",
+        f"anizotropia:             {res['anisotropy_ang3']:.4f}",
+        "",
+        f"--- Orientačne: optický experiment, {EXP_WAVELENGTH_NM} nm (Å^3) ---",
+        "(statický výpočet a dynamické meranie nie sú priamo porovnateľné)",
+        f"<alfa>:                  "
+        f"{compare(res['alpha_mean_ang3'], EXP_ALPHA_OPT)}",
+        f"anizotropia:             "
+        f"{compare(res['anisotropy_ang3'], EXP_ANISO_OPT)}",
+        "",
+        "Upozornenie: MACE-MDP je určený pre organické systémy, H2 je pre neho",
+        "netypická molekula.",
+        "",
+        "--- Zdroje ---",
+        f"r(H-H), statická <alfa>: {CCCBDB}",
+        "  (<alfa>: Olney a kol., Chem. Phys. 223 (1997) 59)",
+        "Optické údaje: Bridge a Buckingham, Proc. R. Soc. A 295 (1966) 334;",
+        "  Victor a Dalgarno, J. Chem. Phys. 50 (1969) 2535",
+        "Model: https://github.com/Nilsgoe/MACE-MDP",
     ])
-    if exp.get("url"):
-        lines.append(f"URL:                   {exp['url']}")
-    if exp.get("ref_avg_ang3") is not None:
-        lines.append(f"Referenčné <α> (Å^3):  {exp['ref_avg_ang3']:.4f} Å^3 (neporovnávané priamo)")
-    lines.append(f"Poznámka:              {exp['reason']}")
-    lines.append(f"\nCelkový spotrebovaný čas: {elapsed_seconds:.3f} s")
-    return "\n".join(lines)
 
 
-if __name__ == "__main__":
-    t0 = time.perf_counter()
-    result = compute_h2_polarizability_mace(device="cpu", dtype="float64")
-    elapsed = time.perf_counter() - t0
-    result["elapsed_seconds"] = round(elapsed, 6)
+def main() -> None:
+    res = compute_polarizability()
+    res["elapsed_seconds"] = time.perf_counter() - start_time
 
-    report = format_mace_report(result, elapsed)
+    report = format_report(res)
+    report += f"\n\nCelkový čas výpočtu:     {res['elapsed_seconds']:.3f} s"
     print(report)
 
     outdir = Path("mace_h2_polar")
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "h2_polarizability.summary.txt").write_text(report + "\n", encoding="utf-8")
-    (outdir / "h2_polarizability.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (outdir / "h2_polarizability.summary.txt").write_text(
+        report + "\n", encoding="utf-8")
+    (outdir / "h2_polarizability.json").write_text(
+        json.dumps(res, indent=2), encoding="utf-8")
 
+
+if __name__ == "__main__":
+    main()
