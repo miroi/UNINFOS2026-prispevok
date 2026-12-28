@@ -1,0 +1,57 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_04/mace-ase/.python polarizabilita_h2_mace.py
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/mace/calculators/foundations_models.py:658: UserWarning: The MACE-MDP model is designed for predicting dipoles and polarizabilities of organic systems only. It is not suitable for energies or forces.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/miroi/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+=== ASE + MACE: statická dipólová polarizovateľnosť H2 ===
+Model:                   MACE-MDP (cpu, float64)
+
+--- Geometria (z ASE, bez optimalizácie) ---
+r(H-H) v Å:              výpočet 0.7372 | experiment 0.7414 | rozdiel -0.0042 (-0.6 %)
+
+--- Tenzor polarizovateľnosti (e*Å^2/V, priamy výstup modelu) ---
+  [   0.062560   0.000000   0.000000 ]
+  [   0.000000   0.062560   0.000000 ]
+  [   0.000000   0.000000   0.087264 ]
+
+--- Tenzor polarizovateľnosti (Å^3, faktor 14.39965) ---
+  [   0.900846   0.000000   0.000000 ]
+  [   0.000000   0.900846   0.000000 ]
+  [   0.000000   0.000000   1.256569 ]
+
+--- Porovnanie so statickým experimentom (Å^3) ---
+<alfa>:                  výpočet 1.0194 | experiment 0.7870 | rozdiel +0.2324 (+29.5 %)
+alfa rovnobežná:         1.2566
+alfa kolmá:              0.9008
+anizotropia:             0.3557
+
+--- Orientačne: optický experiment, 632.8 nm (Å^3) ---
+(statický výpočet a dynamické meranie nie sú priamo porovnateľné)
+<alfa>:                  výpočet 1.0194 | experiment 0.8190 | rozdiel +0.2004 (+24.5 %)
+anizotropia:             výpočet 0.3557 | experiment 0.3100 | rozdiel +0.0457 (+14.7 %)
+
+Upozornenie: MACE-MDP je určený pre organické systémy, H2 je pre neho
+netypická molekula.
+
+--- Zdroje ---
+r(H-H), statická <alfa>: NIST CCCBDB, https://cccbdb.nist.gov/exp2x.asp?casno=1333740
+  (<alfa>: Olney a kol., Chem. Phys. 223 (1997) 59)
+Optické údaje: Bridge a Buckingham, Proc. R. Soc. A 295 (1966) 334;
+  Victor a Dalgarno, J. Chem. Phys. 50 (1969) 2535
+Model: https://github.com/Nilsgoe/MACE-MDP
+
+Celkový čas výpočtu:     17.863 s
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_04/mace-ase/.
