@@ -1,3 +1,8 @@
+import time
+
+# Meranie času začíname pred importom veľkých knižníc (torch, mace)
+start_time = time.perf_counter()
+
 import shutil
 import torch
 from pathlib import Path
@@ -13,11 +18,11 @@ from mace.calculators import mace_off
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model_variant = "medium"
 
-print("=== MACE-OFF23 Potential Initialization ===")
-print(f"Model Variant      : MACE-OFF23 ({model_variant})")
-print(f"Compute Device     : {device} (PyTorch {torch.__version__})")
-print("Reference Level    : wB97M-D3(BJ)/def2-TZVPPD")
-print("Reaction           : C4H6(g, 1,3-butadiene) + C2H4(g) -> C6H10(g, cyclohexene)")
+print("=== Inicializácia potenciálu MACE-OFF23 ===")
+print(f"Variant modelu     : MACE-OFF23 ({model_variant})")
+print(f"Výpočtové zariad.  : {device} (PyTorch {torch.__version__})")
+print("Referenčná úroveň  : wB97M-D3(BJ)/def2-TZVPPD")
+print("Reakcia            : C4H6(g, 1,3-butadién) + C2H4(g) -> C6H10(g, cyklohexén)")
 
 calc = mace_off(model=model_variant, device=device, default_dtype="float64")
 
@@ -29,7 +34,7 @@ def build_species(name):
     elif name == "C6H10":
         if "cyclohexene" in g2.names:
             return molecule("cyclohexene")
-        # Half-chair cyclohexene (C6H10) starting coordinates (in Angstroms)
+        # Štartovacie súradnice cyklohexénu (C6H10) v konformácii polostoličky (v angströmoch)
         symbols = ["C"] * 6 + ["H"] * 10
         positions = [
             [ 0.000,  0.668,  1.258],
@@ -50,19 +55,19 @@ def build_species(name):
             [-0.453,  2.411,  0.088],
         ]
         return Atoms(symbols=symbols, positions=positions)
-    raise ValueError(f"Unknown species: {name}")
+    raise ValueError(f"Neznáma molekula: {name}")
 
 def relax_and_analyze(label, display_name, symmetrynumber, fmax=0.001):
     atoms = build_species(label)
     atoms.center(vacuum=12.0)
     atoms.calc = calc
 
-    # 1. Geometry optimization
+    # 1. Optimalizácia geometrie
     opt = BFGS(atoms, logfile=None)
     opt.run(fmax=fmax)
     e_opt = atoms.get_potential_energy()
 
-    # 2. Harmonic vibrational frequencies & ZPE
+    # 2. Harmonické vibračné frekvencie a energia nulových kmitov (ZPE)
     vib_dir = Path(f"vib_mace_{label}")
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
@@ -75,7 +80,7 @@ def relax_and_analyze(label, display_name, symmetrynumber, fmax=0.001):
     if vib_dir.exists():
         shutil.rmtree(vib_dir)
 
-    # All three species are nonlinear (6 translational/rotational modes)
+    # Všetky tri molekuly sú nelineárne (6 translačných a rotačných módov)
     internal_energies = vib_energies[6:]
     thermo = IdealGasThermo(
         vib_energies=internal_energies,
@@ -88,16 +93,16 @@ def relax_and_analyze(label, display_name, symmetrynumber, fmax=0.001):
     h_298 = thermo.get_enthalpy(temperature=298.15, verbose=False)
 
     print(
-        f"[{label:<5} ({display_name:<14})] steps={opt.nsteps:<3} | "
+        f"[{label:<5} ({display_name:<14})] kroky={opt.nsteps:<3} | "
         f"E_opt={e_opt:12.6f} eV | ZPE={zpe_ev:.4f} eV"
     )
     return atoms, e_opt, zpe_ev, h_298
 
-print("\n=== Tight Geometry Optimization & Harmonic Vibrations (delta = 0.01 A) ===")
+print("\n=== Presná optimalizácia geometrie a harmonické vibrácie (delta = 0.01 A) ===")
 species_list = [
-    ("C4H6",  "1,3-butadiene", 2),
-    ("C2H4",  "ethene",        4),
-    ("C6H10", "cyclohexene",   2),
+    ("C4H6",  "1,3-butadién",  2),
+    ("C2H4",  "etén",          4),
+    ("C6H10", "cyklohexén",    2),
 ]
 
 results = {}
@@ -110,25 +115,29 @@ for label, disp, sym in species_list:
         "h_298": h_298,
     }
 
-# Key double-bond lengths check
+# Kontrola dĺžok kľúčových dvojitých väzieb
 d_cc_diene = results["C4H6"]["atoms"].get_distance(0, 1)
 d_cc_ene   = results["C2H4"]["atoms"].get_distance(0, 1)
 d_cc_cyhex = results["C6H10"]["atoms"].get_distance(0, 1)
 
-print("\n=== Relaxed C=C Double Bond Lengths ===")
-print(f"C=C in 1,3-butadiene : {d_cc_diene:.4f} A  (Expt: 1.341 A)")
-print(f"C=C in ethene        : {d_cc_ene:.4f} A  (Expt: 1.339 A)")
-print(f"C=C in cyclohexene   : {d_cc_cyhex:.4f} A  (Expt: 1.335 A)")
+print("\n=== Dĺžky dvojitých väzieb C=C po optimalizácii ===")
+print(f"C=C v 1,3-butadiéne  : {d_cc_diene:.4f} A  (experiment: 1.341 A)")
+print(f"C=C v eténe          : {d_cc_ene:.4f} A  (experiment: 1.339 A)")
+print(f"C=C v cyklohexéne    : {d_cc_cyhex:.4f} A  (experiment: 1.335 A)")
 
-# Reaction energetics: C4H6(g) + C2H4(g) -> C6H10(g)
+# Energetika reakcie: C4H6(g) + C2H4(g) -> C6H10(g)
 dE_elec = results["C6H10"]["e_opt"] - (results["C4H6"]["e_opt"] + results["C2H4"]["e_opt"])
 dZPE    = results["C6H10"]["zpe_ev"] - (results["C4H6"]["zpe_ev"] + results["C2H4"]["zpe_ev"])
 dE_0K   = dE_elec + dZPE
 dH_298  = results["C6H10"]["h_298"] - (results["C4H6"]["h_298"] + results["C2H4"]["h_298"])
 
-print("\n=== Diels-Alder Reaction Enthalpy Summary (MACE-OFF23): C4H6 + C2H4 -> C6H10 ===")
-print(f"Electronic dE_rxn  : {dE_elec:8.4f} eV  ({dE_elec / (kJ / mol):8.2f} kJ/mol)")
-print(f"Zero-Point dZPE    : {dZPE:+8.4f} eV  ({dZPE / (kJ / mol):+8.2f} kJ/mol)")
-print(f"ZPE-Corr dE_0K     : {dE_0K:8.4f} eV  ({dE_0K / (kJ / mol):8.2f} kJ/mol)")
-print(f"Reaction drH_298K  : {dH_298:8.4f} eV  ({dH_298 / (kJ / mol):8.2f} kJ/mol)  [Expt ref: -166.70 kJ/mol]")
+print("\n=== Súhrn energetiky Dielsovej-Alderovej reakcie (MACE-OFF23): C4H6 + C2H4 -> C6H10 ===")
+print(f"Elektrónová dE_r   : {dE_elec:8.4f} eV  ({dE_elec / (kJ / mol):8.2f} kJ/mol)")
+print(f"Nulové kmity dZPE  : {dZPE:+8.4f} eV  ({dZPE / (kJ / mol):+8.2f} kJ/mol)")
+print(f"dE_0K so ZPE       : {dE_0K:8.4f} eV  ({dE_0K / (kJ / mol):8.2f} kJ/mol)")
+print(f"Reakčná drH_298K   : {dH_298:8.4f} eV  ({dH_298 / (kJ / mol):8.2f} kJ/mol)  [experiment: -166.70 kJ/mol]")
 
+# Celkový čas behu skriptu (vrátane importov a načítania modelu)
+elapsed = time.perf_counter() - start_time
+minutes, seconds = divmod(elapsed, 60)
+print(f"\nCelkový čas výpočtu: {elapsed:.1f} s ({int(minutes)} min {seconds:.1f} s)")

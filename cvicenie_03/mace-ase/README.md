@@ -59,3 +59,6 @@ Because all three hydrocarbons (**C₄H₆**, **C₂H₄**, and **C₆H₁₀**)
 `1,3-butadiene (1.3278 Å) > cyclohexene (1.3268 Å) > ethene (1.3222 Å)`
 
 This trend is consistent with increasing localization of the π bond.
+
+
+Zadanie: uprav skript s pomocou nastrojou AI tak, aby ulozil skonvergovane struktury do suborov, ako aj traj subory geometrickej optimalizacie.
