@@ -1,0 +1,44 @@
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_04/mopac-ase/.python polarizabilita_h2_mopac.py
+
+
+          MOPAC Job: "h2_static_PM7.mop" ended normally on Dec 29, 2026, at 00:14.
+
+=== MOPAC: statická dipólová polarizovateľnosť H2 ===
+Metóda:                  PM7
+Výstup MOPAC:            mopac_h2_polar/h2_static_PM7.out
+Zlučovacie teplo:        -31.6650 kcal/mol
+
+--- Geometria (z ASE, bez optimalizácie) ---
+r(H-H) v Å:              výpočet 0.7372 | experiment 0.7414 | rozdiel -0.0042 (-0.6 %)
+
+--- Tenzor polarizovateľnosti z rozvoja zlučovacieho tepla (a.u.) ---
+  [   7.191404   0.000000  -0.000000 ]
+  [   0.000000   5.470517   0.000000 ]
+  [  -0.000000   0.000000   5.470517 ]
+
+--- Porovnanie so statickým experimentom (Å^3) ---
+<alfa>:                  výpočet 0.8957 | experiment 0.7870 | rozdiel +0.1087 (+13.8 %)
+alfa rovnobežná:         1.0657
+alfa kolmá:              0.8106
+anizotropia:             0.2550
+
+--- Orientačne: optický experiment, 632.8 nm (Å^3) ---
+(statický výpočet a dynamické meranie nie sú priamo porovnateľné)
+<alfa>:                  výpočet 0.8957 | experiment 0.8190 | rozdiel +0.0766 (+9.4 %)
+anizotropia:             výpočet 0.2550 | experiment 0.3100 | rozdiel -0.0550 (-17.7 %)
+
+--- Empirická korekcia MOPAC (Å^3) ---
+konštantný príspevok:    0.8106 (90.5 % z <alfa>)
+surová alfa rovnobežná:  0.5729
+surová alfa kolmá:       0.0000
+H má len orbitál s, preto je surová kolmá zložka nulová a celá
+uvedená kolmá zložka pochádza z empirickej korekcie.
+
+--- Zdroje ---
+r(H-H), statická <alfa>: NIST CCCBDB, https://cccbdb.nist.gov/exp2x.asp?casno=1333740
+  (<alfa>: Olney a kol., Chem. Phys. 223 (1997) 59)
+Optické údaje: Bridge a Buckingham, Proc. R. Soc. A 295 (1966) 334;
+  Victor a Dalgarno, J. Chem. Phys. 50 (1969) 2535
+
+Celkový čas výpočtu:     3.461 s
+(myenv) miroi@MiroPhenomII-X6:~/work/git-projects/UNINFOS2026-prispevok/cvicenie_04/mopac-ase/.
