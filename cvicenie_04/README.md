@@ -12,10 +12,10 @@ Cvičenie porovnáva výpočet statickej elektrickej dipólovej polarizovateľno
 
 V slabom elektrickom poli indukuje molekula dipólový moment. Polarizovateľnosť opisuje odozvu dipólového momentu na elektrické pole a vo všeobecnosti je tenzorovou veličinou. Pre lineárnu molekulu H₂ sa rozlišuje zložka rovnobežná s väzbou (α∥) a kolmá zložka (α⊥). Izotropný priemer a anizotropia sú:
 
-$
+$$
 \langle\alpha\rangle = \frac{\alpha_\parallel+2\alpha_\perp}{3},
 \qquad \Delta\alpha=\alpha_\parallel-\alpha_\perp.
-$
+$$
 
 Pri porovnávaní treba rozlišovať statickú polarizovateľnosť (nulová frekvencia) od dynamickej/optickej polarizovateľnosti pri nenulovej frekvencii.
 
