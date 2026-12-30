@@ -26,13 +26,12 @@ Dielsova–Alderova reakcia je pericyklická cykloadícia, pri ktorej konjugovan
 Reakčnú entalpiu možno vyjadriť pomocou štandardných zlučovacích entalpií:
 
 $$
-\Delta_r H^\circ_{298}
-=
-\Delta_f H^\circ_{298}(\mathrm{C_6H_{10}})
--
-\Delta_f H^\circ_{298}(\mathrm{C_4H_6})
--
-\Delta_f H^\circ_{298}(\mathrm{C_2H_4})
+\begin{aligned}
+\Delta_{r} H^{\circ}(298{,}15\,\mathrm{K})
+&= \Delta_{f} H^{\circ}(\mathrm{C}_{6}\mathrm{H}_{10})\\
+&\quad- \Delta_{f} H^{\circ}(\mathrm{C}_{4}\mathrm{H}_{6})\\
+&\quad- \Delta_{f} H^{\circ}(\mathrm{C}_{2}\mathrm{H}_{4})
+\end{aligned}
 $$
 
 Použitá experimentálna referencia pre plynnú fázu pri 298,15 K je **−166,70 kJ/mol**. Záporné znamienko znamená, že reakcia je exotermická – entalpia produktu je nižšia než súčet entalpií reaktantov.
