@@ -117,14 +117,6 @@ Podrobnosti o inštalácii, spustení, optimalizácii geometrií a ukladaní tra
 ## Rozširujúce zadania
 
 1. **Porovnanie ďalších semiempirických metód:** upravte skript MOPAC tak, aby vykonal výpočty aj metódami AM1, PM3, RM1 a PM6. Pre každú metódu samostatne optimalizujte geometrie a porovnajte zlučovacie entalpie i reakčnú entalpiu s experimentom.
-2. **Alternatívny výpočet:** vypočítajte reakčnú entalpiu pomocou PySCF alebo iného kvantovochemického programu. Uveďte použitú metódu, bázu a spôsob zahrnutia ZPE a tepelných korekcií.
-3. **Nový dienofil:** vypočítajte Dielsovu–Alderovu reakciu 1,3-butadiénu s akrylonitrilom:
-
-$$
-\mathrm{C_4H_6\,(1{,}3\text{-butadién}) + C_3H_3N\,(akrylonitril) \longrightarrow C_7H_9N\,(4\text{-kyanocyklohexén})}
-$$
-
-Pre túto reakciu je v zadaní uvedená experimentálna referenčná reakčná entalpia **−170,1 kJ/mol** pri 298,15 K. Vypočítajte ju pomocou MACE-OFF23 a MOPAC a porovnajte s referenciou. Pri interpretácii diskutujte, ako substituent –CN môže ovplyvniť elektronickú štruktúru dienofilu a energetiku reakcie.
 
 ## Poznámky k interpretácii
 
