@@ -28,3 +28,19 @@ Po úspešnom výpočte vznikne adresár `mace_h2_polar/` s textovým súhrnom `
 ## Upozornenie k interpretácii
 
 MACE-MDP je model určený predovšetkým pre organické systémy; H₂ je preto netypický systém pre tento model. Výsledok treba interpretovať s ohľadom na rozsah a tréningovú doménu modelu. Referenčné experimentálne údaje a ich zdroje sú uvedené priamo v skripte.
+
+## Porovnanie s experimentálnou polarizovateľnosťou
+
+Zo záznamu výpočtu `polarizabilita_h2_mace.py_logfileSAVED` vyplýva, že MACE-MDP predpovedá pre molekulu H₂ izotropnú (strednú) **statickú polarizovateľnosť 1,0194 Å³**. Referenčná experimentálna statická hodnota podľa NIST CCCBDB (Olney a kol., *Chemical Physics* **223** (1997), 59) je **0,7870 Å³**.
+
+| Veličina | MACE-MDP | Experiment | Rozdiel |
+|---|---:|---:|---:|
+| Stredná statická polarizovateľnosť ⟨α⟩ (Å³) | 1,0194 | 0,7870 | +0,2324 (+29,5 %) |
+
+Model teda experimentálnu statickú polarizovateľnosť nadhodnocuje približne o 29,5 %. Vypočítané zložky tenzora sú α∥ = 1,2566 Å³ a α⊥ = 0,9008 Å³; z nich vychádza anizotropia Δα = 0,3557 Å³.
+
+Pre orientáciu je v logu uvedená aj optická experimentálna hodnota pri vlnovej dĺžke 632,8 nm: ⟨α⟩ = 0,8190 Å³. Voči nej je statický výsledok modelu vyšší o 0,2004 Å³ (24,5 %). Toto porovnanie však nie je priamym testom presnosti, pretože optická hodnota je dynamická (závislá od frekvencie), zatiaľ čo MACE-MDP tu poskytuje statickú polarizovateľnosť.
+
+**Záver:** MACE-MDP zachytáva polarizovateľnosť H₂ v správnom ráde veľkosti, ale v tomto výpočte ju systematicky nadhodnocuje. Výsledok treba interpretovať opatrne: H₂ je mimo typickej domény modelu MACE-MDP, ktorý je určený predovšetkým na organické systémy.
+
+Zdroj statickej experimentálnej hodnoty: [NIST CCCBDB – H₂](https://cccbdb.nist.gov/exp2x.asp?casno=1333740); Olney a kol., *Chemical Physics* **223** (1997), 59. Optické údaje: Bridge a Buckingham, *Proceedings of the Royal Society A* **295** (1966), 334; Victor a Dalgarno, *Journal of Chemical Physics* **50** (1969), 2535.
