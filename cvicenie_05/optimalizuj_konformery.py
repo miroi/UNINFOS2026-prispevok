@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Optimalizácia konformérov 1,3-butadiénu pomocou ASE a MOPAC/PM7."""
 
+import argparse
 from pathlib import Path
 import csv
 import sys
@@ -9,10 +10,42 @@ from ase.io import read, write
 from ase.optimize import BFGS
 from ase.calculators.mopac import MOPAC
 
-INPUT = Path("butadien_conformers.sdf")
-OUTDIR = Path("vysledky_pm7")
-FMAX = 0.05  # eV/Å
-MAX_STEPS = 250
+
+def parse_args():
+    """Spracuje argumenty príkazového riadka."""
+    parser = argparse.ArgumentParser(
+        description="Optimalizácia konformérov 1,3-butadiénu pomocou ASE a MOPAC/PM7."
+    )
+    parser.add_argument(
+        "-i", "--input",
+        type=Path,
+        default=Path("butadien_conformers.sdf"),
+        help="Vstupný SDF súbor (predvolene: butadien_conformers.sdf).",
+    )
+    parser.add_argument(
+        "-o", "--output",
+        type=Path,
+        default=Path("vysledky_pm7"),
+        help="Adresár pre výsledky (predvolene: vysledky_pm7).",
+    )
+    parser.add_argument(
+        "--fmax",
+        type=float,
+        default=0.05,
+        help="Kritérium konvergencie BFGS v eV/Å (predvolene: 0.05).",
+    )
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=250,
+        help="Maximálny počet krokov BFGS (predvolene: 250).",
+    )
+    args = parser.parse_args()
+    if args.fmax <= 0:
+        parser.error("--fmax musí byť kladné číslo.")
+    if args.max_steps <= 0:
+        parser.error("--max-steps musí byť kladné celé číslo.")
+    return args
 
 
 def torsion_deg(atoms):
@@ -28,20 +61,32 @@ def torsion_deg(atoms):
 
 
 def main():
-    if not INPUT.exists():
-        sys.exit(f"Chýba vstupný súbor {INPUT}. Najprv spustite príkaz Open Babel z README.")
+    args = parse_args()
+    input_file = args.input
+    outdir = args.output
+    fmax = args.fmax
+    max_steps = args.max_steps
 
-    OUTDIR.mkdir(exist_ok=True)
-    conformers = read(str(INPUT), index=":")
+    if not input_file.is_file():
+        sys.exit(f"Chýba vstupný súbor {input_file}.")
+
+    outdir.mkdir(parents=True, exist_ok=True)
+    conformers = read(str(input_file), index=":")
     if not isinstance(conformers, list):
         conformers = [conformers]
+    if not conformers:
+        sys.exit(f"Vstupný súbor {input_file} neobsahuje žiadne konforméry.")
+
+    print(f"Vstupný súbor: {input_file}")
+    print(f"Počet načítaných konformérov: {len(conformers)}")
+    print(f"Výstupný adresár: {outdir}")
 
     rows = []
     optimized = []
 
     for index, atoms in enumerate(conformers, start=1):
-        workdir = OUTDIR / f"konformer_{index:02d}"
-        workdir.mkdir(exist_ok=True)
+        workdir = outdir / f"konformer_{index:02d}"
+        workdir.mkdir(parents=True, exist_ok=True)
         label = str(workdir / "butadien_pm7")
 
         try:
@@ -51,7 +96,7 @@ def main():
                 trajectory=str(workdir / f"konformer_{index:02d}.traj"),
                 logfile=str(workdir / "bfgs.log"),
             )
-            converged = optimizer.run(fmax=FMAX, steps=MAX_STEPS)
+            converged = optimizer.run(fmax=fmax, steps=max_steps)
             energy = float(atoms.get_potential_energy())
             angle = torsion_deg(atoms)
 
@@ -76,16 +121,16 @@ def main():
         sys.exit("Nepodarilo sa úspešne optimalizovať žiadny konformer. Skontrolujte MOPAC a jeho výstupy.")
 
     rows.sort(key=lambda row: float(row["energia_eV"]))
-    with (OUTDIR / "energie.csv").open("w", newline="", encoding="utf-8") as handle:
+    with (outdir / "energie.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
     if optimized:
-        write(str(OUTDIR / "optimalizovane_konformery.extxyz"), optimized, format="extxyz")
+        write(str(outdir / "optimalizovane_konformery.extxyz"), optimized, format="extxyz")
 
     print(f"\nÚspešne spracované konforméry: {len(rows)} / {len(conformers)}")
-    print(f"Výsledky: {OUTDIR.resolve()}")
+    print(f"Výsledky: {outdir.resolve()}")
     print("Poznámka: energie v CSV sú energie PM7 v eV; porovnávajte ich v rámci rovnakej metódy.")
 
 
