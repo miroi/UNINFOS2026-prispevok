@@ -1,3 +1,193 @@
+# Príprava Conda prostredia a inštalácia softvéru
+
+Táto časť opisuje prípravu samostatného výpočtového prostredia pre cvičenia z počítačového molekulového modelovania. Najskôr sa nainštaluje správca prostredí **Conda** (odporúčame distribúciu Miniconda) a vytvorí sa nové prostredie. Až následne sa doň nainštalujú potrebné programové balíky.
+
+Nasledujúci postup je určený predovšetkým pre Linux (64-bit). Pri Windows alebo macOS vyberte na stránkach jednotlivých projektov inštalačný balík zodpovedajúci vášmu operačnému systému.
+
+## 1. Inštalácia Minicondy
+
+Miniconda je odľahčená distribúcia obsahujúca správcu balíkov a prostredí Conda a základné nástroje Pythonu. Umožňuje vytvárať oddelené prostredia, v ktorých môžu byť nainštalované rôzne verzie Pythonu a softvérových knižníc bez vzájomného ovplyvňovania.
+
+1. Otvorte stránku [Miniconda – inštalácia](https://www.anaconda.com/docs/getting-started/miniconda/install) a stiahnite inštalátor pre svoj operačný systém a architektúru. Pre bežný 64-bitový Linux vyberte inštalátor Linux x86_64.
+2. V termináli prejdite do adresára, do ktorého sa inštalátor stiahol, a spustite ho (názov súboru sa môže podľa verzie líšiť):
+
+```bash
+bash Miniconda3-latest-Linux-x86_64.sh
+```
+
+3. Prečítajte si licenčné podmienky a postupujte podľa pokynov inštalátora. Ak nemáte osobitný dôvod na zmenu, môžete ponechať predvolený inštalačný adresár v domovskom priečinku.
+4. Ak sa inštalátor opýta, či má inicializovať Conda pre používaný shell, povoľte inicializáciu. Potom zatvorte a znovu otvorte terminál. Ak sa príkaz `conda` stále nenachádza, inicializáciu možno vykonať príkazom:
+
+```bash
+conda init
+```
+
+Po opätovnom otvorení terminálu overte inštaláciu:
+
+```bash
+conda --version
+conda info
+```
+
+Aktualizujte základnú inštaláciu Conda:
+
+```bash
+conda update -n base conda
+```
+
+## 2. Vytvorenie výpočtového prostredia
+
+Pre cvičenia vytvorte samostatné prostredie s názvom `uninfos2026`. Použijeme Python 3.11, ktorý spĺňa požiadavky aktuálnej podporovanej verzie MACE. Balíky ASE, Open Babel, MOPAC a NWChem nainštalujeme z kanála `conda-forge`.
+
+```bash
+conda create -n uninfos2026 -c conda-forge python=3.11 pip ase openbabel mopac nwchem
+```
+
+Po dokončení inštalácie prostredie aktivujte:
+
+```bash
+conda activate uninfos2026
+```
+
+Overte, že používate správne prostredie a verziu Pythonu:
+
+```bash
+conda info --envs
+python --version
+which python
+```
+
+Pri ďalšej práci vždy najskôr aktivujte toto prostredie príkazom `conda activate uninfos2026`. Po skončení práce ho môžete deaktivovať:
+
+```bash
+conda deactivate
+```
+
+## 3. Inštalácia softvérových balíkov
+
+### ASE – Atomic Simulation Environment
+
+ASE je Python knižnica na vytváranie, manipuláciu a optimalizáciu atómových štruktúr a na prípravu a spracovanie výpočtov. V tomto návode sa používa ako spoločné rozhranie pre výpočtové programy.
+
+Balík ASE sa nainštaloval už pri vytvorení prostredia. Ak ho potrebujete doinštalovať samostatne:
+
+```bash
+conda install -n uninfos2026 -c conda-forge ase
+```
+
+Overenie:
+
+```bash
+python -c "import ase; print('ASE:', ase.__version__)"
+ase info
+```
+
+Dokumentácia: [ASE](https://wiki.fysik.dtu.dk/ase/).
+
+### Open Babel
+
+Open Babel je nástroj na konverziu a spracovanie chemických štruktúr a molekulových súborov. Poskytuje príkazový riadok `obabel` a Python rozhranie.
+
+Inštalácia (ak balík nebol nainštalovaný pri vytvorení prostredia):
+
+```bash
+conda install -n uninfos2026 -c conda-forge openbabel
+```
+
+Overenie:
+
+```bash
+obabel -V
+python -c "from openbabel import openbabel; print('Open Babel Python rozhranie je dostupné')"
+```
+
+Dokumentácia: [Open Babel](https://openbabel.org/docs/).
+
+### MACE
+
+MACE je balík na výpočty energií, síl a ďalších vlastností atómových systémov pomocou strojovo učených medziatómových potenciálov. Inštaluje sa z Python Package Index (PyPI) pomocou nástroja `pip`. Inštaláciu vykonávajte až po aktivovaní prostredia `uninfos2026`.
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install mace-torch
+```
+
+MACE využíva PyTorch. Inštalačný príkaz nainštaluje potrebné závislosti; pri výpočtoch na GPU si však treba zvoliť zostavu PyTorch zodpovedajúcu použitej verzii CUDA a hardvéru podľa [oficiálnych pokynov PyTorch](https://pytorch.org/get-started/locally/).
+
+Overenie:
+
+```bash
+python -c "import mace; print('MACE modul je dostupný')"
+mace_run_train --help
+```
+
+Dokumentácia: [MACE](https://mace-docs.readthedocs.io/en/latest/guide/installation.html).
+
+### MOPAC
+
+MOPAC je program na semiempirické kvantovochemické výpočty. Aktuálna open-source verzia je dostupná aj v kanáli `conda-forge`; do prostredia `uninfos2026` sa nainštaluje balíkom `mopac`.
+
+```bash
+conda install -n uninfos2026 -c conda-forge mopac
+```
+
+Overte, či je spustiteľný program dostupný:
+
+```bash
+which mopac
+mopac
+```
+
+Spustenie bez vstupného súboru môže vypísať informácie o programe alebo upozornenie na chýbajúci vstup; na riadny test výpočtu použite vstupný súbor z príslušného cvičenia.
+
+Dokumentácia a zdrojové súbory: [MOPAC](https://github.com/openmopac/mopac).
+
+### NWChem
+
+NWChem je program na kvantovochemické výpočty vrátane metód Hartreeho–Focka, DFT a post-Hartreeho–Fockových metód. Je dostupný ako balík `nwchem` v kanáli `conda-forge`.
+
+```bash
+conda install -n uninfos2026 -c conda-forge nwchem
+```
+
+Overte dostupnosť spustiteľného programu:
+
+```bash
+which nwchem
+```
+
+NWChem sa štandardne spúšťa nad vstupným súborom, napríklad:
+
+```bash
+nwchem vstup.nw
+```
+
+Dokumentácia: [NWChem](https://nwchemgit.github.io/).
+
+## 4. Aktualizácia a kontrola prostredia
+
+Po inštalácii všetkých balíkov môžete zobraziť zoznam nainštalovaného softvéru:
+
+```bash
+conda list
+```
+
+Ak chcete aktualizovať balíky spravované Condou, použite:
+
+```bash
+conda update --all
+```
+
+Aktualizácie vykonávajte uvážene. Pri výučbe a reprodukovateľných výpočtoch je vhodné zachovať funkčnú konfiguráciu prostredia a pred väčšou aktualizáciou si ju zaznamenať alebo exportovať:
+
+```bash
+conda env export --from-history > uninfos2026_environment.yml
+```
+
+Po inštalácii spustite diagnostický skript uvedený nižšie. Ten preverí, či sú Python moduly a spustiteľné programy dostupné v práve aktivovanom prostredí.
+
+---
+
 # Diagnostika Conda prostredia
 
 Skript `kontrola_conda_prostredia.py` slúži na kontrolu a dokumentáciu počítača a Conda prostredia určeného na výučbu počítačového molekulového modelovania.
