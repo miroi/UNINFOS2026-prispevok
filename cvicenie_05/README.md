@@ -347,11 +347,9 @@ Rozdelenie podľa torzného uhla C1–C2–C3–C4 po optimalizácii:
 
 Najnižšiu energiu dosiahol konformér č. 13 (1,1781450287 eV; 180,756°). Najvyššiu energiu mal konformér č. 2 (1,1933740684 eV; 222,585°). Rozdiel energií je:
 
-\[
-\Delta E = 1{,}1933740684 - 1{,}1781450287
-= 0{,}0152290397\;\mathrm{eV}
-\approx 1{,}469\;\mathrm{kJ/mol}.
-\]
+$$
+\Delta E = 1{,}1933740684 - 1{,}1781450287 = 0{,}0152290397\,\mathrm{eV} \approx 1{,}469\,\mathrm{kJ\,mol^{-1}}.
+$$
 
 Vybrané výsledky zoradené podľa energie:
 
