@@ -152,38 +152,40 @@ Optimalizovaný súbor **vysledky_pm7_systematic/optimalizovane_konformery.extxy
 
 ### 5.3 Rozdelenie optimalizovaných štruktúr a analýza torzných uhlov
 
-Súbor Extended XYZ (.extxyz) rozdeľte na jednotlivé XYZ súbory pomocou ASE. Open Babel v použitej inštalácii nerozpoznal príponu .extxyz, preto je v tomto kroku vhodné použiť priamo ASE:
+Na rozdelenie optimalizovaných štruktúr a výpočet torzných uhlov je pripravený samostatný skript [analyzuj_optimalizovane.py](analyzuj_optimalizovane.py). Skript používa ASE, takže nie je potrebná konverzia pomocou Open Babel ani ručné vytváranie XYZ súborov.
+
+Spustenie s predvolenými parametrami:
 
 ~~~bash
-python - <<'PY'
-from pathlib import Path
-from ase.io import read, write
-
-input_file = "vysledky_pm7_systematic/optimalizovane_konformery.extxyz"
-output_dir = Path("vysledky_pm7_systematic/xyz")
-output_dir.mkdir(parents=True, exist_ok=True)
-
-structures = read(input_file, index=":")
-print(f"Načítaných štruktúr: {len(structures)}")
-
-for i, atoms in enumerate(structures, start=1):
-    output_file = output_dir / f"konformer_{i:02d}.xyz"
-    write(output_file, atoms, format="xyz")
-    print(f"Uložené: {output_file}")
-PY
+python analyzuj_optimalizovane.py
 ~~~
 
-Analýzu torzných uhlov vykoná skript [analyzuj_konformery.py](analyzuj_konformery.py):
+Predvolený vstup je **vysledky_pm7_systematic/optimalizovane_konformery.extxyz**. Skript vykoná tieto kroky:
+
+1. načíta všetky geometrie z viac-rámcového EXTXYZ súboru;
+2. vypočíta torzný uhol C1–C2–C3–C4 pre každú geometriu;
+3. klasifikuje geometriu ako s-cis, s-trans alebo medzipolohu;
+4. uloží každú štruktúru do samostatného XYZ súboru;
+5. zapíše súhrn do CSV a vypíše počty jednotlivých konformácií.
+
+Výstupy sa predvolene uložia do **vysledky_pm7_systematic/xyz/** a **vysledky_pm7_systematic/torzne_uhly.csv**. Výsledky zobrazíte napríklad takto:
 
 ~~~bash
-python analyzuj_konformery.py \
-    --pattern 'vysledky_pm7_systematic/xyz/*.xyz' \
-    --output vysledky_pm7_systematic/torzne_uhly.csv
-
 column -s, -t < vysledky_pm7_systematic/torzne_uhly.csv
 ~~~
 
-Torzny uhol je definovaný v poradí atómov **C1–C2–C3–C4**. Skript používa toleranciu ±30° od 0° (s-cis) a 180° (s-trans); ostatné hodnoty označí ako medzipolohu. Uhol blízky 360° je ekvivalentný uhlu 0°.
+Skript umožňuje zmeniť vstupný súbor, výstupný adresár, názov CSV a toleranciu klasifikácie:
+
+~~~bash
+python analyzuj_optimalizovane.py --help
+python analyzuj_optimalizovane.py \
+    --input vysledky_pm7_systematic/optimalizovane_konformery.extxyz \
+    --output-dir vysledky_pm7_systematic/xyz \
+    --output vysledky_pm7_systematic/torzne_uhly.csv \
+    --tolerance 30
+~~~
+
+Torzny uhol je definovaný v poradí atómov **C1–C2–C3–C4**. Skript predpokladá, že štyri atómy uhlíka sú v poradí podľa SMILES **C=CC=C**. Používa toleranciu ±30° od 0° (s-cis) a 180° (s-trans); ostatné hodnoty označí ako medzipolohu. Uhol blízky 360° je ekvivalentný uhlu 0°.
 
 ### 5.4 Výsledky PM7 optimalizácie
 
