@@ -39,7 +39,7 @@ Ak sa príkaz which mopac nezhoduje s názvom spustiteľného súboru v konkrét
 
 Na generovanie konformérov je pripravený samostatný skript [generuj_konformery.py](generuj_konformery.py). Skript používa príkazový nástroj Open Babel; nepotrebuje ASE ani ďalšie Python knižnice mimo štandardnej knižnice Pythonu.
 
-Predvolené nastavenie je 1,3-butadién (SMILES **C=CC=C**), 30 konformérov, genetické vyhľadávanie a silové pole MMFF94.
+Predvolené nastavenie je 1,3-butadién (SMILES **C=CC=C**), 30 konformérov, vážené rotorové vyhľadávanie a silové pole MMFF94.
 
 Spustenie s predvolenými parametrami:
 
@@ -61,7 +61,7 @@ python generuj_konformery.py --nconf 100 --output butadien_100.sdf
 
 ### Porovnanie algoritmov
 
-Predvolené genetické vyhľadávanie používa skórovanie podľa energie a zápis nájdených konformérov:
+Genetické vyhľadávanie možno zvoliť explicitne; používa skórovanie podľa energie a zápis nájdených konformérov:
 
 ~~~bash
 python generuj_konformery.py --method genetic --nconf 30 --output butadien_genetic.sdf
@@ -93,7 +93,7 @@ Skript kontroluje dostupnosť programu `obabel`, návratový kód výpočtu a po
 
 ## 3. Optimalizácia konformérov pomocou ASE a MOPAC/PM7
 
-Skript [optimalizuj_konformery.py](optimalizuj_konformery.py) načíta všetky záznamy zo súboru SDF, každý konformér optimalizuje samostatne pomocou ASE optimalizátora BFGS a kalkulátora MOPAC s metódou PM7.
+Skript [optimalizuj_konformery.py](optimalizuj_konformery.py) optimalizuje každý vstupný konformér samostatne pomocou ASE optimalizátora BFGS a kalkulátora MOPAC s metódou PM7.
 
 Spustenie:
 
@@ -120,7 +120,125 @@ Ak niektorý výpočet zlyhá, skript vypíše upozornenie a pokračuje ďalší
 
 Torzné uhly sú periodické veličiny. Pri porovnávaní hodnôt blízkych −180° a +180° ich považujte za ekvivalentné.
 
-## 5. Úlohy
+
+## 5. Praktické vyhodnotenie – systematické konformačné vyhľadávanie
+
+Nasledujúce výsledky pochádzajú z konkrétneho behu cvičenia s 1,3-butadiénom (SMILES **C=CC=C**), Open Babel/MMFF94 a následnou optimalizáciou ASE/MOPAC/PM7. Pri inom počte konformérov, verziách programov alebo nastavení sa výsledky môžu líšiť.
+
+### 5.1 Generovanie a analýza počiatočných konformérov
+
+Pri váženom vyhľadávaní (weighted) bolo získaných 31 SDF záznamov (počiatočná geometria a 30 požadovaných konformérov). Po konverzii do samostatných XYZ súborov a analýze torzného uhla bolo zistené: 0 s-cis, 29 s-trans a 2 medzipolohy. Vážené vyhľadávanie uprednostnilo nízkoenergetické geometrie, preto v tomto konkrétnom behu nezachytilo s-cis štruktúru. To neznamená, že s-cis konformácia neexistuje.
+
+Pri systematickom vyhľadávaní bolo vytvorených 10 štruktúr. Ich počiatočné rozdelenie bolo 1 s-cis, 3 s-trans a 6 medzipolohy. Počty výstupných štruktúr nezaručujú rovnaký počet unikátnych konformérov; rôzne záznamy môžu mať veľmi podobnú alebo duplicitnú geometriu.
+
+### 5.2 Konverzia viac-záznamového SDF na XYZ
+
+V testovanom prostredí ASE načítal z viac-záznamového SDF iba prvú štruktúru, hoci súbor obsahoval viac záznamov. Na obídenie tohto problému sa SDF prevedie na viac-rámcový XYZ súbor. Nepoužívajte pri tejto konverzii prepínač -m, pretože ten vytvorí samostatné súbory.
+
+~~~bash
+obabel butadien_systematic.sdf -O butadien_systematic_all.xyz
+python -c "from ase.io import read; x=read('butadien_systematic_all.xyz', index=':'); print('Počet:', len(x))"
+~~~
+
+Očakávaný počet v tomto príklade je 10. Následne sa spustí optimalizácia:
+
+~~~bash
+python optimalizuj_konformery.py \
+    --input butadien_systematic_all.xyz \
+    --output vysledky_pm7_systematic
+~~~
+
+Optimalizovaný súbor **vysledky_pm7_systematic/optimalizovane_konformery.extxyz** obsahuje všetkých desať optimalizovaných štruktúr.
+
+### 5.3 Rozdelenie optimalizovaných štruktúr a analýza torzných uhlov
+
+Súbor Extended XYZ (.extxyz) rozdeľte na jednotlivé XYZ súbory pomocou ASE. Open Babel v použitej inštalácii nerozpoznal príponu .extxyz, preto je v tomto kroku vhodné použiť priamo ASE:
+
+~~~bash
+python - <<'PY'
+from pathlib import Path
+from ase.io import read, write
+
+input_file = "vysledky_pm7_systematic/optimalizovane_konformery.extxyz"
+output_dir = Path("vysledky_pm7_systematic/xyz")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+structures = read(input_file, index=":")
+print(f"Načítaných štruktúr: {len(structures)}")
+
+for i, atoms in enumerate(structures, start=1):
+    output_file = output_dir / f"konformer_{i:02d}.xyz"
+    write(output_file, atoms, format="xyz")
+    print(f"Uložené: {output_file}")
+PY
+~~~
+
+Analýzu torzných uhlov vykoná skript [analyzuj_konformery.py](analyzuj_konformery.py):
+
+~~~bash
+python analyzuj_konformery.py \
+    --pattern 'vysledky_pm7_systematic/xyz/*.xyz' \
+    --output vysledky_pm7_systematic/torzne_uhly.csv
+
+column -s, -t < vysledky_pm7_systematic/torzne_uhly.csv
+~~~
+
+Torzny uhol je definovaný v poradí atómov **C1–C2–C3–C4**. Skript používa toleranciu ±30° od 0° (s-cis) a 180° (s-trans); ostatné hodnoty označí ako medzipolohu. Uhol blízky 360° je ekvivalentný uhlu 0°.
+
+### 5.4 Výsledky PM7 optimalizácie
+
+Všetkých desať optimalizácií v tomto behu dosiahlo konvergenciu BFGS. Počet optimalizačných krokov bol 7 až 15. Energie sú zoradené od najnižšej po najvyššiu. Relatívna energia sa počíta voči najnižšej energii v súbore:
+
+ΔE = E − E(min)
+
+Na prevod z eV na kJ/mol sa použije faktor 96,485 kJ mol⁻¹ eV⁻¹.
+
+| Konformér | Torzný uhol (°) | Klasifikácia | Energia (eV) | Relatívna energia (kJ/mol) | BFGS kroky |
+|---:|---:|---|---:|---:|---:|
+| 2 | 180,253 | s-trans | 1,178150 | 0,000 | 8 |
+| 5 | 166,327 | s-trans | 1,180612 | 0,237 | 10 |
+| 6 | 194,097 | s-trans | 1,180701 | 0,246 | 10 |
+| 10 | 231,813 | medzipoloha | 1,198187 | 1,933 | 14 |
+| 9 | 127,778 | medzipoloha | 1,198398 | 1,954 | 14 |
+| 7 | 55,767 | medzipoloha | 1,205369 | 2,626 | 11 |
+| 8 | 305,184 | medzipoloha | 1,205999 | 2,687 | 7 |
+| 3 | 32,791 | medzipoloha | 1,207495 | 2,831 | 12 |
+| 4 | 326,802 | medzipoloha | 1,207984 | 2,879 | 11 |
+| 1 | 359,983 | s-cis | 1,219851 | 4,024 | 15 |
+
+Rozdelenie optimalizovaných štruktúr:
+
+| Klasifikácia | Počet | Podiel |
+|---|---:|---:|
+| s-cis | 1 | 10 % |
+| s-trans | 3 | 30 % |
+| medzipoloha | 6 | 60 % |
+
+Najnižšiu energiu dosiahol konformér č. 2, ktorý má torzný uhol 180,253° a zodpovedá s-trans usporiadaniu. Konforméry č. 5 a 6 majú veľmi podobné energie, približne o 0,24 kJ/mol vyššie než minimum.
+
+s-cis konformér č. 1 má energiu 1,219851 eV, teda približne o 4,024 kJ/mol vyššiu než najstabilnejší nájdený s-trans konformér. V tomto súbore je teda s-trans usporiadanie energeticky výhodnejšie.
+
+Šesť štruktúr je klasifikovaných ako medzipoloha. Ich relatívne energie sú približne 1,93 až 2,88 kJ/mol. Klasifikácia závisí od zvolenej tolerancie ±30°; napríklad konformér s uhlom 32,791° leží blízko hranice s-cis, ale podľa nastavenej tolerancie patrí do medzipolohy.
+
+### 5.5 Porovnanie pred a po optimalizácii
+
+Pri systematickej sade bolo pred optimalizáciou klasifikované 1 s-cis, 3 s-trans a 6 medzipolohových štruktúr. Po optimalizácii zostali počty v týchto troch kategóriách rovnaké. Torzné uhly sa však mierne zmenili.
+
+Zhodné počty kategórií samy osebe nedokazujú, že každá štruktúra sa zmenila iba nepatrne alebo že všetky predstavujú odlišné lokálne minimá. Na sledovanie jednotlivých štruktúr je vhodné porovnať ich počiatočné a konečné torzné uhly podľa identifikátora konforméra.
+
+### 5.6 Chemická interpretácia a obmedzenia
+
+Výsledky ukazujú, že v skúmanom súbore je s-trans konformácia 1,3-butadiénu energeticky najvýhodnejšia. s-cis konformér má vyššiu energiu a medzi týmito oblasťami sa nachádzajú aj geometrie s medzipolohovými torznými uhlami.
+
+Ide o elektronické energie optimalizovaných geometrií vypočítané metódou PM7. Nie sú to voľné energie, a preto z nich nemožno bez ďalšieho výpočtu priamo odvodiť rovnovážne populačné zastúpenie konformérov pri určitej teplote. Desať bodov z konformačného vyhľadávania tiež netvorí úplnú potenciálovú energetickú krivku rotácie okolo centrálnej väzby. Z týchto výsledkov preto nemožno spoľahlivo určiť presnú rotačnú bariéru.
+
+Najnižšia energia v konečnom súbore je najnižšou nájdenou energiou, nie matematickým dôkazom globálneho minima. Výsledok závisí od počiatočných geometrií, algoritmu vyhľadávania, silového poľa pri generovaní a použitej optimalizačnej metódy.
+
+### 5.7 Záver praktického príkladu
+
+Systematické konformačné vyhľadávanie pomocou Open Babel poskytlo desať počiatočných geometrií, ktoré boli následne optimalizované metódou PM7 v ASE/MOPAC. Všetkých desať optimalizácií konvergovalo. Analýza torzných uhlov identifikovala jednu s-cis, tri s-trans a šesť medzipolohových geometrií. Najnižšiu vypočítanú energiu mal s-trans konformér s uhlom približne 180°. Rozdiel medzi najnižšou energiou s-trans a nájdenou s-cis geometriou bol približne 4,02 kJ/mol.
+
+## 6. Úlohy
 
 1. Vygenerujte 10, 30 a 100 konformérov. Ako sa mení najnižšia nájdená energia a počet odlišných výsledných geometrií?
 2. Porovnajte genetické vyhľadávanie (voľby --score energy a --writeconformers) s váženým rotorovým vyhľadávaním (--weighted). Aké rozdiely pozorujete?
@@ -129,20 +247,20 @@ Torzné uhly sú periodické veličiny. Pri porovnávaní hodnôt blízkych −1
 5. Zmeňte optimalizačné kritérium BFGS, napríklad fmax=0.05 na fmax=0.02 eV/Å. Zmení sa výsledná energia alebo geometria?
 6. Opakujte vyhľadávanie s iným počtom konformérov. Diskutujte, prečo náhodný/genetický algoritmus neposkytuje matematickú záruku globálneho minima.
 
-## 6. Rozširujúce úlohy
+## 7. Rozširujúce úlohy
 
 - Zopakujte postup pre etán alebo inú flexibilnú molekulu a porovnajte počet rotovateľných väzieb.
 - Namiesto PM7 použite iný kalkulátor dostupný v ASE a porovnajte relatívne energie.
 - Vytvorte graf závislosti energie od torzného uhla.
 - Preskúmajte vplyv počiatočnej geometrie na výsledok optimalizácie.
 
-## Poznámky k metodike
+## 8. Poznámky k metodike
 
 Open Babel a MOPAC/PM7 používajú odlišné modely energie. MMFF94 je klasické parametrizované silové pole vhodné na rýchle predbežné prehľadávanie konformačného priestoru; PM7 je semiempirická kvantovochemická metóda. Preto sa absolútne energie týchto metód priamo neporovnávajú. Optimalizácia pomocou ASE znižuje energiu podľa zvoleného kalkulátora, ale lokálny optimalizátor zvyčajne nájde najbližšie lokálne minimum, nie nevyhnutne globálne minimum.
 
 Pri publikovaní alebo ďalšom použití výsledkov uveďte verzie Open Babel, ASE a MOPAC, použitú metódu, konvergenčné kritérium a počet počiatočných konformérov.
 
-## Dokumentácia
+## 9. Dokumentácia
 
 - [Open Babel – generovanie konformérov](https://openbabel.org/docs/3DStructureGen/multipleconformers.html)
 - [Open Babel – príkazový riadok](https://openbabel.org/docs/Command-line_tools/babel.html)
