@@ -37,16 +37,16 @@ conda update -n base conda
 
 ## 2. Vytvorenie výpočtového prostredia
 
-Pre cvičenia vytvorte samostatné prostredie s názvom `uninfos2026`. Použijeme Python 3.11, ktorý spĺňa požiadavky aktuálnej podporovanej verzie MACE. Balíky ASE, Open Babel, MOPAC a NWChem nainštalujeme z kanála `conda-forge`.
+Pre cvičenia vytvorte samostatné prostredie s názvom `myenv`. Použijeme Python 3.11, ktorý spĺňa požiadavky aktuálnej podporovanej verzie MACE. Balíky ASE, Open Babel, MOPAC a NWChem nainštalujeme z kanála `conda-forge`.
 
 ```bash
-conda create -n uninfos2026 -c conda-forge python=3.11 pip ase openbabel mopac nwchem
+conda create -n myenv -c conda-forge python=3.11 pip ase openbabel mopac nwchem
 ```
 
 Po dokončení inštalácie prostredie aktivujte:
 
 ```bash
-conda activate uninfos2026
+conda activate myenv
 ```
 
 Overte, že používate správne prostredie a verziu Pythonu:
@@ -57,7 +57,7 @@ python --version
 which python
 ```
 
-Pri ďalšej práci vždy najskôr aktivujte toto prostredie príkazom `conda activate uninfos2026`. Po skončení práce ho môžete deaktivovať:
+Pri ďalšej práci vždy najskôr aktivujte toto prostredie príkazom `conda activate myenv`. Po skončení práce ho môžete deaktivovať:
 
 ```bash
 conda deactivate
@@ -72,7 +72,7 @@ ASE je Python knižnica na vytváranie, manipuláciu a optimalizáciu atómovýc
 Balík ASE sa nainštaloval už pri vytvorení prostredia. Ak ho potrebujete doinštalovať samostatne:
 
 ```bash
-conda install -n uninfos2026 -c conda-forge ase
+conda install -n myenv -c conda-forge ase
 ```
 
 Overenie:
@@ -91,7 +91,7 @@ Open Babel je nástroj na konverziu a spracovanie chemických štruktúr a molek
 Inštalácia (ak balík nebol nainštalovaný pri vytvorení prostredia):
 
 ```bash
-conda install -n uninfos2026 -c conda-forge openbabel
+conda install -n myenv -c conda-forge openbabel
 ```
 
 Overenie:
@@ -105,7 +105,7 @@ Dokumentácia: [Open Babel](https://openbabel.org/docs/).
 
 ### MACE
 
-MACE je balík na výpočty energií, síl a ďalších vlastností atómových systémov pomocou strojovo učených medziatómových potenciálov. Inštaluje sa z Python Package Index (PyPI) pomocou nástroja `pip`. Inštaláciu vykonávajte až po aktivovaní prostredia `uninfos2026`.
+MACE je balík na výpočty energií, síl a ďalších vlastností atómových systémov pomocou strojovo učených medziatómových potenciálov. Inštaluje sa z Python Package Index (PyPI) pomocou nástroja `pip`. Inštaláciu vykonávajte až po aktivovaní prostredia `myenv`.
 
 ```bash
 python -m pip install --upgrade pip
@@ -125,10 +125,10 @@ Dokumentácia: [MACE](https://mace-docs.readthedocs.io/en/latest/guide/installat
 
 ### MOPAC
 
-MOPAC je program na semiempirické kvantovochemické výpočty. Aktuálna open-source verzia je dostupná aj v kanáli `conda-forge`; do prostredia `uninfos2026` sa nainštaluje balíkom `mopac`.
+MOPAC je program na semiempirické kvantovochemické výpočty. Aktuálna open-source verzia je dostupná aj v kanáli `conda-forge`; do prostredia `myenv` sa nainštaluje balíkom `mopac`.
 
 ```bash
-conda install -n uninfos2026 -c conda-forge mopac
+conda install -n myenv -c conda-forge mopac
 ```
 
 Overte, či je spustiteľný program dostupný:
@@ -147,7 +147,7 @@ Dokumentácia a zdrojové súbory: [MOPAC](https://github.com/openmopac/mopac).
 NWChem je program na kvantovochemické výpočty vrátane metód Hartreeho–Focka, DFT a post-Hartreeho–Fockových metód. Je dostupný ako balík `nwchem` v kanáli `conda-forge`.
 
 ```bash
-conda install -n uninfos2026 -c conda-forge nwchem
+conda install -n myenv -c conda-forge nwchem
 ```
 
 Overte dostupnosť spustiteľného programu:
@@ -181,7 +181,7 @@ conda update --all
 Aktualizácie vykonávajte uvážene. Pri výučbe a reprodukovateľných výpočtoch je vhodné zachovať funkčnú konfiguráciu prostredia a pred väčšou aktualizáciou si ju zaznamenať alebo exportovať:
 
 ```bash
-conda env export --from-history > uninfos2026_environment.yml
+conda env export --from-history > myenv_environment.yml
 ```
 
 Po inštalácii spustite diagnostický skript uvedený nižšie. Ten preverí, či sú Python moduly a spustiteľné programy dostupné v práve aktivovanom prostredí.
