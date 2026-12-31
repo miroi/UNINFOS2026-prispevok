@@ -1,0 +1,13 @@
+name: myenv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - ase
+  - pytorch[build=cpu*]
+  - mopac
+  - nwchem
+  - numpy[version='>=2.0,<2.4']
+  - compilers
+prefix: /home/miroi/miniforge3/envs/myenv
