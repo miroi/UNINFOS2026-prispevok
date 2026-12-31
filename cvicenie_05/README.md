@@ -264,38 +264,10 @@ Nasledujúci postup zodpovedá reálne vykonanému behu, ktorého výsledky sú 
 python generuj_konformery.py
 ~~~
 
-Predvolené nastavenie používa SMILES `C=CC=C`, silové pole MMFF94 a weighted vyhľadávanie. V zaznamenanom behu vzniklo 31 SDF záznamov: počiatočná geometria a 30 požadovaných konformérov. Počet záznamov overíte:
+Predvolené nastavenie používa SMILES `C=CC=C`, silové pole MMFF94 a weighted vyhľadávanie. V zaznamenanom behu vzniklo 31 SDF záznamov: počiatočná geometria a 30 požadovaných konformérov. Počet záznamov overíte príkazom:
 
 ~~~bash
-grep -c '\$\$\$\
-
-1. Vygenerujte 10, 30 a 100 konformérov. Ako sa mení najnižšia nájdená energia a počet odlišných výsledných geometrií?
-2. Porovnajte genetické vyhľadávanie (voľby --score energy a --writeconformers) s váženým rotorovým vyhľadávaním (--weighted). Aké rozdiely pozorujete?
-3. Zistite, či sa medzi vygenerovanými štruktúrami nachádzajú s-cis aj s-trans konforméry.
-4. Porovnajte energetické poradie konformérov podľa MMFF94 a PM7. Prečo sa nemusí zhodovať?
-5. Zmeňte optimalizačné kritérium BFGS, napríklad fmax=0.05 na fmax=0.02 eV/Å. Zmení sa výsledná energia alebo geometria?
-6. Opakujte vyhľadávanie s iným počtom konformérov. Diskutujte, prečo náhodný/genetický algoritmus neposkytuje matematickú záruku globálneho minima.
-
-## 7. Rozširujúce úlohy
-
-- Zopakujte postup pre etán alebo inú flexibilnú molekulu a porovnajte počet rotovateľných väzieb.
-- Namiesto PM7 použite iný kalkulátor dostupný v ASE a porovnajte relatívne energie.
-- Vytvorte graf závislosti energie od torzného uhla.
-- Preskúmajte vplyv počiatočnej geometrie na výsledok optimalizácie.
-
-## 8. Poznámky k metodike
-
-Open Babel a MOPAC/PM7 používajú odlišné modely energie. MMFF94 je klasické parametrizované silové pole vhodné na rýchle predbežné prehľadávanie konformačného priestoru; PM7 je semiempirická kvantovochemická metóda. Preto sa absolútne energie týchto metód priamo neporovnávajú. Optimalizácia pomocou ASE znižuje energiu podľa zvoleného kalkulátora, ale lokálny optimalizátor zvyčajne nájde najbližšie lokálne minimum, nie nevyhnutne globálne minimum.
-
-Pri publikovaní alebo ďalšom použití výsledkov uveďte verzie Open Babel, ASE a MOPAC, použitú metódu, konvergenčné kritérium a počet počiatočných konformérov.
-
-## 9. Dokumentácia
-
-- [Open Babel – generovanie konformérov](https://openbabel.org/docs/3DStructureGen/multipleconformers.html)
-- [Open Babel – príkazový riadok](https://openbabel.org/docs/Command-line_tools/babel.html)
-- [ASE – MOPAC kalkulátor](https://ase.gitlab.io/ase/ase/calculators/mopac.html)
-- [ASE – optimalizácia štruktúr](https://ase.gitlab.io/ase/ase/optimize.html)
- butadien_conformers.sdf
+grep -c '\$\$\$\$' butadien_conformers.sdf
 ~~~
 
 **Krok 2 – konverzia SDF na viac-rámcový XYZ:**
