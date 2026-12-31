@@ -101,7 +101,20 @@ Spustenie:
 python optimalizuj_konformery.py
 ~~~
 
-Skript očakáva súbor **butadien_conformers.sdf** v aktuálnom adresári. Pri každej štruktúre vytvorí samostatný priečinok v **vysledky_pm7/**. Výstupy zahŕňajú:
+Skript očakáva vstupný súbor so všetkými geometriami. V testovanom prostredí ASE načítal z viac-záznamového SDF iba prvý záznam, preto sa odporúča najprv previesť SDF na viac-rámcový XYZ (bez prepínača `-m`):
+
+~~~bash
+obabel butadien_conformers.sdf -O butadien_conformers_all.xyz
+python -c "from ase.io import read; x=read('butadien_conformers_all.xyz', index=':'); print('Počet:', len(x))"
+~~~
+
+Potom spustite optimalizáciu s explicitným vstupom a výstupným adresárom:
+
+~~~bash
+python optimalizuj_konformery.py --input butadien_conformers_all.xyz --output vysledky_pm7_weighted
+~~~
+
+Pri každej štruktúre vytvorí samostatný priečinok v zadanom výstupnom adresári. Výstupy zahŕňajú:
 
 - **optimalizovane_konformery.extxyz** – všetky úspešne optimalizované štruktúry;
 - **energie.csv** – poradové číslo, energia v eV a torzný uhol C=C–C=C;
@@ -239,6 +252,143 @@ Najnižšia energia v konečnom súbore je najnižšou nájdenou energiou, nie m
 ### 5.7 Záver praktického príkladu
 
 Systematické konformačné vyhľadávanie pomocou Open Babel poskytlo desať počiatočných geometrií, ktoré boli následne optimalizované metódou PM7 v ASE/MOPAC. Všetkých desať optimalizácií konvergovalo. Analýza torzných uhlov identifikovala jednu s-cis, tri s-trans a šesť medzipolohových geometrií. Najnižšiu vypočítanú energiu mal s-trans konformér s uhlom približne 180°. Rozdiel medzi najnižšou energiou s-trans a nájdenou s-cis geometriou bol približne 4,02 kJ/mol.
+
+
+### 5.8 Kompletný postup pre weighted vyhľadávanie a PM7 optimalizáciu
+
+Nasledujúci postup zodpovedá reálne vykonanému behu, ktorého výsledky sú uvedené v tejto kapitole. Predpokladá sa, že príkazy spúšťate v adresári `cvicenie_05`.
+
+**Krok 1 – generovanie 30 weighted konformérov:**
+
+~~~bash
+python generuj_konformery.py
+~~~
+
+Predvolené nastavenie používa SMILES `C=CC=C`, silové pole MMFF94 a weighted vyhľadávanie. V zaznamenanom behu vzniklo 31 SDF záznamov: počiatočná geometria a 30 požadovaných konformérov. Počet záznamov overíte:
+
+~~~bash
+grep -c '\$\$\$\
+
+1. Vygenerujte 10, 30 a 100 konformérov. Ako sa mení najnižšia nájdená energia a počet odlišných výsledných geometrií?
+2. Porovnajte genetické vyhľadávanie (voľby --score energy a --writeconformers) s váženým rotorovým vyhľadávaním (--weighted). Aké rozdiely pozorujete?
+3. Zistite, či sa medzi vygenerovanými štruktúrami nachádzajú s-cis aj s-trans konforméry.
+4. Porovnajte energetické poradie konformérov podľa MMFF94 a PM7. Prečo sa nemusí zhodovať?
+5. Zmeňte optimalizačné kritérium BFGS, napríklad fmax=0.05 na fmax=0.02 eV/Å. Zmení sa výsledná energia alebo geometria?
+6. Opakujte vyhľadávanie s iným počtom konformérov. Diskutujte, prečo náhodný/genetický algoritmus neposkytuje matematickú záruku globálneho minima.
+
+## 7. Rozširujúce úlohy
+
+- Zopakujte postup pre etán alebo inú flexibilnú molekulu a porovnajte počet rotovateľných väzieb.
+- Namiesto PM7 použite iný kalkulátor dostupný v ASE a porovnajte relatívne energie.
+- Vytvorte graf závislosti energie od torzného uhla.
+- Preskúmajte vplyv počiatočnej geometrie na výsledok optimalizácie.
+
+## 8. Poznámky k metodike
+
+Open Babel a MOPAC/PM7 používajú odlišné modely energie. MMFF94 je klasické parametrizované silové pole vhodné na rýchle predbežné prehľadávanie konformačného priestoru; PM7 je semiempirická kvantovochemická metóda. Preto sa absolútne energie týchto metód priamo neporovnávajú. Optimalizácia pomocou ASE znižuje energiu podľa zvoleného kalkulátora, ale lokálny optimalizátor zvyčajne nájde najbližšie lokálne minimum, nie nevyhnutne globálne minimum.
+
+Pri publikovaní alebo ďalšom použití výsledkov uveďte verzie Open Babel, ASE a MOPAC, použitú metódu, konvergenčné kritérium a počet počiatočných konformérov.
+
+## 9. Dokumentácia
+
+- [Open Babel – generovanie konformérov](https://openbabel.org/docs/3DStructureGen/multipleconformers.html)
+- [Open Babel – príkazový riadok](https://openbabel.org/docs/Command-line_tools/babel.html)
+- [ASE – MOPAC kalkulátor](https://ase.gitlab.io/ase/ase/calculators/mopac.html)
+- [ASE – optimalizácia štruktúr](https://ase.gitlab.io/ase/ase/optimize.html)
+ butadien_conformers.sdf
+~~~
+
+**Krok 2 – konverzia SDF na viac-rámcový XYZ:**
+
+~~~bash
+obabel butadien_conformers.sdf -O butadien_conformers_all.xyz
+python -c "from ase.io import read; x=read('butadien_conformers_all.xyz', index=':'); print('Počet:', len(x))"
+~~~
+
+Očakávaný počet v zaznamenanom behu je 31. Nepoužívajte prepínač `-m`: ten by vytvoril samostatné XYZ súbory namiesto jedného viac-rámcového súboru.
+
+**Krok 3 – PM7 optimalizácia všetkých geometrií:**
+
+~~~bash
+python optimalizuj_konformery.py \
+    --input butadien_conformers_all.xyz \
+    --output vysledky_pm7_weighted
+~~~
+
+**Krok 4 – analýza optimalizovaných torzných uhlov:**
+
+~~~bash
+python analyzuj_optimalizovane.py \
+    --input vysledky_pm7_weighted/optimalizovane_konformery.extxyz \
+    --output-dir vysledky_pm7_weighted/xyz \
+    --output vysledky_pm7_weighted/torzne_uhly.csv
+~~~
+
+Výpis CSV:
+
+~~~bash
+column -s, -t < vysledky_pm7_weighted/torzne_uhly.csv
+~~~
+
+Skript vytvorí samostatné XYZ súbory a súhrnnú tabuľku. Energia a torzný uhol sú zároveň uvedené v `energie.csv`; klasifikáciu konformácií poskytuje `torzne_uhly.csv`. Pri spájaní tabuliek používajte identifikátor konforméra a overte, že zodpovedá rovnakému poradiu vstupných štruktúr.
+
+### 5.9 Výsledky weighted vyhľadávania a PM7 optimalizácie
+
+V zaznamenanom behu bolo načítaných a analyzovaných všetkých 31 štruktúr. Všetkých 31 optimalizácií dosiahlo konvergenciu BFGS a všetky MOPAC výpočty sa skončili normálne.
+
+Rozdelenie podľa torzného uhla C1–C2–C3–C4 po optimalizácii:
+
+| Klasifikácia | Počet | Podiel |
+|---|---:|---:|
+| s-cis | 0 | 0 % |
+| s-trans | 29 | 93,5 % |
+| medzipoloha | 2 | 6,5 % |
+| **Spolu** | **31** | **100 %** |
+
+Najnižšiu energiu dosiahol konformér č. 12 (1,1781337541 eV; 180,729°). Najvyššiu energiu mal konformér č. 2 (1,1936745816 eV; 224,267°). Rozdiel energií je:
+
+[
+\Delta E = 1{,}1936745816 - 1{,}1781337541
+= 0{,}0155408275\;\mathrm{eV}
+\approx 1{,}499\;\mathrm{kJ/mol}.
+]
+
+Vybrané výsledky zoradené podľa energie:
+
+| Konformér | Torzný uhol (°) | Energia (eV) | Relatívna energia (kJ/mol) | BFGS kroky |
+|---:|---:|---:|---:|---:|
+| 12 | 180,729 | 1,178134 | 0,000 | 9 |
+| 13 | 180,486 | 1,178134 | 0,000 | 9 |
+| 15 | 180,191 | 1,178136 | 0,000 | 9 |
+| 23 | 180,083 | 1,178136 | 0,000 | 9 |
+| 17 | 180,120 | 1,178137 | 0,000 | 9 |
+| 14 | 180,213 | 1,178145 | 0,001 | 8 |
+| 16 | 180,118 | 1,178149 | 0,002 | 8 |
+| 18 | 180,093 | 1,178151 | 0,002 | 8 |
+| 19 | 180,093 | 1,178151 | 0,002 | 8 |
+| 22 | 180,084 | 1,178151 | 0,002 | 8 |
+| 2 | 224,267 | 1,193675 | 1,499 | 14 |
+
+Relatívna energia sa počíta voči najnižšej hodnote v weighted súbore, podľa vzťahu `ΔE = E − E(min)`, pričom prevodný faktor je 96,485 kJ mol⁻¹ eV⁻¹. Tabuľka uvádza reprezentatívne najnižšie a najvyššie energetické štruktúry; úplné údaje sú v súbore `vysledky_pm7_weighted/energie.csv`.
+
+Väčšina štruktúr má torzný uhol veľmi blízky 180° a energie v úzkom intervale približne 1,17813–1,17815 eV. Niekoľko záznamov má dokonca rovnakú energiu a takmer rovnaký torzný uhol. To ukazuje, že 31 záznamov nemožno považovať za 31 unikátnych konformérov: rôzne počiatočné geometrie sa po optimalizácii dostali do rovnakého alebo veľmi podobného minima. Dve geometrie klasifikované ako medzipoloha majú torzné uhly približne 217,242° a 224,267°.
+
+Weighted vyhľadávanie cieli na energeticky priaznivé geometrie, čo vysvetľuje prevahu s-trans štruktúr a neprítomnosť s-cis v tejto konkrétnej vzorke. Neprítomnosť s-cis v súbore nie je dôkazom, že táto konformácia neexistuje.
+
+### 5.10 Súhrnné porovnanie weighted a systematic vyhľadávania
+
+| Parameter | Weighted | Systematic |
+|---|---:|---:|
+| Počet optimalizovaných záznamov | 31 | 10 |
+| s-cis | 0 | 1 |
+| s-trans | 29 | 3 |
+| medzipoloha | 2 | 6 |
+| Najnižšia energia PM7 (eV) | 1,178134 | 1,178150 |
+| Najvyššia energia PM7 (eV) | 1,193675 | 1,219851 |
+
+Obe metódy našli veľmi podobnú najnižšiu energiu PM7; rozdiel medzi minimami je približne 0,00155 kJ/mol. Weighted metóda vytvorila viac záznamov, ktoré sa však sústreďujú najmä v okolí s-trans geometrie. Systematic vyhľadávanie v tomto behu pokrylo širší rozsah torzných uhlov a zachytilo aj s-cis geometriu.
+
+Tieto počty sú počty uložených záznamov, nie počty unikátnych konformérov. Navyše veľkosti súborov a stratégie vyhľadávania sú odlišné, preto podiely s-cis/s-trans/medzipoloha nemožno priamo interpretovať ako pravdepodobnosti ani ako rovnovážne populačné zastúpenie. Porovnávajú sa iba PM7 energie vypočítané rovnakou metódou; absolútne energie MMFF94 a PM7 nie sú priamo porovnateľné.
 
 ## 6. Úlohy
 
