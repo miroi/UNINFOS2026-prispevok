@@ -22,6 +22,10 @@ Tretie cvičenie sa venuje modelovaniu Dielsovej–Alderovej cykloadície 1,3-bu
 
 Štvrté cvičenie je zamerané na elektrickú odozvu molekuly vodíka v statickom elektrickom poli. Cieľom je vypočítať tenzor dipólovej polarizovateľnosti, jeho izotropný priemer a anizotropiu a porovnať ich s experimentálnymi údajmi. Porovnávajú sa rôzne modelovacie prístupy: potenciál MACE-MDP, semiempirické metódy MOPAC a kvantovochemické výpočty DFT a CCSD v programe NWChem. Cvičenie umožňuje diskutovať vplyv použitej metódy na predpovedanú polarizovateľnosť a rozdiel medzi statickou a optickou (dynamickou) odozvou.
 
+### [Cvičenie 05 – Generovanie a optimalizácia konformérov molekuly pomocou Open Babel a ASE](cvicenie_05/README.md)
+
+Piate cvičenie sa venuje konformačnému priestoru molekúl. Účastníci pomocou Open Babel vygenerujú viacero priestorových usporiadaní 1,3-butadiénu, následne ich načítajú do ASE a optimalizujú geometriu semiempirickou metódou PM7 v programe MOPAC. Výsledné energie a torzné uhly sa použijú na porovnanie konformérov a diskusiu o lokálnych a globálnych energetických minimách.
+
 ## Odporúčaný spôsob práce
 
 1. Pred začiatkom výpočtov si prečítajte README príslušného cvičenia a jeho podadresárov.
