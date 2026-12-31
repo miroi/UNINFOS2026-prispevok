@@ -368,7 +368,7 @@ Vybrané výsledky zoradené podľa energie:
 | 3 | 216,850 | medzipoloha | 1,189511 | 1,097 | 10 |
 | 2 | 222,585 | medzipoloha | 1,193374 | 1,469 | 10 |
 
-Relatívna energia sa počíta voči najnižšej hodnote v tomto weighted súbore, podľa vzťahu \(\Delta E = E - E_{\min}\), pričom prevodný faktor je 96,485 kJ mol⁻¹ eV⁻¹. Tabuľka uvádza reprezentatívne energetické oblasti; úplné údaje všetkých 31 štruktúr sú v súbore `vysledky_pm7_weighted/energie.csv`.
+Relatívna energia sa počíta voči najnižšej hodnote v tomto weighted súbore, podľa vzťahu $\Delta E = E - E_{\min}$, pričom prevodný faktor je 96,485 kJ mol⁻¹ eV⁻¹. Tabuľka uvádza reprezentatívne energetické oblasti; úplné údaje všetkých 31 štruktúr sú v súbore `vysledky_pm7_weighted/energie.csv`.
 
 Väčšina štruktúr má torzný uhol veľmi blízky 180° a energie v úzkom intervale približne 1,178145–1,178157 eV. Viaceré záznamy majú rovnakú energiu a takmer rovnaký torzný uhol. To ukazuje, že 31 záznamov nemožno považovať za 31 unikátnych konformérov: rôzne počiatočné geometrie sa po optimalizácii dostali do rovnakého alebo veľmi podobného minima. Dve geometrie klasifikované ako medzipoloha sú konforméry č. 2 a 3 s uhlami 222,585° a 216,850°.
 
