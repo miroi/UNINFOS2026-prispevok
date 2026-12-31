@@ -96,14 +96,22 @@ V použitej konfigurácii je Python balík Open Babel nainštalovaný z PyPI pom
 python -m pip install openbabel
 ```
 
-Overenie:
+Overenie príkazového nástroja:
 
 ```bash
+which obabel
 obabel -V
+```
+
+Príkaz `which obabel` má vypísať cestu k spustiteľnému súboru v aktívnom prostredí (napríklad `$CONDA_PREFIX/bin/obabel`). Príkaz `obabel -V` vypíše verziu Open Babel. Pri použití `obabel --version` môže program okrem informácie o verzii vypísať aj upozornenie na chýbajúci vstupný súbor a všeobecnú syntax príkazu; samotné zobrazenie verzie potvrdzuje, že sa program spustil.
+
+Python rozhranie overte samostatne:
+
+```bash
 python -c "from openbabel import openbabel; print('Open Babel Python rozhranie je dostupné')"
 ```
 
-Vo výpise prostredia je uvedený balík `openbabel` 3.2.1 z PyPI. Pri inštalácii cez `pip` môže byť dostupnosť príkazu `obabel` a Python rozhrania závislá od konkrétnej distribúcie balíka a systémových knižníc; preto overte oba spôsoby použitia samostatne.
+Vo výpise prostredia je uvedený balík `openbabel` 3.2.1 z PyPI. V kontrolovanom prostredí je potvrdená aj dostupnosť príkazu `obabel` a jeho verzia 3.2.1.
 
 Dokumentácia: [Open Babel](https://openbabel.org/docs/).
 
