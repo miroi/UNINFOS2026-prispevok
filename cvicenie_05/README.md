@@ -37,36 +37,59 @@ Ak sa príkaz which mopac nezhoduje s názvom spustiteľného súboru v konkrét
 
 ## 2. Generovanie konformérov pomocou Open Babel
 
-Vytvorte vstupný súbor **butadien.smi**:
+Na generovanie konformérov je pripravený samostatný skript [generuj_konformery.py](generuj_konformery.py). Skript používa príkazový nástroj Open Babel; nepotrebuje ASE ani ďalšie Python knižnice mimo štandardnej knižnice Pythonu.
 
-~~~text
-C=CC=C 1,3-butadiene
-~~~
+Predvolené nastavenie je 1,3-butadién (SMILES **C=CC=C**), 30 konformérov, genetické vyhľadávanie a silové pole MMFF94.
 
-Potom spustite konformačné vyhľadávanie:
+Spustenie s predvolenými parametrami:
 
 ~~~bash
-obabel butadien.smi -O butadien_conformers.sdf \
-  --gen3d --conformer --nconf 30 --score energy \
-  --writeconformers --ff MMFF94
+python generuj_konformery.py
 ~~~
 
-Príkaz vytvorí 3D geometriu, vykoná konformačné vyhľadávanie a uloží nájdené konforméry ako samostatné záznamy v súbore SDF. Algoritmus genetického vyhľadávania používa skórovanie podľa energie; MMFF94 slúži na predbežné energetické hodnotenie. Počet uložených štruktúr môže byť menší než požadovaný počet, napríklad pre duplicity alebo konvergenciu vyhľadávania.
+Skript vytvorí:
+- **butadien.smi** – vstupný SMILES súbor;
+- **butadien_conformers.sdf** – vygenerované 3D konforméry v jednom SDF súbore.
 
-Počet záznamov možno skontrolovať:
+### Zmena počtu konformérov
 
 ~~~bash
-grep -c '\$\$\$\$' butadien_conformers.sdf
+python generuj_konformery.py --nconf 10 --output butadien_10.sdf
+python generuj_konformery.py --nconf 30 --output butadien_30.sdf
+python generuj_konformery.py --nconf 100 --output butadien_100.sdf
 ~~~
 
-Pre porovnanie môžete vyskúšať aj vážené vyhľadávanie:
+### Porovnanie algoritmov
+
+Predvolené genetické vyhľadávanie používa skórovanie podľa energie a zápis nájdených konformérov:
 
 ~~~bash
-obabel butadien.smi -O butadien_weighted.sdf \
-  --gen3d --conformer --nconf 30 --weighted --ff MMFF94
+python generuj_konformery.py --method genetic --nconf 30 --output butadien_genetic.sdf
 ~~~
 
-Genetické vyhľadávanie a vážené rotorové vyhľadávanie používajú odlišné stratégie. Nejde o záruku nájdenia všetkých možných konformácií ani globálneho minima.
+Alternatívne možno použiť vážené rotorové vyhľadávanie:
+
+~~~bash
+python generuj_konformery.py --method weighted --nconf 30 --output butadien_weighted.sdf
+~~~
+
+### Iná molekula
+
+Skript možno použiť aj pre inú molekulu zadanú pomocou SMILES. Napríklad etanol:
+
+~~~bash
+python generuj_konformery.py --smiles "CCO" --name ethanol --nconf 20 --output ethanol_conformers.sdf
+~~~
+
+Úplný zoznam parametrov:
+
+~~~bash
+python generuj_konformery.py --help
+~~~
+
+Skript kontroluje dostupnosť programu `obabel`, návratový kód výpočtu a počet záznamov vo výslednom SDF súbore. Po skončení vypíše skutočný počet uložených konformérov. Ten môže byť menší než požadovaný počet, napríklad pre duplicity alebo konvergenciu vyhľadávania.
+
+**Poznámka:** Open Babel používa pri generovaní a hodnotení konformérov zvolené silové pole (predvolene MMFF94). Nájdené minimum je výsledkom zvolenej stratégie a konečného rozsahu vyhľadávania; nie je zaručené, že ide o globálne minimum.
 
 ## 3. Optimalizácia konformérov pomocou ASE a MOPAC/PM7
 
