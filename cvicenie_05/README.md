@@ -334,7 +334,7 @@ Skript vytvorí samostatné XYZ súbory a súhrnnú tabuľku. Energia a torzný 
 
 ### 5.9 Výsledky weighted vyhľadávania a PM7 optimalizácie
 
-V zaznamenanom behu bolo načítaných a analyzovaných všetkých 31 štruktúr. Všetkých 31 optimalizácií dosiahlo konvergenciu BFGS a všetky MOPAC výpočty sa skončili normálne.
+V opakovanom weighted behu bolo načítaných a analyzovaných všetkých 31 štruktúr. Všetkých 31 optimalizácií dosiahlo konvergenciu BFGS a všetky MOPAC výpočty sa skončili normálne.
 
 Rozdelenie podľa torzného uhla C1–C2–C3–C4 po optimalizácii:
 
@@ -345,37 +345,40 @@ Rozdelenie podľa torzného uhla C1–C2–C3–C4 po optimalizácii:
 | medzipoloha | 2 | 6,5 % |
 | **Spolu** | **31** | **100 %** |
 
-Najnižšiu energiu dosiahol konformér č. 12 (1,1781337541 eV; 180,729°). Najvyššiu energiu mal konformér č. 2 (1,1936745816 eV; 224,267°). Rozdiel energií je:
+Najnižšiu energiu dosiahol konformér č. 13 (1,1781450287 eV; 180,756°). Najvyššiu energiu mal konformér č. 2 (1,1933740684 eV; 222,585°). Rozdiel energií je:
 
-[
-\Delta E = 1{,}1936745816 - 1{,}1781337541
-= 0{,}0155408275\;\mathrm{eV}
-\approx 1{,}499\;\mathrm{kJ/mol}.
-]
+\[
+\Delta E = 1{,}1933740684 - 1{,}1781450287
+= 0{,}0152290397\;\mathrm{eV}
+\approx 1{,}469\;\mathrm{kJ/mol}.
+\]
 
 Vybrané výsledky zoradené podľa energie:
 
-| Konformér | Torzný uhol (°) | Energia (eV) | Relatívna energia (kJ/mol) | BFGS kroky |
-|---:|---:|---:|---:|---:|
-| 12 | 180,729 | 1,178134 | 0,000 | 9 |
-| 13 | 180,486 | 1,178134 | 0,000 | 9 |
-| 15 | 180,191 | 1,178136 | 0,000 | 9 |
-| 23 | 180,083 | 1,178136 | 0,000 | 9 |
-| 17 | 180,120 | 1,178137 | 0,000 | 9 |
-| 14 | 180,213 | 1,178145 | 0,001 | 8 |
-| 16 | 180,118 | 1,178149 | 0,002 | 8 |
-| 18 | 180,093 | 1,178151 | 0,002 | 8 |
-| 19 | 180,093 | 1,178151 | 0,002 | 8 |
-| 22 | 180,084 | 1,178151 | 0,002 | 8 |
-| 2 | 224,267 | 1,193675 | 1,499 | 14 |
+| Konformér | Torzný uhol (°) | Klasifikácia | Energia (eV) | Relatívna energia (kJ/mol) | BFGS kroky |
+|---:|---:|---|---:|---:|---:|
+| 13 | 180,756 | s-trans | 1,178145 | 0,000 | 9 |
+| 14 | 180,413 | s-trans | 1,178150 | 0,001 | 8 |
+| 17 | 180,087 | s-trans | 1,178151 | 0,001 | 8 |
+| 16 | 180,101 | s-trans | 1,178152 | 0,001 | 8 |
+| 18 | 180,075 | s-trans | 1,178152 | 0,001 | 8 |
+| 15 | 180,331 | s-trans | 1,178157 | 0,001 | 8 |
+| 7 | 187,770 | s-trans | 1,178846 | 0,068 | 8 |
+| 6 | 189,685 | s-trans | 1,179449 | 0,126 | 9 |
+| 5 | 196,522 | s-trans | 1,180904 | 0,266 | 8 |
+| 4 | 201,262 | s-trans | 1,183517 | 0,518 | 8 |
+| 3 | 216,850 | medzipoloha | 1,189511 | 1,097 | 10 |
+| 2 | 222,585 | medzipoloha | 1,193374 | 1,469 | 10 |
 
-Relatívna energia sa počíta voči najnižšej hodnote v weighted súbore, podľa vzťahu `ΔE = E − E(min)`, pričom prevodný faktor je 96,485 kJ mol⁻¹ eV⁻¹. Tabuľka uvádza reprezentatívne najnižšie a najvyššie energetické štruktúry; úplné údaje sú v súbore `vysledky_pm7_weighted/energie.csv`.
+Relatívna energia sa počíta voči najnižšej hodnote v tomto weighted súbore, podľa vzťahu \(\Delta E = E - E_{\min}\), pričom prevodný faktor je 96,485 kJ mol⁻¹ eV⁻¹. Tabuľka uvádza reprezentatívne energetické oblasti; úplné údaje všetkých 31 štruktúr sú v súbore `vysledky_pm7_weighted/energie.csv`.
 
-Väčšina štruktúr má torzný uhol veľmi blízky 180° a energie v úzkom intervale približne 1,17813–1,17815 eV. Niekoľko záznamov má dokonca rovnakú energiu a takmer rovnaký torzný uhol. To ukazuje, že 31 záznamov nemožno považovať za 31 unikátnych konformérov: rôzne počiatočné geometrie sa po optimalizácii dostali do rovnakého alebo veľmi podobného minima. Dve geometrie klasifikované ako medzipoloha majú torzné uhly približne 217,242° a 224,267°.
+Väčšina štruktúr má torzný uhol veľmi blízky 180° a energie v úzkom intervale približne 1,178145–1,178157 eV. Viaceré záznamy majú rovnakú energiu a takmer rovnaký torzný uhol. To ukazuje, že 31 záznamov nemožno považovať za 31 unikátnych konformérov: rôzne počiatočné geometrie sa po optimalizácii dostali do rovnakého alebo veľmi podobného minima. Dve geometrie klasifikované ako medzipoloha sú konforméry č. 2 a 3 s uhlami 222,585° a 216,850°.
 
 Weighted vyhľadávanie cieli na energeticky priaznivé geometrie, čo vysvetľuje prevahu s-trans štruktúr a neprítomnosť s-cis v tejto konkrétnej vzorke. Neprítomnosť s-cis v súbore nie je dôkazom, že táto konformácia neexistuje.
 
 ### 5.10 Súhrnné porovnanie weighted a systematic vyhľadávania
+
+V tabuľke je uvedený opakovaný weighted beh a systematický beh opísaný v predchádzajúcich častiach:
 
 | Parameter | Weighted | Systematic |
 |---|---:|---:|
@@ -383,13 +386,18 @@ Weighted vyhľadávanie cieli na energeticky priaznivé geometrie, čo vysvetľu
 | s-cis | 0 | 1 |
 | s-trans | 29 | 3 |
 | medzipoloha | 2 | 6 |
-| Najnižšia energia PM7 (eV) | 1,178134 | 1,178150 |
-| Najvyššia energia PM7 (eV) | 1,193675 | 1,219851 |
+| Najnižšia energia PM7 (eV) | 1,178145 | 1,178150 |
+| Najvyššia energia PM7 (eV) | 1,193374 | 1,219851 |
 
-Obe metódy našli veľmi podobnú najnižšiu energiu PM7; rozdiel medzi minimami je približne 0,00155 kJ/mol. Weighted metóda vytvorila viac záznamov, ktoré sa však sústreďujú najmä v okolí s-trans geometrie. Systematic vyhľadávanie v tomto behu pokrylo širší rozsah torzných uhlov a zachytilo aj s-cis geometriu.
+Obe metódy našli veľmi podobnú najnižšiu energiu PM7; rozdiel medzi minimami je približne 0,00046 kJ/mol. Weighted metóda vytvorila viac záznamov, ktoré sa však sústreďujú najmä v okolí s-trans geometrie. Systematic vyhľadávanie v tomto behu pokrylo širší rozsah torzných uhlov a zachytilo aj s-cis geometriu.
 
 Tieto počty sú počty uložených záznamov, nie počty unikátnych konformérov. Navyše veľkosti súborov a stratégie vyhľadávania sú odlišné, preto podiely s-cis/s-trans/medzipoloha nemožno priamo interpretovať ako pravdepodobnosti ani ako rovnovážne populačné zastúpenie. Porovnávajú sa iba PM7 energie vypočítané rovnakou metódou; absolútne energie MMFF94 a PM7 nie sú priamo porovnateľné.
 
+### 5.11 Opakovateľnosť weighted výpočtu
+
+V predchádzajúcom weighted behu sa tiež optimalizovalo 31 štruktúr a analýza poskytla rovnaké rozdelenie: 0 s-cis, 29 s-trans a 2 medzipolohy. Najnižšia energia bola 1,1781337541 eV a najvyššia 1,1936745816 eV. V aktuálnom opakovanom behu sú príslušné hodnoty 1,1781450287 eV a 1,1933740684 eV.
+
+Oba behy teda poskytli rovnaký počet klasifikovaných konformácií a veľmi podobné energetické rozpätie. Jednotlivé energie a torzné uhly sa mierne líšia, preto pri reprodukcii treba uvádzať konkrétny beh a jeho výstupné CSV súbory.
 ## 6. Úlohy
 
 1. Vygenerujte 10, 30 a 100 konformérov. Ako sa mení najnižšia nájdená energia a počet odlišných výsledných geometrií?
