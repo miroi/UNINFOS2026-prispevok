@@ -54,3 +54,4 @@ Skript vytvára ASE trajektóriu optimalizácie `h2_optimization.traj`, pracovn�
 2. Zaznamenajte optimalizovanú dĺžku väzby H–H a vypočítanú harmonickú frekvenciu.
 3. Porovnajte výsledky získané cez ASE s výsledkami natívneho vstupu NWChem.
 4. Pri problémoch spustite skript s prepínačom `--debug` a skontrolujte dostupnosť `mpirun` a `nwchem`.
+5. Zmente DFt funkcional ako aj zvacsite bazu atomovych orbitalov - ako sa zmenia pocitane parametre.
