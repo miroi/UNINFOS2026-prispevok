@@ -37,10 +37,10 @@ conda update -n base conda
 
 ## 2. Vytvorenie výpočtového prostredia
 
-Pre cvičenia vytvorte samostatné prostredie s názvom `myenv`. Použijeme Python 3.11, ktorý spĺňa požiadavky aktuálnej podporovanej verzie MACE. Balíky ASE, Open Babel, MOPAC a NWChem nainštalujeme z kanála `conda-forge`.
+Pre cvičenia vytvorte samostatné prostredie s názvom `myenv`. Použijeme Python 3.12. V aktualizovanom výpočtovom prostredí je použitá verzia Pythonu 3.12.15. Z kanála `conda-forge` nainštalujeme ASE, MOPAC a NWChem; balíky MACE a Open Babel následne doplníme cez `pip`, tak ako v zaznamenanej konfigurácii.
 
 ```bash
-conda create -n myenv -c conda-forge python=3.11 pip ase openbabel mopac nwchem
+conda create -n myenv -c conda-forge python=3.12 pip ase mopac nwchem
 ```
 
 Po dokončení inštalácie prostredie aktivujte:
@@ -82,16 +82,18 @@ python -c "import ase; print('ASE:', ase.__version__)"
 ase info
 ```
 
+V zaznamenanom prostredí je ASE 3.30.0.
+
 Dokumentácia: [ASE](https://wiki.fysik.dtu.dk/ase/).
 
 ### Open Babel
 
 Open Babel je nástroj na konverziu a spracovanie chemických štruktúr a molekulových súborov. Poskytuje príkazový riadok `obabel` a Python rozhranie.
 
-Inštalácia (ak balík nebol nainštalovaný pri vytvorení prostredia):
+V použitej konfigurácii je Python balík Open Babel nainštalovaný z PyPI pomocou `pip` (vo výpise `conda list` má kanál `pypi`). Po aktivovaní prostredia `myenv` ho nainštalujte príkazom:
 
 ```bash
-conda install -n myenv -c conda-forge openbabel
+python -m pip install openbabel
 ```
 
 Overenie:
@@ -101,6 +103,8 @@ obabel -V
 python -c "from openbabel import openbabel; print('Open Babel Python rozhranie je dostupné')"
 ```
 
+Vo výpise prostredia je uvedený balík `openbabel` 3.2.1 z PyPI. Pri inštalácii cez `pip` môže byť dostupnosť príkazu `obabel` a Python rozhrania závislá od konkrétnej distribúcie balíka a systémových knižníc; preto overte oba spôsoby použitia samostatne.
+
 Dokumentácia: [Open Babel](https://openbabel.org/docs/).
 
 ### MACE
@@ -109,7 +113,7 @@ MACE je balík na výpočty energií, síl a ďalších vlastností atómových 
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install mace-torch
+python -m pip install mace-torch openbabel
 ```
 
 MACE využíva PyTorch. Inštalačný príkaz nainštaluje potrebné závislosti; pri výpočtoch na GPU si však treba zvoliť zostavu PyTorch zodpovedajúcu použitej verzii CUDA a hardvéru podľa [oficiálnych pokynov PyTorch](https://pytorch.org/get-started/locally/).
@@ -120,6 +124,8 @@ Overenie:
 python -c "import mace; print('MACE modul je dostupný')"
 mace_run_train --help
 ```
+
+V zaznamenanom prostredí je nainštalovaný `mace-torch` 0.3.17. Verzia sa môže pri novej inštalácii zmeniť.
 
 Dokumentácia: [MACE](https://mace-docs.readthedocs.io/en/latest/guide/installation.html).
 
@@ -139,6 +145,8 @@ mopac
 ```
 
 Spustenie bez vstupného súboru môže vypísať informácie o programe alebo upozornenie na chýbajúci vstup; na riadny test výpočtu použite vstupný súbor z príslušného cvičenia.
+
+V zaznamenanom prostredí je MOPAC 23.2.6.
 
 Dokumentácia a zdrojové súbory: [MOPAC](https://github.com/openmopac/mopac).
 
@@ -162,11 +170,15 @@ NWChem sa štandardne spúšťa nad vstupným súborom, napríklad:
 nwchem vstup.nw
 ```
 
+V zaznamenanom prostredí je NWChem 7.3.1.
+
 Dokumentácia: [NWChem](https://nwchemgit.github.io/).
 
 ## 4. Aktualizácia a kontrola prostredia
 
-Po inštalácii všetkých balíkov môžete zobraziť zoznam nainštalovaného softvéru:
+Po inštalácii všetkých balíkov môžete zobraziť zoznam nainštalovaného softvéru. V referenčnom výpise prostredia boli zaznamenané tieto hlavné verzie: Python 3.12.15, ASE 3.30.0, MACE (`mace-torch`) 0.3.17, MOPAC 23.2.6, NWChem 7.3.1 a Open Babel 3.2.1. Ide o verzie z konkrétnej inštalácie; pri opakovaní príkazov sa môžu nainštalovať novšie vydania.
+
+
 
 ```bash
 conda list
