@@ -37,11 +37,12 @@ python kontrola_mace.py > kontrola_mace.py_logfile
 
 Skript by mal úspešne načítať kalkulátor MACE a dokončiť optimalizáciu molekuly vody. Vo výstupe sa zobrazí energia, optimalizovaná geometria a odvodené geometrické parametre. Presné číselné hodnoty a čas behu závisia od verzie softvéru a hardvéru.
 
-## Úloha
+## Úlohy
 
 1. Spustite skript a zaznamenajte verzie ASE, MACE a PyTorch.
 2. Overte, či sa model načítal a či sa optimalizácia dokončila.
 3. Zaznamenajte výslednú energiu a geometriu molekuly vody.
 4. Všimnite si, či je výpočet vykonávaný na CPU alebo či systém hlási dostupnosť GPU.
+5. Modifikujte skript s pomocou nastrojov AI tak, aby vypisal subor vyslednej geometrie ako aj subor relaxacnej trajektorie(*.traj).
 
 Ak sa skript nepodarí spustiť, skontrolujte, či je aktívne správne Conda prostredie a či sú dostupné moduly `ase`, `mace` a `torch`.
