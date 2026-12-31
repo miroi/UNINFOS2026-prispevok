@@ -381,9 +381,8 @@ Všetky tri behy teda poskytli rovnaké rozdelenie klasifikácií, ale mierne od
 5. Zmeňte optimalizačné kritérium BFGS, napríklad fmax=0.05 na fmax=0.02 eV/Å. Zmení sa výsledná energia alebo geometria?
 6. Opakujte vyhľadávanie s iným počtom konformérov. Diskutujte, prečo náhodný/genetický algoritmus neposkytuje matematickú záruku globálneho minima.
 
-## 7. Rozširujúce úlohy
+## 7. Rozširujúce úlohy s pomocou AI nastrojov
 
-- Zopakujte postup pre etán alebo inú flexibilnú molekulu a porovnajte počet rotovateľných väzieb.
 - Namiesto PM7 použite iný kalkulátor dostupný v ASE a porovnajte relatívne energie.
 - Vytvorte graf závislosti energie od torzného uhla.
 - Preskúmajte vplyv počiatočnej geometrie na výsledok optimalizácie.

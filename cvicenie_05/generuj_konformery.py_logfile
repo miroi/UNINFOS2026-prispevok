@@ -1,0 +1,18 @@
+Open Babel – generovanie konformérov
+Program:          /home/miroi/miniforge3/envs/myenv/bin/obabel
+Molekula:         1,3-butadiene
+SMILES:           C=CC=C
+Metóda:           weighted
+Silové pole:      MMFF94
+Požadovaný počet: 30
+Výstup:           /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/butadien_conformers.sdf
+
+Spúšťam: /home/miroi/miniforge3/envs/myenv/bin/obabel /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/butadien_conformers.smi -O /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/obabel_conformers_kic2f7nq/initial_3d.sdf --gen3d
+
+Spúšťam: /home/miroi/miniforge3/envs/myenv/bin/obabel /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/obabel_conformers_kic2f7nq/initial_3d.sdf -O /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/butadien_conformers.sdf --conformer --nconf 30 --ff MMFF94 --weighted --writeconformers
+
+Hotovo.
+Počet SDF záznamov: 31
+SDF súbor:          /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/butadien_conformers.sdf
+SMILES vstup:       /home/miroi/work/git-projects/UNINFOS2026-prispevok/cvicenie_05/butadien_conformers.smi
+Poznámka: súbor obsahuje o jeden záznam viac než --nconf; Open Babel pravdepodobne zapísal aj počiatočnú geometriu.
