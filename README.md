@@ -35,3 +35,8 @@ Piate cvičenie sa venuje konformačnému priestoru molekúl. Účastníci pomoc
 5. Pri vyhodnotení uveďte použitú metódu, výpočtové nastavenia, verzie softvéru a možné zdroje neistoty.
 
 Cvičenia spolu s pridelenými úlohami poskytujú východisko na samostatné experimentovanie s molekulovými štruktúrami, výpočtovými metódami a tvorbou Python skriptov. AI nástroje slúžia ako pomoc pri práci, nie ako náhrada kontroly správnosti výpočtu a jeho interpretácie.
+
+## Sprievodné video k cvičeniam
+
+
+
