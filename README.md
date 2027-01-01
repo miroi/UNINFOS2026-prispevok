@@ -38,6 +38,5 @@ Cvičenia spolu s pridelenými úlohami poskytujú východisko na samostatné ex
 
 ## Sprievodné video k cvičeniam
 
-https://rutube.ru/video/10753e0552e841eefb7ccd33632e6287/
-
+https://rutube.ru/video/private/10753e0552e841eefb7ccd33632e6287/?p=nscL8k1h0EDZwDwb3_a6yw
 
